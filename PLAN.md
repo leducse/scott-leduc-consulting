@@ -13,7 +13,7 @@ and requested mini-aidlc-auto and mini-test-auto execution on November 29, 2026.
 - `/apps` uses subdomain rewrites; SiteShell surrounds most pages with site chrome.
 - Contact POST validates input and calls SES; its success-on-error fallback is unsuitable for meal messages.
 - Existing AWS signing/credential packages can support DynamoDB without a new dependency.
-- At inception no meal storage, auth, tests or test gate existed; the local feature now passes 39 tests and build.
+- At inception no meal storage, auth, tests or test gate existed; the local feature now passes 41 tests and build.
 - Isolated local clone at 4c09470; unrelated source-checkout edits remain untouched.
 
 ## Approach and assumptions
@@ -52,7 +52,7 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 6. Add whole-household export/retention and backup recovery before the 300 KB document cap becomes operationally relevant.
 
 ## Close evidence
-- 39/39 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
+- 41/41 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
 - Production build, built-server smoke and 16-test localhost security tier: pass.
 - Browser: survey persistence, settings/import, groceries/pantry/export, selector isolation/revocation, scaled servings, blocked replacement, move/version and archived recipes: pass.
 - Review fixes are committed separately; real cloud/SES/retailer behavior remains unverified.

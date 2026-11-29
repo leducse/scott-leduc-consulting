@@ -5,7 +5,7 @@ Mode: prototype with private access and durable state.
 ## Purpose and current status
 A simple private survey lets Scott and Amy choose dinners, finalize a varied week,
 shop from measured requirements, and record what was cooked or skipped.
-The local implementation and review fixes are complete. The 39-test gate, production
+The local implementation and review fixes are complete. The 41-test gate, production
 build, localhost security/smoke and browser checks pass. Release remains blocked by
 existing dependency audit findings; dependency-remediation approval is pending.
 No push, deployment, cloud write, actual email, live schedule, cart or purchase occurred.
@@ -23,7 +23,7 @@ The pre-existing untracked HANDOFF.md is retained unchanged as historical contex
 - Open `http://127.0.0.1:3107/apps/meals`.
 - Preview-only synthetic owner key: `local-demo-kitchen-access-for-preview-only`.
 - This launcher binds loopback, generates a new session-signing secret per process,
-  disables sends/scheduler, and persists data in ignored `.meal-data`.
+  disables sends/scheduler, and persists data in ignored `.meal-data/kitchen` by default.
 - `MEALS_PORT` and `MEALS_DATA_DIR` customize the local port/data directory.
 - `bash scripts/gate.sh`; `bash scripts/security.sh`; `bash scripts/smoke.sh`.
 - `npm audit --omit=dev --json` currently fails; see docs/meals/DEPENDENCY_AUDIT.md.
@@ -59,7 +59,7 @@ Unconfirmed or expired stock never offsets demand. Cooking without confirmed usa
 marks affected stock uncertain; measured receipts/leftovers are separate pantry entries.
 
 Finalization records planned outcomes, not cooked history. Later weeks archive frozen
-slots and preserve unresolved history. Owners can resolve past outcomes or replace a
+slots and preserve unresolved history. Resolving prior cooking makes matching unreconciled stock uncertain. Owners can resolve past outcomes or replace a
 remaining dinner after other outcomes exist. Moving/replacing increments plan version.
 New York Monday–Sunday repeat rules and adjacent protein variety remain enforced.
 
@@ -102,7 +102,7 @@ immutable recipe snapshots and explicit uncertainty prevent silent success claim
 - Resolve the dependency audit before internet exposure; upgrade only in a private install.
 - Allergy text is a manual review note, not an automated allergen checker. Hard mushroom
   exclusions are enforced independently. Review labels and cross-contact separately.
-- Metric instruction quantities scale; count-based prose and equipment/time estimates
+- Metric instruction quantities, including fractions and mixed numbers, scale; count-based prose and equipment/time estimates
   still require review when changing servings. No nutritional or price guarantees.
 - Household settings begin at five dinners/two servings/18:30 Eastern and remain editable.
   Budget is a note until actual prices/fees are known. Notification delivery timing is

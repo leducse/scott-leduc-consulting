@@ -5,7 +5,7 @@ Scope: the private household meal feature; existing portfolio behavior receives 
 ## Commands and actual results
 | Tier | Command | Latest result |
 |---|---|---|
-| Gate | `bash scripts/gate.sh` | PASS: 39 tests, TypeScript, ESLint, scoped secret patterns; about 4 seconds |
+| Gate | `bash scripts/gate.sh` | PASS: 41 tests, TypeScript, ESLint, scoped secret patterns; about 4 seconds |
 | Build | `npm run build -- --webpack` | PASS: production compilation, page generation and meal routes |
 | Local security | `bash scripts/security.sh` | PASS: 16 boundary tests, scoped secret patterns, built-server smoke / HTTP abuse checks |
 | Smoke | `bash scripts/smoke.sh` | PASS via local security: starts a built server with a temporary store and synthetic credentials |
@@ -26,14 +26,14 @@ Webpack is used because the local package symlink is outside the isolated projec
 | recipe.test.mjs: unit / abuse | Unsupported protein, strict time limit, Unicode mushroom exclusions, unknown amounts, URLs, image permission, duplicate prep IDs | 4 |
 | catalog.test.mjs: regression | 12 valid source-linked meals; distinct product/cut identities | 2 |
 | planner.test.mjs: unit / invariant | Member veto, temporary rejection, NY prior-week identity, complete protein ordering, 800 calendar dates | 4 |
-| groceries.test.mjs: unit / invariant | Confirmed usable stock, package coverage loops, DST, scaled cooking/preparation quantities | 5 |
-| state.test.mjs: unit / regression | Commands, immutable plan recipes, settings, ownership, CAS, consumption, archived outcomes, midweek replacement | 7 |
+| groceries.test.mjs: unit / invariant | Confirmed usable stock, package coverage loops, DST, scaled cooking/preparation quantities, full fractions | 6 |
+| state.test.mjs: unit / regression | Commands, immutable plan recipes, settings, ownership, CAS, consumption, archived outcomes, midweek replacement, historical stock uncertainty | 8 |
 | auth.test.mjs: abuse | Signature, expiration, audience, kind, scope/revocation, origin, CSRF | 2 |
 | store.test.mjs: local integration | Real temporary file persistence, competing writes, size/symlink boundaries, fake conditional DynamoDB | 3 |
 | http.test.mjs: integration / abuse | Native Request/Response, owner and selector sessions, projections, revocation, streamed caps, malformed commands, safe errors | 4 |
 | import.test.mjs: parser / abuse | Review-draft uncertainty, JSON-LD errors, host restriction, redirect escape, oversize, transport failure | 3 |
 | notifications.test.mjs: regression / resiliency | Current version notices, move/skip cancellation, single claims, uncertain sends, done/snooze, reviewed retries | 5 |
-| Total | All tests observed red before implementation or regression fix | 39 |
+| Total | All tests observed red before implementation or regression fix | 41 |
 
 These layers overlap: the same test may exercise both a boundary and a regression.
 Deterministic generated loops cover date and quantity invariants; no property-test
@@ -50,6 +50,7 @@ Both development and production builds were checked, at 1360 x 1000 and 390 x 84
 - Separate selector browser context: restricted role, no shopping controls, fragment removed after POST exchange, revocation rejects the session.
 - Four-serving plan displays 800 g ingredients and prep consistently; blocked task can be replaced after a skipped dinner; moving updates version; archived recipes remain visible.
 - No horizontal document overflow. The only observed console error on the final built pass was expected 401 before sign-in; no application exceptions.
+- Follow-up regressions also cover fractions/mixed quantities and conservative inventory when resolving old cooking.
 - No real messages, schedules, carts, orders or cloud writes were performed.
 
 ## Security inventory
