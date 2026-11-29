@@ -1,7 +1,7 @@
 import type { Actor, Household, Lot, Recipe, Settings } from './types.ts';
 import { addDays, arrange, candidates, lastProtein, localDate, monday, validDate } from './planner.ts';
 import { assertRecipe, validId } from './recipe.ts';
-import { dinnerInstant, ingredientKey } from './groceries.ts';
+import { dinnerInstant, ingredientKey, groceries } from './groceries.ts';
 export class MealError extends Error {
   status: number;
   constructor(message:string,status=400) { super(message);this.status=status; }
@@ -9,7 +9,7 @@ export class MealError extends Error {
 function fail(message:string,status=400):never { throw new MealError(message,status); }
 export function createHousehold(recipes:Recipe[],week=monday(addDays(localDate(),7))):Household {
   recipes.forEach(assertRecipe);
-  const h:Household={revision:0,inviteVersion:0,settings:{dinners:5,servings:2,dinnerTime:'18:30',allergies:'',restrictionsConfirmed:false},recipes:structuredClone(recipes),preferences:{},history:[],pantry:[],notifications:{},week:{id:week,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]}};
+  const h:Household={revision:0,inviteVersion:0,settings:{dinners:5,servings:2,dinnerTime:'18:30',allergies:'',restrictionsConfirmed:false},recipes:structuredClone(recipes),preferences:{},history:[],pantry:[],shopping:{},notifications:{},week:{id:week,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]}};
   h.week.offered=candidates(h).slice(0,8).map(r=>r.id);return h;
 }
 export type Command =
@@ -19,6 +19,7 @@ export type Command =
  | {type:'settings';settings:Partial<Settings>}
  | {type:'outcome';id:string;outcome:'cooked'|'skipped';consume:boolean}
  | {type:'pantry';lot:Lot}
+ | {type:'shopping';key:string;store:'wholefoods'|'safeway';pack?:number}
  | {type:'remove-lot';id:string}
  | {type:'next-week';date:string}
  | {type:'publish';recipe:Recipe;reviewed:boolean};
@@ -61,7 +62,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
     }
     case 'reopen':
       if(w.slots.some(s=>s.outcome!=='planned')) fail('Start a new week after recording meal outcomes');
-      w.status='survey';w.version++;w.slots=[];break;
+      w.status='survey';w.version++;w.slots=[];h.shopping={};break;
     case 'outcome': {
       const s=w.slots.find(x=>x.recipe.id===c.id);
       if(!s || w.status!=='finalized' || s.outcome!=='planned' || !['cooked','skipped'].includes(c.outcome) || typeof c.consume!=='boolean') fail('Meal outcome already recorded or invalid');
@@ -79,6 +80,9 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
       if(!l || !validId(l.lotId)||!validId(l.id)||typeof l.name!=='string'||!l.name.trim()||l.name.length>150||!Number.isFinite(l.quantity)||l.quantity<=0||l.quantity>100000||!Number.isFinite(l.reserved)||l.reserved<0||l.reserved>l.quantity||!['g','ml','each'].includes(l.unit)||!['raw','dry','cooked'].includes(l.form)||!validDate(l.expires)||typeof l.confirmed!=='boolean'||!['pantry','fridge','freezer'].includes(l.location)) fail('Check inventory amount, form, confirmation and use-by date');
       h.pantry=h.pantry.filter(x=>x.lotId!==l.lotId);h.pantry.push(l);break;
     }
+    case 'shopping':
+      if(w.status!=='finalized' || !groceries(w.slots,h.pantry).some(r=>r.key===c.key) || !['wholefoods','safeway'].includes(c.store) || (c.pack!==undefined && (!Number.isFinite(c.pack) || c.pack<=0 || c.pack>100000))) fail('Check item, store and package size');
+      h.shopping[c.key]={store:c.store,...(c.pack===undefined?{}:{pack:c.pack})};break;
     case 'remove-lot': h.pantry=h.pantry.filter(x=>x.lotId!==c.id);break;
     case 'publish': {
       survey();assertRecipe(c.recipe);if(c.reviewed!==true) fail('Review all recipe ingredients, amounts, time and restrictions');
@@ -90,7 +94,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
     case 'revoke':h.inviteVersion++;break;
     case 'next-week':
       if(!validDate(c.date)||monday(c.date)!==c.date||c.date<=w.id) fail('Choose a later Monday');
-      h.week={id:c.date,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]};h.inviteVersion++;h.week.offered=candidates(h).slice(0,8).map(r=>r.id);break;
+      h.shopping={};h.week={id:c.date,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]};h.inviteVersion++;h.week.offered=candidates(h).slice(0,8).map(r=>r.id);break;
     default:fail('Unknown command');
   }
   if(h.recipes.length>150||h.pantry.length>200||h.history.length>1000) fail('Household capacity reached. Export and archive before continuing.');

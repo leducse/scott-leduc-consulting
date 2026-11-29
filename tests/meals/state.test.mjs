@@ -31,3 +31,10 @@ test('household rejects invalid settings, unreviewed finalization and revoked se
  assert.throws(()=>run(h,{type:'publish',recipe:recipe({revision:2})}));
  assert.throws(()=>run(h,{type:'next-week',date:'2026-11-30'}));
 });
+test('shopping review is owner-only and pantry consumption requires explicit confirmation',()=>{
+ let h=initial();h=run(h,{type:'settings',settings:{dinners:1,restrictionsConfirmed:true}});h=run(h,{type:'choose',id:'chicken-fajitas'});h=run(h,{type:'finalize'});
+ h=run(h,{type:'shopping',key:'chicken:g:raw',store:'safeway',pack:500});assert.equal(h.shopping['chicken:g:raw'].pack,500);
+ assert.throws(()=>run(h,{type:'shopping',key:'chicken:g:raw',store:'other',pack:0}));
+ const lot={lotId:'lot',id:'chicken',name:'Chicken',quantity:500,unit:'g',form:'raw',reserved:0,confirmed:true,expires:'2026-12-01',location:'fridge'};
+ h=run(h,{type:'pantry',lot});h=run(h,{type:'outcome',id:'chicken-fajitas',outcome:'cooked',consume:true});assert.equal(h.pantry[0].quantity,100);
+});

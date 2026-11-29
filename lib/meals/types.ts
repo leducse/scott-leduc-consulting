@@ -25,6 +25,7 @@ export type Settings = { dinners: number; servings: number; dinnerTime: string; 
 export type Household = {
   revision: number; inviteVersion: number; settings: Settings; recipes: Recipe[];
   preferences: Preferences; history: History[]; pantry: Lot[]; week: Week;
+  shopping: Record<string,{store:'wholefoods'|'safeway';pack?:number}>;
   notifications: Record<string, 'claimed' | 'sent' | 'uncertain'>;
 };
 export type Actor = { person: Person; role: 'owner' | 'selector'; week?: string; inviteVersion?: number };

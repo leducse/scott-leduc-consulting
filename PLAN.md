@@ -38,7 +38,7 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - [x] 5. Durable stores: `store.test.mjs` proves file persistence and conditional DynamoDB behavior with fakes.
 - [x] 6. API integration: `http.test.mjs` proves owner/selector boundaries and input/error handling.
 - [x] 7. Simple meal survey: browser smoke proves choices, rejection/refill, saved state, and source details.
-- [ ] 8. Plan and grocery views: browser smoke proves finalization, shopping, pantry, and cooked/skipped controls.
+- [x] 8. Plan and grocery views: browser smoke proves finalization, shopping, pantry, and cooked/skipped controls.
 - [ ] 9. Settings and recipe review: `import.test.mjs` plus browser smoke prove safe draft import and validated publication.
 - [ ] 10. Sharing and reminders: `notifications.test.mjs` proves scoped links, deduplication, and obsolete-notice cancellation.
 - [ ] 11. Edge cases, security, and release audit: all tiers pass; blocked external checks are documented honestly.

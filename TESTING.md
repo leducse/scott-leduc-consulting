@@ -24,3 +24,4 @@ No pipeline configuration is changed; CI should run the gate then pre-PR and pos
 - Playwright localhost: owner login; 8 options; choose, reject, refill; reload preserves the accepted meal; recipe source expands.
 - Mobile 390 x 844: no horizontal overflow; keyboard-native recipe details and labeled controls.
 - Only observed console error: expected 401 before sign-in. No application exceptions.
+- Plan/shopping browser checks: finalize 3 dinners; add 200 g confirmed chicken; save 500 g package size; move item to Safeway; export text; mark a meal skipped.
