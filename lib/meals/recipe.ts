@@ -28,6 +28,7 @@ export function validateRecipe(value: unknown): string[] {
   }
   if (!Array.isArray(r.steps) || !r.steps.length || r.steps.length > 30 || r.steps.some(s => !text(s))) errors.push('Cooking instructions required');
   if (!Array.isArray(r.prep) || r.prep.length > 20 || r.prep.some(p => !object(p) || !validId(p.id) || !text(p.text) || !positive(p.activeMinutes, 180) || !positive(p.leadMinutes, 10080))) errors.push('Earlier preparation must include effort and lead time');
+  if (Array.isArray(r.prep) && new Set(r.prep.map(p=>object(p)?p.id:undefined)).size!==r.prep.length) errors.push('Earlier preparation task identities must be unique');
   if (r.source !== undefined && (!object(r.source) || !publicUrl(r.source.url) || !text(r.source.publisher, 120) || !text(r.source.note, 500))) errors.push('Safe source URL, publisher and adaptation note required');
   if (r.image !== undefined && (!object(r.image) || !publicUrl(r.image.url) || !text(r.image.credit, 200) || !['owned','licensed','public-domain'].includes(String(r.image.permission)))) errors.push('Image requires reuse permission and credit');
   // Validate all recipe text, including substitutions and preparation notes.

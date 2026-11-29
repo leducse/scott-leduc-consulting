@@ -13,7 +13,7 @@ export function notices(h:Household,household:string) {
     const text=`${p.text}\n${p.activeMinutes} active minutes. Dinner ${p.date} ${h.settings.dinnerTime} Eastern.\n`+slot.recipe.ingredients.map(i=>`${i.quantity*slot.servings/slot.recipe.servings} ${i.unit} ${i.name}`).join(', ');
     const key=`${household}:${h.week.id}:${h.week.version}:${p.date}:${p.mealId}:${p.step}`;
     const due=status?.state==='snoozed'?status.until!:p.due;
-    const notices=[{key:key+':due',subject:`Dinner preparation: ${slot.recipe.title}`,text,due,expires:dinnerInstant(p.date,h.settings.dinnerTime)}];
+    const notices=[{key:key+':due'+(status?.state==='snoozed'?':snooze:'+due:''),subject:`Dinner preparation: ${slot.recipe.title}`,text,due,expires:dinnerInstant(p.date,h.settings.dinnerTime)}];
     const prep=slot.recipe.prep.find(x=>x.id===p.step)!;
     if(prep.leadMinutes>=720&&!status)notices.unshift({key:key+':evening-before',subject:`Plan ahead: ${slot.recipe.title}`,text,due:dinnerInstant(addDays(localDate(new Date(p.due)),-1),'20:00'),expires:p.due});
     return notices;

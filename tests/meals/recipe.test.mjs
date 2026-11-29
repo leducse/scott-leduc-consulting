@@ -21,3 +21,6 @@ test('recipe rejects unknown amounts, unsafe URLs and unlicensed images', () => 
   assert.ok(validateRecipe(recipe({ source: { url:'javascript:alert(1)', publisher:'Example', note:'Adapted' } })).length);
   assert.ok(validateRecipe(recipe({ image: { url:'https://example.org/photo.jpg', credit:'Author' } })).length);
 });
+test('recipe rejects duplicate preparation task identities',()=>{
+ const p={id:'marinate',text:'Refrigerate chicken',activeMinutes:5,leadMinutes:120};assert.ok(validateRecipe(recipe({prep:[p,{...p,text:'Second independent task'}]})).length);
+});

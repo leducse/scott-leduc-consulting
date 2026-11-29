@@ -19,6 +19,7 @@ export type Command =
  | {type:'settings';settings:Partial<Settings>}
  | {type:'outcome';id:string;outcome:'cooked'|'skipped';consume:boolean}
  | {type:'pantry';lot:Lot}
+ | {type:'delivery-review';key:string;outcome:'sent'|'not-sent';confirmed:boolean}
  | {type:'history-outcome';id:string;date:string;outcome:'cooked'|'skipped'}
  | {type:'replace';id:string;replacement:string;reviewed:boolean}
  | {type:'move';id:string;date:string}
@@ -86,6 +87,9 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
       if(!l || !validId(l.lotId)||!validId(l.id)||typeof l.name!=='string'||!l.name.trim()||l.name.length>150||!Number.isFinite(l.quantity)||l.quantity<=0||l.quantity>100000||!Number.isFinite(l.reserved)||l.reserved<0||l.reserved>l.quantity||!['g','ml','each'].includes(l.unit)||!['raw','dry','cooked'].includes(l.form)||!validDate(l.expires)||typeof l.confirmed!=='boolean'||!['pantry','fridge','freezer'].includes(l.location)) fail('Check inventory amount, form, confirmation and use-by date');
       h.pantry=h.pantry.filter(x=>x.lotId!==l.lotId);h.pantry.push(l);break;
     }
+    case 'delivery-review':
+      if(h.notifications[c.key]!=='uncertain'||c.confirmed!==true||!['sent','not-sent'].includes(c.outcome))fail('Verify an uncertain send with the recipient or provider before reconciling');
+      if(c.outcome==='sent')h.notifications[c.key]='sent';else delete h.notifications[c.key];break;
     case 'history-outcome': {
       const event=h.history.find(x=>x.mealId===c.id&&x.date===c.date);
       if(!event||c.date>=w.id||c.date>today||!['cooked','skipped'].includes(c.outcome))fail('Choose a past household meal');
@@ -115,7 +119,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
       const slot=w.slots.find(s=>s.recipe.id===c.id&&s.outcome==='planned');
       if(!slot?.recipe.prep.some(p=>p.id===c.step)||!['done','snoozed','blocked'].includes(c.state)) fail('Invalid preparation task');
       if(c.state==='snoozed'&&(!c.until||!Number.isFinite(Date.parse(c.until))||Date.parse(c.until)<=now.getTime()||Date.parse(c.until)>=Date.parse(dinnerInstant(slot.date,h.settings.dinnerTime)))) fail('Snooze until a future time before dinner');
-      h.prepStatus[c.id+':'+c.step]={state:c.state,...(c.until?{until:c.until}:{})};break;
+      h.prepStatus[c.id+':'+c.step]={state:c.state,...(c.until?{until:new Date(c.until).toISOString()}:{})};break;
     }
     case 'shopping':
       if(w.status!=='finalized' || !groceries(w.slots,h.pantry).some(r=>r.key===c.key) || !['wholefoods','safeway'].includes(c.store) || (c.pack!==undefined && (!Number.isFinite(c.pack) || c.pack<=0 || c.pack>100000))) fail('Check item, store and package size');

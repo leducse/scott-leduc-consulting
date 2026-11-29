@@ -24,3 +24,11 @@ test('worker sends only due current preparation notices and honors acknowledgeme
  await runDue(store,'home',async()=>{calls++;},new Date(time));assert.equal(calls,1);
  h=command(h,{type:'prep',id:'chicken-fajitas',step:'marinate',state:'done'},owner,h.revision);assert.equal(notices(h,'home').length,0);
 });
+test('snoozing an already sent notice creates exactly one later notice',async()=>{
+ const initial=planned(),time=notices(initial,'home')[0].due,store=memory(initial);let calls=0;await runDue(store,'home',async()=>{calls++;},new Date(time));
+ let h=await store.load();const until=new Date(Date.parse(time)+1800000).toISOString();h=command(h,{type:'prep',id:'chicken-fajitas',step:'marinate',state:'snoozed',until},owner,h.revision,'2026-11-30',new Date(time));await store.save(h,h.revision-1);
+ await runDue(store,'home',async()=>{calls++;},new Date(Date.parse(until)-1));assert.equal(calls,1);await runDue(store,'home',async()=>{calls++;},new Date(until));assert.equal(calls,2);await runDue(store,'home',async()=>{calls++;},new Date(until));assert.equal(calls,2);
+});
+test('uncertain delivery can be retried only after an explicit confirmed review',()=>{
+ let h=planned();h.notifications.example='uncertain';assert.throws(()=>command(h,{type:'delivery-review',key:'example',outcome:'not-sent',confirmed:false},owner,h.revision));h=command(h,{type:'delivery-review',key:'example',outcome:'not-sent',confirmed:true},owner,h.revision);assert.equal(h.notifications.example,undefined);
+});
