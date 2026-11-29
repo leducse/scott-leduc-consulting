@@ -59,6 +59,15 @@ Both development and production builds were checked, at 1360 x 1000 and 390 x 84
 - The updated React hooks lint rule catches the original reconnect callback self-reference; the approved named-function fix passes without suppressing the rule.
 - Local browser runs perform no real messages, schedules, carts or orders. Authorized cloud provisioning and read-only hosted checks are recorded in docs/meals/DEPLOYMENT.md.
 
+## Hosted verification (authorized deployment)
+Amplify jobs 2 and 3 succeeded at fc9db66. On the final custom domain:
+HTTPS login 200, readiness 200 with only status:ready, anonymous state 401, contact
+and dotted legacy artifact paths 404, root redirect 307. Playwright verified the
+login at 390 x 844 and 1360 x 1000 with no overflow; only the expected anonymous 401
+appears in the console. Real secret/table reads succeed; IAM simulation permits only
+the intended household write scope. No authenticated cloud household was modified.
+Existing main metadata, root/www mappings and original checkout baselines match.
+
 ## Security inventory
 | Check | Tool / approach | Status |
 |---|---|---|

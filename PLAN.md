@@ -69,9 +69,15 @@ Estimated incremental cost: $2–$6/month at household traffic, excluding unusua
 - [x] 13. Isolated infrastructure: validate a retained/encrypted/PITR DynamoDB table, generated secret, rotated KMS key and least-privilege branch compute role; inspect the change set before execution.
 - [x] 14. Build and hosting isolation: Node 24 Amplify build, dedicated branch, meal-only host routing, public readiness check without household disclosure.
 - [x] 15. Deploy and observe: publish validated feature branch, provision the reviewed stack, deploy Amplify, wait for terminal build status and inspect real anonymous/readiness behavior.
-- [ ] 16. Domain and handoff: route meals.decision-layer.com only after real hosted verification; preserve existing domain mappings and production main; record live URL and owner onboarding.
+- [x] 16. Domain and handoff: route meals.decision-layer.com only after real hosted verification; preserve existing domain mappings and production main; record live URL and owner onboarding.
 
 Acceptance: HTTPS meal login loads; no anonymous household access; runtime secret is
 not in environment build artifacts; dedicated-role access to its table/secret works;
 main production and the original local checkout remain unchanged. Cloud account messages,
 retailer checkout and actual household selections remain user-driven.
+
+Hosted close: Amplify jobs 2 and 3 succeeded at fc9db66. The custom-domain origin
+release passes HTTPS login, readiness 200, anonymous state 401, unrelated routes 404
+and root redirect 307. Desktop/mobile login layouts pass. Domain root/www still map
+to unchanged main production; source checkout baselines match. Owner sign-in,
+cloud save/reload and household review are the next user-driven steps.

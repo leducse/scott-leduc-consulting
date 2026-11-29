@@ -9,7 +9,9 @@ The meal implementation and dependency remediation pass the 48-test gate, produc
 build, localhost security/smoke, desktop/mobile browser checks and full/production audits
 (zero vulnerabilities). The user authorized isolated AWS hosting on November 29; the
 meal-survey branch is published and decision-layer-meals resources are provisioned.
-See docs/meals/DEPLOYMENT.md for live verification, access setup and rollback evidence.
+Live: https://meals.decision-layer.com/apps/meals. The final Amplify job 3 at fc9db66
+passes HTTPS, readiness, anonymous authorization and route isolation, plus mobile/desktop
+login checks. See docs/meals/DEPLOYMENT.md for access setup and rollback evidence.
 No actual email, live schedule, cart or purchase has been performed.
 
 This isolated clone is on `meal-survey`, based at `4c09470`. The separate checkout

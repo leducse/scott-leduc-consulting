@@ -9,8 +9,8 @@ Mode: isolated private beta. Existing production `main` is preserved.
 - Dedicated source/hosting branch: meal-survey.
 - Stack: decision-layer-meals, defined in infra/meals.json.
 - Verified default URL: https://meal-survey.d3jq7pom4n937u.amplifyapp.com/apps/meals.
-- Custom domain: https://meals.decision-layer.com/apps/meals; association is available,
-  with the origin rebuild and final HTTPS checks pending at this checkpoint.
+- Live custom URL: https://meals.decision-layer.com/apps/meals; domain association
+  AVAILABLE / UPDATE_COMPLETE, with verified HTTPS and final runtime checks.
 - No legacy portfolio endpoints are intended to be available on the meal host.
 
 ## Cost and security decisions
@@ -67,6 +67,10 @@ No retailer cart or purchase integration is enabled.
   48 passing tests, TypeScript/lint/scoped secret checks, zero production audit findings
   and a webpack build. Real branch checks passed: login 200, readiness 200, anonymous
   state 401, unrelated contact and dotted artifact API paths 404, root redirect 307.
+- Amplify job 3 at fc9db66 succeeded with the custom origin. The same six HTTP
+  checks pass on meals.decision-layer.com with TLS verification enabled. Both desktop
+  and mobile login layouts pass there. The sole browser console error is the expected
+  anonymous 401; no application exception was observed.
 - Readiness proves runtime secret resolution and a real strongly consistent table read;
   it returns only status and performs no write. IAM simulation permits household
   GetItem/PutItem and denies another household. Authenticated cloud save/reload remains
@@ -74,8 +78,14 @@ No retailer cart or purchase integration is enabled.
 - Hosted browser: 390 x 844 and 1360 x 1000 login layouts pass with no horizontal
   overflow. Console contains only the expected anonymous 401 before sign-in. A first
   locator used Sign in; inspection confirmed the actual button is Open kitchen.
-- Source branch is published; existing main production and original checkout are
-  preserved. Domain root/www mappings still target main.
+- Source branch is published; existing main production metadata and original
+  checkout manifest/status baselines are unchanged. Domain root/www mappings still
+  target main; HTTPS www responds 200 and the apex retains its 302. Only meals maps
+  to meal-survey. The meals CNAME targets the existing Amplify CloudFront distribution.
+- PublicOrigin is https://meals.decision-layer.com. Use the custom URL for sign-in
+  and shared links; the default branch hostname is a diagnostic address. Autobuild is
+  disabled: push validated code, then manually release the branch and repeat checks.
+  Documentation-only commits after fc9db66 do not require another runtime release.
 
 ## Verification and rollback
 - GET /apps/meals: login page, no household state in HTML.

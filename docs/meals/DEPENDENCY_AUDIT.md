@@ -6,8 +6,8 @@ Audited: 2026-11-29
 User-approved local remediation is installed. Both `npm audit --json` and
 `npm audit --omit=dev --json` exit 0 and report zero vulnerabilities in all severity
 categories. This reports known advisory coverage, not a guarantee that no vulnerabilities exist.
-Final verification passes with the private installation: 41 native tests, TypeScript,
-ESLint, scoped secret patterns, production build, 16 security boundary tests plus
+Current verification passes with the private installation: 48 native tests, TypeScript,
+ESLint, scoped secret patterns, production build, 17 security boundary tests plus
 built-server smoke, and desktop/mobile browser paths. The approved two-line named
 reconnect callback fixes the updated hooks lint rule without suppressing it. A read-only
 review found no new blocking dependency or patch findings.
@@ -147,4 +147,4 @@ At this baseline, package manifests and the lockfile were unchanged from base `4
 
 ## Approved remediation boundary
 
-Scott explicitly approved the existing Next.js/AWS SDK dependency-family updates, affected transitives and a private local installation on 2026-11-29. Verification and local commits remain authorized; pushes, deployment, cloud writes and actual sends remain outside this remediation.
+Scott explicitly approved the existing Next.js/AWS SDK dependency-family updates, affected transitives and a private local installation on 2026-11-29. That remediation covered local verification and commits. The subsequent user instruction to deploy authorized isolated meal hosting and its branch publication; see [DEPLOYMENT.md](DEPLOYMENT.md). Actual sends, live schedules and purchases remain outside both phases.
