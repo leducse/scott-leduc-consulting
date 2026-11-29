@@ -5,9 +5,9 @@ Scope: the private household meal feature; existing portfolio behavior receives 
 ## Commands and actual results
 | Tier | Command | Latest result |
 |---|---|---|
-| Gate | `bash scripts/gate.sh` | PASS: 41 tests, TypeScript, ESLint, scoped secret patterns; about 4 seconds |
+| Gate | `bash scripts/gate.sh` | PASS: 48 tests, TypeScript, ESLint, scoped secret patterns; about 4 seconds |
 | Build | `npm run build -- --webpack` | PASS: production compilation, page generation and meal routes |
-| Local security | `bash scripts/security.sh` | PASS: 16 boundary tests, scoped secret patterns, built-server smoke / HTTP abuse checks |
+| Local security | `bash scripts/security.sh` | PASS: 17 boundary tests, scoped secret patterns, built-server smoke / HTTP abuse checks |
 | Smoke | `bash scripts/smoke.sh` | PASS via local security: starts a built server with a temporary store and synthetic credentials |
 | Read-only smoke | `bash scripts/smoke.sh http://127.0.0.1:3107` | Available; rejects non-loopback targets; checks page and unauthorized API only |
 | Dependencies | `npm audit --omit=dev --json` and `npm audit --json` | PASS: zero vulnerabilities in production and full dependency trees; see DEPENDENCY_AUDIT.md |
@@ -18,7 +18,7 @@ Tests do not call AWS, retail accounts, email services or any external applicati
 The approved existing dependency-family updates were installed in a private node_modules
 directory after detaching the reuse symlink. No test tool or new top-level dependency
 was added. Package lifecycle scripts were disabled during installation.
-Node 26.7.0 runs the TypeScript source through native type stripping.
+Local Node 26.7.0 and hosted build Node 24.22.3 run TypeScript through native stripping.
 Webpack remains the validated build mode. After the Next.js update, legacy generated
 .next files were moved aside and route types regenerated to remove stale internal-type imports.
 
@@ -32,10 +32,12 @@ Webpack remains the validated build mode. After the Next.js update, legacy gener
 | state.test.mjs: unit / regression | Commands, immutable plan recipes, settings, ownership, CAS, consumption, archived outcomes, midweek replacement, historical stock uncertainty | 8 |
 | auth.test.mjs: abuse | Signature, expiration, audience, kind, scope/revocation, origin, CSRF | 2 |
 | store.test.mjs: local integration | Real temporary file persistence, competing writes, size/symlink boundaries, fake conditional DynamoDB | 3 |
-| http.test.mjs: integration / abuse | Native Request/Response, owner and selector sessions, projections, revocation, streamed caps, malformed commands, safe errors | 4 |
+| http.test.mjs: integration / abuse | Native Request/Response, owner/selector sessions, projections, revocation, caps, malformed commands, safe errors, storage readiness | 5 |
 | import.test.mjs: parser / abuse | Review-draft uncertainty, JSON-LD errors, host restriction, redirect escape, oversize, transport failure | 3 |
 | notifications.test.mjs: regression / resiliency | Current version notices, move/skip cancellation, single claims, uncertain sends, done/snooze, reviewed retries | 5 |
-| Total | All tests observed red before implementation or regression fix | 41 |
+| hosted.test.mjs: unit / security | Runtime secret cache/failure, non-secret metadata, dedicated host route isolation | 3 |
+| infrastructure.test.mjs: configuration / security | Retained encrypted state, least-privilege role/trust, required build preparation | 3 |
+| Total | All tests observed red before implementation or regression fix | 48 |
 
 These layers overlap: the same test may exercise both a boundary and a regression.
 Deterministic generated loops cover date and quantity invariants; no property-test
@@ -55,7 +57,7 @@ Both development and production builds were checked, at 1360 x 1000 and 390 x 84
 - Follow-up regressions also cover fractions/mixed quantities and conservative inventory when resolving old cooking.
 - Upgrade verification on Next.js 16.4.6: explicit likes, choose/reject/refill/reload, three finalized dinners at four servings, scaled 800 g chicken, confirmed 400 g inventory, 500 g packages, persisted Safeway allocation, export, selector exchange/revocation and mobile layout all pass. A first grocery locator expected the individual recipe label; inspection showed the normalized combined row label and the corrected locator passed.
 - The updated React hooks lint rule catches the original reconnect callback self-reference; the approved named-function fix passes without suppressing the rule.
-- No real messages, schedules, carts, orders or cloud writes were performed.
+- Local browser runs perform no real messages, schedules, carts or orders. Authorized cloud provisioning and read-only hosted checks are recorded in docs/meals/DEPLOYMENT.md.
 
 ## Security inventory
 | Check | Tool / approach | Status |
@@ -70,13 +72,15 @@ Guidance: docs/SECURITY.md, Next data-security guidance, OWASP REST Security Che
 and DynamoDB conditional PutItem documentation (links in DECISIONS.md).
 
 ## Ranked remaining gaps
-1. Real DynamoDB and SES: fakes validate request shape and failure behavior, not account permissions, credential resolution, sender verification or live receipt reconciliation. Use a separately approved non-production integration check.
-2. Hosted access: bootstrap key/session logic is implemented; distributed abuse prevention, real identity onboarding and edge security need production setup.
+1. Cloud persistence and delivery: hosted readiness validates real secret resolution and DynamoDB reads; IAM simulation checks the intended write scope. An authenticated cloud save/reload and backup restore drill remain user onboarding checks. SES sender verification and live receipt reconciliation remain untested.
+2. Hosted access: private owner-key/session logic is deployed; distributed abuse prevention and identity onboarding remain follow-ups for broader use.
 3. Delivery operations: uncertain sends have an explicit review UI; stuck claimed sends need operator investigation, with no automatic claim reset.
 4. Food/retail review: allergy notes require human screening; count-based instruction scaling, equipment capacity, food storage, product labels, store/session, price, discount and fulfillment remain household review duties.
 5. Retention: the household document is capped at 300 KB; a full export/archive workflow is a production follow-up. No deletion of household data was implemented.
 
 ## Pipeline mapping
-Pipeline configuration is unchanged. A future pipeline should run gate in its build
-job; build + local security + dependency audit before release; read-only smoke after
-an explicitly authorized deployment. External probing and real sends are outside this local run.
+The authorized meal branch pipeline now uses Node 24, install with lifecycle scripts
+disabled, non-secret metadata generation, gate, production dependency audit and webpack
+build. Local security/smoke remains a pre-release check. Read-only readiness and route
+isolation are checked after deployment; branch autobuild is disabled. Existing main
+production is preserved. See DEPLOYMENT.md for actual job outcomes.

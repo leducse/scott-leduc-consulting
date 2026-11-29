@@ -37,3 +37,21 @@ https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
 - Choice: detach only the isolated node_modules symlink; update Next.js and its ESLint config together to 16.4.6, existing AWS v3 families and compatible affected transitives. Keep the original checkout unchanged and disable package lifecycle scripts for installation.
 - Validation: full and production npm audits report zero vulnerabilities; all local test/build/security/browser tiers pass. The updated hooks lint rule required the approved two-line named reconnect callback.
 - Revisit if: a future advisory needs a major upgrade or a package API change breaks an existing boundary.
+
+## D-6: Dedicated private meal branch and retained state (2026-11-29)
+- Context: the user authorized deployment; the main website and unrelated local portfolio edits must remain intact.
+- Choice: reuse the existing Amplify app with a manually released meal-survey branch and a dedicated compute role. Retain the encrypted, deletion-protected DynamoDB table with PITR, generated Secrets Manager access key and rotated KMS key. Restrict the role to the household partition and exact secret/key, with branch/account trust conditions.
+- Cost: estimated incremental household use is $2–$6/month, including the KMS key and secret; this is not a billing cap.
+- Revisit if: multiple households, public onboarding or sustained traffic require a separate service and stronger abuse controls.
+
+## D-7: Resolve access keys at runtime and isolate hosted routes (2026-11-29)
+- Context: Amplify build environment variables do not safely provide runtime secrets, and the reused repository contains unrelated APIs.
+- Choice: generate only allowlisted non-secret metadata during build; the server resolves its own generated owner key using the branch compute role. Derive a separate signing key and cache access for five minutes. Hosted routing allows only meals, required framework assets and a data-free readiness endpoint. Match dotted paths as well.
+- Validation: offline secret/configuration and infrastructure tests, actual hosted readiness, anonymous access and unrelated-route checks are required. Never retrieve the owner key into development tools or chat.
+- Revisit if: identity integration replaces the private household owner key.
+
+## D-8: Treat the repository buildspec as the release authority (2026-11-29)
+- Context: the first Amplify job reported success but used the existing amplify.yml instead of the branch BuildSpec, skipping metadata generation and leaving readiness unavailable.
+- Choice: align amplify.yml with the infrastructure BuildSpec: Node 24, install without lifecycle scripts, metadata generation, the full gate, production audit and webpack build. A regression test requires metadata preparation before compilation. Verify real runtime behavior after every deployment.
+- Tradeoff: the patched Next.js 16 version is newer than Amplify's documented feature matrix. Keep deployment isolated and require actual routing/readiness checks before custom-domain cutover.
+- Revisit if: Amplify runtime behavior fails or the repository build and infrastructure specifications diverge.

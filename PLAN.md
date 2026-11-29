@@ -13,7 +13,7 @@ and requested mini-aidlc-auto and mini-test-auto execution on November 29, 2026.
 - `/apps` uses subdomain rewrites; SiteShell surrounds most pages with site chrome.
 - Contact POST validates input and calls SES; its success-on-error fallback is unsuitable for meal messages.
 - Existing AWS signing/credential packages can support DynamoDB without a new dependency.
-- At inception no meal storage, auth, tests or test gate existed; the local feature now passes 41 tests and build.
+- At inception no meal storage, auth, tests or test gate existed; the feature now passes 48 tests and build.
 - Isolated local clone at 4c09470; unrelated source-checkout edits remain untouched.
 
 ## Approach and assumptions
@@ -45,19 +45,19 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 
 ## Production next steps
 1. Keep the gate, production build, localhost security/smoke and full dependency audit as prerequisites for future releases; dependency remediation is complete in this private checkout.
-2. Configure hosted identity/abuse controls, private secrets and a DynamoDB table with least-privilege GetItem/conditional PutItem; verify a non-production integration before deployment.
+2. Complete first-owner sign-in and cloud save/reload; review household settings. The private branch, generated access secret, least-privilege role and retained DynamoDB table are provisioned. Add identity/abuse controls before broader exposure.
 3. Verify SES sender/recipient permissions and enable delivery only after approved live checks. Provision a worker/scheduler and receipt reconciliation; no live schedule exists.
 4. Confirm household restrictions, count, servings, budget, dinner time, leftover/storage and notification policies through the app. Review count-based scaling and equipment capacity.
 5. Verify retailer accounts, exact store/session, product quantities, discounts, fees and fulfillment before any future cart adapter or checkout authorization.
 6. Add whole-household export/retention and backup recovery before the 300 KB document cap becomes operationally relevant.
 
 ## Close evidence
-- 41/41 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
-- Production build, built-server smoke and 16-test localhost security tier: pass.
+- 48/48 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
+- Production build, built-server smoke and 17-test localhost security tier: pass.
 - Browser: survey persistence, settings/import, groceries/pantry/export, selector isolation/revocation, scaled servings, blocked replacement, move/version and archived recipes: pass.
-- Review fixes are committed separately; real cloud/SES/retailer behavior remains unverified.
+- Review fixes are committed separately; hosted readiness verifies real secret/table access. Real SES/retailer behavior remains unverified.
 - Dependency remediation: Next.js/eslint-config-next 16.4.6, updated existing AWS v3 packages and compatible transitives; full and production npm audits both exit 0 with zero vulnerabilities. The approved two-line reconnect callback fix passes the updated hooks lint rule. All local verification was rerun with the private installation.
-- Deployment, pushes, shared writes, messages, live schedules and purchases remain outside local construction authorization.
+- The local construction milestone made no remote changes. The subsequent deployment authorization and evidence are recorded below; real messages, schedules and purchases remain out of scope.
 
 ## Hosted delivery (authorized 2026-11-29)
 User requested continuing development and deployment as needed. This authorizes the
@@ -68,7 +68,7 @@ Estimated incremental cost: $2–$6/month at household traffic, excluding unusua
 - [x] 12. Hosted configuration: tests prove runtime secret loading, caching, fail-closed errors and safe metadata generation without plaintext secrets in build output.
 - [x] 13. Isolated infrastructure: validate a retained/encrypted/PITR DynamoDB table, generated secret, rotated KMS key and least-privilege branch compute role; inspect the change set before execution.
 - [x] 14. Build and hosting isolation: Node 24 Amplify build, dedicated branch, meal-only host routing, public readiness check without household disclosure.
-- [ ] 15. Deploy and observe: publish validated feature branch, provision the reviewed stack, deploy Amplify, wait for terminal build status and inspect real anonymous/readiness behavior.
+- [x] 15. Deploy and observe: publish validated feature branch, provision the reviewed stack, deploy Amplify, wait for terminal build status and inspect real anonymous/readiness behavior.
 - [ ] 16. Domain and handoff: route meals.decision-layer.com only after real hosted verification; preserve existing domain mappings and production main; record live URL and owner onboarding.
 
 Acceptance: HTTPS meal login loads; no anonymous household access; runtime secret is

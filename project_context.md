@@ -1,15 +1,16 @@
 # Household meal planner project context
 Updated: 2026-11-29
-Mode: prototype with private access and durable state.
+Mode: productionization of an isolated private household beta.
 
 ## Purpose and current status
 A simple private survey lets Scott and Amy choose dinners, finalize a varied week,
 shop from measured requirements, and record what was cooked or skipped.
-The local implementation and review fixes are complete, including the approved dependency
-remediation. The 41-test gate, production build, localhost security/smoke, desktop/mobile
-browser checks and full/production dependency audits all pass. The audits report zero
-vulnerabilities; hosted identity, cloud integration and deployment setup remain future work.
-No push, deployment, cloud write, actual email, live schedule, cart or purchase occurred.
+The meal implementation and dependency remediation pass the 48-test gate, production
+build, localhost security/smoke, desktop/mobile browser checks and full/production audits
+(zero vulnerabilities). The user authorized isolated AWS hosting on November 29; the
+meal-survey branch is published and decision-layer-meals resources are provisioned.
+See docs/meals/DEPLOYMENT.md for live verification, access setup and rollback evidence.
+No actual email, live schedule, cart or purchase has been performed.
 
 This isolated clone is on `meal-survey`, based at `4c09470`. The separate checkout
 at `/Users/scottleduc/Projects/consulting-website` contains unrelated portfolio work
@@ -36,7 +37,7 @@ The pre-existing untracked HANDOFF.md is retained unchanged as historical contex
 | Boundary | File / responsibility |
 |---|---|
 | App entry | app/apps/meals/page.tsx: noindex, no-referrer, standalone kitchen |
-| Routing | proxy.ts app slug; components/layout/SiteShell.tsx bypasses portfolio chrome |
+| Routing | proxy.ts restricts configured meal hosting to meals/assets; SiteShell.tsx bypasses portfolio chrome |
 | Client | components/meals/MealApp.tsx: session, survey, saved commands; PlanViews.tsx: plans, groceries, pantry, history |
 | Settings / sharing | SettingsPanel.tsx: reviewed imports and catalog revisions; SharingPanel.tsx: scoped links and delivery reconciliation |
 | API entry | app/api/meals/[[...path]]/route.ts -> lib/meals/runtime.ts -> http.ts |
@@ -45,7 +46,8 @@ The pre-existing untracked HANDOFF.md is retained unchanged as historical contex
 | Groceries / prep | groceries.ts: compatible product identities/units/forms, usable stock allocation, packages, scaled recipe view and NY deadlines |
 | Commands | state.ts: roles, revisions, finalization, immutable snapshots, inventory, outcome history, replacements and moves |
 | Access | auth.ts: HMAC session/invite kinds, audience, expiry, generation, CSRF and origin |
-| Persistence | store.ts: local atomic files/CAS and injected conditional DynamoDB calls; aws.ts: bounded SigV4 transport |
+| Persistence | store.ts: atomic files/CAS and conditional DynamoDB; aws.ts: bounded SigV4 transport |
+| Hosted access | hosted.ts: runtime secret cache and metadata allowlist; runtime.ts: server initialization; infra/meals.json: retained AWS resources |
 | Outbound | notifications.ts: current notices, claims, duplicate suppression, uncertain outcomes; email.ts: bounded SES, one attempt |
 | Verification | tests/meals, scripts/gate.sh, scripts/security.sh, scripts/meals-smoke.mjs, TESTING.md |
 
@@ -82,10 +84,12 @@ Snoozes have distinct deadline keys. The local launcher cannot send messages.
 
 ## Configuration and external dependencies
 Names only; never store or print real values in the repository.
-- Hosted access: MEALS_ORIGIN (HTTPS origin), MEALS_SESSION_SECRET (32+ characters),
-  MEALS_OWNER_KEY (32+), optional MEALS_HOUSEHOLD_ID.
-- Hosted data: MEALS_TABLE with string partition key `id`, AWS_REGION; the runtime uses
-  the default credential chain. GetItem is strongly consistent; PutItem is conditional.
+- Hosted metadata: MEALS_ORIGIN (HTTPS), MEALS_TABLE, MEALS_AUTH_SECRET_ID (ARN),
+  MEALS_AWS_REGION and optional MEALS_HOUSEHOLD_ID. scripts/meals-build-config.mjs
+  writes only these non-secret values. The server retrieves its own generated access key
+  through the dedicated compute role and derives the session key; plaintext is never built in.
+- Hosted data uses string partition key `id`; the role is scoped to `household`. GetItem is
+  strongly consistent; PutItem is conditional. Access refreshes every five minutes.
 - Local data only: MEALS_LOCAL_ONLY=1 with a loopback origin; optional MEALS_DATA_DIR.
 - Outbound opt-in: MEALS_SEND_ENABLED=1, SES_FROM_EMAIL, MEALS_TO_EMAIL.
 - Worker authentication: MEALS_SCHEDULER_KEY (32+ characters); POST /api/meals/reminders
@@ -113,8 +117,11 @@ immutable recipe snapshots and explicit uncertainty prevent silent success claim
   recipe-derived; routine planning/reminder policies need real household setup.
 - Household JSON is capped at 300 KB; build a full export/retention/archive workflow before
   long-term use. Local crash locks fail closed and require operator recovery.
-- Hosted identity/rate limiting, real AWS permissions, backups and delivery reconciliation
-  need a separately approved production setup. Do not interpret fake-client tests as live proof.
+- The dedicated cloud role and retained table are provisioned; live evidence is recorded in
+  DEPLOYMENT.md. Public identity onboarding/distributed abuse protection, restore drills
+  and real delivery reconciliation remain follow-ups. Never treat fake tests as live proof.
+- Next.js 16 is newer than Amplify's documented feature matrix; real routing/readiness
+  checks are mandatory after releases. Keep deployment isolated from the main website.
 - Photos intentionally use a labeled fallback. Grocery automation stops at export and
   store handoff; real cart/ordering support is a future separately authorized integration.
 
