@@ -1,3 +1,5 @@
+import { deliverOnce, runDue } from './notifications.ts';
+import type { Deliver } from './notifications.ts';
 import { fetchRecipePage, recipeDraft } from './import.ts';
 import { randomUUID } from 'node:crypto';
 import type { Actor, Household } from './types.ts';
@@ -6,7 +8,7 @@ import { command, MealError } from './state.ts';
 import type { Command } from './state.ts';
 import { candidates } from './planner.ts';
 import { cookieToken, issue, ownerKeyMatches, requireCsrf, requireOrigin, scope, sessionCookie, verify } from './auth.ts';
-export type Dependencies={store:Store;initial:()=>Household;secret:string;ownerKey:string;household:string;origin:string;now?:()=>number};
+export type Dependencies={store:Store;initial:()=>Household;secret:string;ownerKey:string;household:string;origin:string;now?:()=>number;deliver?:Deliver;workerKey?:string};
 export const response=(body:unknown,status=200,headers:Record<string,string>={})=>Response.json(body,{status,headers:{'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff',...headers}});
 export async function jsonBody(request:Request):Promise<Record<string,unknown>> {
   if(!request.headers.get('content-type')?.startsWith('application/json')) throw new MealError('Use a JSON request',415);
@@ -28,6 +30,11 @@ export function createHandler(d:Dependencies) {
     try {
       const path=new URL(request.url).pathname.replace(/^\/api\/meals/,'');
       const now=d.now?.()??Math.floor(Date.now()/1000);
+      if(path==='/reminders'&&request.method==='POST') {
+        if(!d.workerKey || !ownerKeyMatches(request.headers.get('authorization')??'','Bearer '+d.workerKey)) throw new MealError('Worker access required',401);
+        if(!d.deliver) throw new MealError('Reminder delivery is not enabled',503);
+        return response({results:await runDue(d.store,d.household,d.deliver,new Date(now*1000))});
+      }
       if(d.secret.length<32 || !d.ownerKey) throw new MealError('Private access is not configured',503);
       if(request.method!=='GET' && request.method!=='POST') throw new MealError('Method not allowed',405);
       if(request.method==='POST') requireOrigin(request,d.origin);
@@ -49,13 +56,21 @@ export function createHandler(d:Dependencies) {
       }
       const actor=verify(cookieToken(request),d.secret,d.household,'session',now);
       const h=await d.store.load();if(!h) throw new MealError('Household is not ready',503);scope(actor,h);
-      if(request.method==='GET' && path==='') return response({state:visible(h,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf});
+      if(request.method==='GET' && path==='') return response({state:visible(h,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver}});
       if(request.method!=='POST') throw new MealError('Not found',404);
       requireCsrf(request,actor);const body=await jsonBody(request);
       if(path==='/logout') return response({ok:true},200,{'set-cookie':sessionCookie('',d.origin.startsWith('https:'),0)});
       if(path==='/invite') {
         if(actor.role!=='owner') throw new MealError('Owner access required',403);
         return response({token:issue({role:'selector',person:'amy',household:d.household,kind:'invite',week:h.week.id,inviteVersion:h.inviteVersion},d.secret,172800,now),expires:new Date((now+172800)*1000).toISOString()});
+      }
+      if(path==='/email') {
+        if(actor.role!=='owner') throw new MealError('Owner access required',403);
+        if(!d.deliver) throw new MealError('Email delivery is not enabled',503);
+        if(body.revision!==h.revision) throw new MealError('Reload before sending the current week',409);
+        const token=issue({role:'selector',person:'amy',household:d.household,kind:'invite',week:h.week.id,inviteVersion:h.inviteVersion},d.secret,172800,now);
+        const result=await deliverOnce(d.store,{key:`${d.household}:${h.week.id}:${h.week.version}:${h.inviteVersion}:survey`,subject:'Choose this week’s dinners',text:`Choose dinners for the week of ${h.week.id}: ${d.origin}/apps/meals#invite=${encodeURIComponent(token)}`},d.deliver,current=>current.week.id===h.week.id&&current.week.version===h.week.version&&current.inviteVersion===h.inviteVersion);
+        return response({result});
       }
       if(path==='/import') {
         if(actor.role!=='owner') throw new MealError('Owner access required',403);
@@ -65,7 +80,7 @@ export function createHandler(d:Dependencies) {
       if(path!=='') throw new MealError('Not found',404);
       if(!Number.isSafeInteger(body.revision) || !body.command || typeof body.command!=='object' || Array.isArray(body.command) || typeof (body.command as Command).type!=='string') throw new MealError('A command and revision are required');
       const next=command(h,body.command as Command,actor,Number(body.revision));await d.store.save(next,h.revision);
-      return response({state:visible(next,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf});
+      return response({state:visible(next,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver}});
     } catch(e) {
       const known=e instanceof MealError;
       return response({error:known?e.message:'Unable to complete the request. Reload and try again.',correlationId:randomUUID()},known?e.status:500);

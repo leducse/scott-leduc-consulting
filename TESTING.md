@@ -26,3 +26,4 @@ No pipeline configuration is changed; CI should run the gate then pre-PR and pos
 - Only observed console error: expected 401 before sign-in. No application exceptions.
 - Plan/shopping browser checks: finalize 3 dinners; add 200 g confirmed chicken; save 500 g package size; move item to Safeway; export text; mark a meal skipped.
 - Settings/import browser checks: later Monday, 4-dinner count and budget, pasted JSON-LD, unresolved quantities/time, disabled publication before review, then completed fields and verified publication.
+- Sharing browser checks: isolated selector session, no shopping navigation, fragment removed after POST exchange, revoked session rejected. No emails or live schedules created.

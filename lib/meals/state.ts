@@ -9,7 +9,7 @@ export class MealError extends Error {
 function fail(message:string,status=400):never { throw new MealError(message,status); }
 export function createHousehold(recipes:Recipe[],week=monday(addDays(localDate(),7))):Household {
   recipes.forEach(assertRecipe);
-  const h:Household={revision:0,inviteVersion:0,settings:{weeklyBudget:null,dinners:5,servings:2,dinnerTime:'18:30',allergies:'',restrictionsConfirmed:false},recipes:structuredClone(recipes),preferences:{},history:[],pantry:[],shopping:{},notifications:{},week:{id:week,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]}};
+  const h:Household={revision:0,inviteVersion:0,settings:{weeklyBudget:null,dinners:5,servings:2,dinnerTime:'18:30',allergies:'',restrictionsConfirmed:false},recipes:structuredClone(recipes),preferences:{},history:[],pantry:[],prepStatus:{},shopping:{},notifications:{},week:{id:week,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]}};
   h.week.offered=candidates(h).slice(0,8).map(r=>r.id);return h;
 }
 export type Command =
@@ -19,11 +19,13 @@ export type Command =
  | {type:'settings';settings:Partial<Settings>}
  | {type:'outcome';id:string;outcome:'cooked'|'skipped';consume:boolean}
  | {type:'pantry';lot:Lot}
+ | {type:'move';id:string;date:string}
+ | {type:'prep';id:string;step:string;state:'done'|'snoozed'|'blocked';until?:string}
  | {type:'shopping';key:string;store:'wholefoods'|'safeway';pack?:number}
  | {type:'remove-lot';id:string}
  | {type:'next-week';date:string}
  | {type:'publish';recipe:Recipe;reviewed:boolean};
-export function command(current:Household,c:Command,actor:Actor,revision:number,today=localDate()):Household {
+export function command(current:Household,c:Command,actor:Actor,revision:number,today=localDate(),now=new Date()):Household {
   if(revision!==current.revision) fail('This week changed. Reload before saving.',409);
   if(actor.role==='selector' && (actor.week!==current.week.id || actor.inviteVersion!==current.inviteVersion)) fail('Selection link expired or revoked',403);
   if(actor.role!=='owner' && !['choose','reject','unchoose','refill','preference'].includes(c.type)) fail('Owner access required',403);
@@ -63,7 +65,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
     }
     case 'reopen':
       if(w.slots.some(s=>s.outcome!=='planned')) fail('Start a new week after recording meal outcomes');
-      w.status='survey';w.version++;w.slots=[];h.shopping={};break;
+      w.status='survey';w.version++;w.slots=[];h.shopping={};h.prepStatus={};break;
     case 'outcome': {
       const s=w.slots.find(x=>x.recipe.id===c.id);
       if(!s || w.status!=='finalized' || s.outcome!=='planned' || !['cooked','skipped'].includes(c.outcome) || typeof c.consume!=='boolean') fail('Meal outcome already recorded or invalid');
@@ -81,6 +83,20 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
       if(!l || !validId(l.lotId)||!validId(l.id)||typeof l.name!=='string'||!l.name.trim()||l.name.length>150||!Number.isFinite(l.quantity)||l.quantity<=0||l.quantity>100000||!Number.isFinite(l.reserved)||l.reserved<0||l.reserved>l.quantity||!['g','ml','each'].includes(l.unit)||!['raw','dry','cooked'].includes(l.form)||!validDate(l.expires)||typeof l.confirmed!=='boolean'||!['pantry','fridge','freezer'].includes(l.location)) fail('Check inventory amount, form, confirmation and use-by date');
       h.pantry=h.pantry.filter(x=>x.lotId!==l.lotId);h.pantry.push(l);break;
     }
+    case 'move': {
+      const slot=w.slots.find(s=>s.recipe.id===c.id);
+      if(w.status!=='finalized'||!slot||slot.outcome!=='planned'||!validDate(c.date)||c.date<w.id||c.date>addDays(w.id,6)||c.date<today||w.slots.some(s=>s.date===c.date && s!==slot)) fail('Choose an unused future date in this week');
+      const old=slot.date;slot.date=c.date;w.slots.sort((a,b)=>a.date.localeCompare(b.date));
+      const proteins=w.slots.filter(s=>s.outcome!=='skipped').map(s=>s.recipe.protein),previous=lastProtein(h.history,w.id);
+      if(proteins.some((p,i)=>p===(i?proteins[i-1]:previous))) fail('This move repeats the main protein on adjacent cooking nights');
+      const event=h.history.find(x=>x.mealId===c.id&&x.date===old);if(event)event.date=c.date;w.version++;break;
+    }
+    case 'prep': {
+      const slot=w.slots.find(s=>s.recipe.id===c.id&&s.outcome==='planned');
+      if(!slot?.recipe.prep.some(p=>p.id===c.step)||!['done','snoozed','blocked'].includes(c.state)) fail('Invalid preparation task');
+      if(c.state==='snoozed'&&(!c.until||!Number.isFinite(Date.parse(c.until))||Date.parse(c.until)<=now.getTime()||Date.parse(c.until)>=Date.parse(dinnerInstant(slot.date,h.settings.dinnerTime)))) fail('Snooze until a future time before dinner');
+      h.prepStatus[c.id+':'+c.step]={state:c.state,...(c.until?{until:c.until}:{})};break;
+    }
     case 'shopping':
       if(w.status!=='finalized' || !groceries(w.slots,h.pantry).some(r=>r.key===c.key) || !['wholefoods','safeway'].includes(c.store) || (c.pack!==undefined && (!Number.isFinite(c.pack) || c.pack<=0 || c.pack>100000))) fail('Check item, store and package size');
       h.shopping[c.key]={store:c.store,...(c.pack===undefined?{}:{pack:c.pack})};break;
@@ -95,7 +111,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
     case 'revoke':h.inviteVersion++;break;
     case 'next-week':
       if(!validDate(c.date)||monday(c.date)!==c.date||c.date<=w.id) fail('Choose a later Monday');
-      h.shopping={};h.week={id:c.date,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]};h.inviteVersion++;h.week.offered=candidates(h).slice(0,8).map(r=>r.id);break;
+      h.shopping={};h.prepStatus={};h.week={id:c.date,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]};h.inviteVersion++;h.week.offered=candidates(h).slice(0,8).map(r=>r.id);break;
     default:fail('Unknown command');
   }
   if(h.recipes.length>150||h.pantry.length>200||h.history.length>1000) fail('Household capacity reached. Export and archive before continuing.');

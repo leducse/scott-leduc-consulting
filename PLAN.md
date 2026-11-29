@@ -40,7 +40,7 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - [x] 7. Simple meal survey: browser smoke proves choices, rejection/refill, saved state, and source details.
 - [x] 8. Plan and grocery views: browser smoke proves finalization, shopping, pantry, and cooked/skipped controls.
 - [x] 9. Settings and recipe review: `import.test.mjs` plus browser smoke prove safe draft import and validated publication.
-- [ ] 10. Sharing and reminders: `notifications.test.mjs` proves scoped links, deduplication, and obsolete-notice cancellation.
+- [x] 10. Sharing and reminders: `notifications.test.mjs` proves scoped links, deduplication, and obsolete-notice cancellation.
 - [ ] 11. Edge cases, security, and release audit: all tiers pass; blocked external checks are documented honestly.
 
 ## Production next steps

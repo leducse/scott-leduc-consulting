@@ -1,3 +1,4 @@
+import { emailSender } from './email.ts';
 import { resolve } from 'node:path';
 import { FileStore, DynamoStore } from './store.ts';
 import { dynamoTransport } from './aws.ts';
@@ -13,7 +14,8 @@ export async function handle(request:Request) {
       if(!secret || secret.length<32 || ownerKey.length<32 || !origin || (!local && !process.env.MEALS_TABLE)) return response({error:'Private meal planning is not configured'},503);
       const household=process.env.MEALS_HOUSEHOLD_ID??'household';
       const store=local?new FileStore(resolve(process.env.MEALS_DATA_DIR??'.meal-data')):new DynamoStore(dynamoTransport(process.env.AWS_REGION??'us-east-1'),process.env.MEALS_TABLE!,household);
-      handler=createHandler({store,secret,ownerKey,household,origin,initial:()=>createHousehold(catalog)});
+      const deliver=process.env.MEALS_SEND_ENABLED==='1'&&process.env.SES_FROM_EMAIL&&process.env.MEALS_TO_EMAIL?emailSender(process.env.AWS_REGION??'us-east-1',process.env.SES_FROM_EMAIL,process.env.MEALS_TO_EMAIL):undefined;
+      handler=createHandler({store,secret,ownerKey,household,origin,deliver,workerKey:process.env.MEALS_SCHEDULER_KEY,initial:()=>createHousehold(catalog)});
     }
     return await handler(request);
   } catch { return response({error:'Private meal planning is unavailable'},503); }
