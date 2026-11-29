@@ -27,3 +27,9 @@ test('preparation deadlines preserve New York wall time across DST and reject im
  const s=slot(400);s.recipe.prep=[{id:'marinate',text:'Refrigerate marinade',activeMinutes:5,leadMinutes:120}];
  assert.equal(preparation([s],'18:30')[0].due,'2026-11-30T21:30:00.000Z');
 });
+test('cooking and preparation quantities scale from the same recipe revision as groceries',async()=>{
+ const { scaledRecipe }=await import('../../lib/meals/groceries.ts');
+ const r=recipe({prep:[{id:'marinate',text:'Refrigerate 400 g chicken',activeMinutes:5,leadMinutes:120}]});
+ const scaled=scaledRecipe(r,4);assert.equal(scaled.ingredients[0].quantity,800);
+ assert.match(scaled.prep[0].text,/800 g/);assert.equal(r.ingredients[0].quantity,400);
+});

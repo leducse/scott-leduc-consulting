@@ -1,4 +1,4 @@
-import type { Ingredient, Lot, Slot } from './types.ts';
+import type { Ingredient, Lot, Recipe, Slot } from './types.ts';
 import { assertRecipe } from './recipe.ts';
 import { validDate } from './planner.ts';
 export const ingredientKey = (i: Ingredient) => `${i.id}:${i.unit}:${i.form}`;
@@ -38,8 +38,13 @@ export function dinnerInstant(date:string,time:string):string {
   if(matches.length!==1) throw new Error('Dinner time is missing or ambiguous at a daylight-saving transition');
   return matches[0].toISOString();
 }
+export function scaledRecipe(recipe:Recipe,servings:number):Recipe {
+  const ratio=servings/recipe.servings;
+  const quantities=(text:string)=>text.replace(/(\d+(?:\.\d+)?)\s*(g|ml|each)\b/g,(_,n,unit)=>`${Number((Number(n)*ratio).toFixed(3))} ${unit}`);
+  return {...recipe,servings,ingredients:recipe.ingredients.map(i=>({...i,quantity:i.quantity*ratio})),steps:recipe.steps.map(quantities),prep:recipe.prep.map(p=>({...p,text:quantities(p.text)}))};
+}
 export function preparation(slots:Slot[],time:string) {
-  return slots.filter(s=>s.outcome==='planned').flatMap(s=>s.recipe.prep.map(p=>({
+  return slots.filter(s=>s.outcome==='planned').flatMap(s=>scaledRecipe(s.recipe,s.servings).prep.map(p=>({
     mealId:s.recipe.id,step:p.id,text:p.text,activeMinutes:p.activeMinutes,date:s.date,
     due:new Date(Date.parse(dinnerInstant(s.date,time))-p.leadMinutes*60000).toISOString(),
   })));
