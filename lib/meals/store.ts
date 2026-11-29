@@ -12,7 +12,7 @@ function serialize(h:Household) {
 function deserialize(s:string):Household {
   const h=JSON.parse(s) as Household;
   if(!h || !Number.isSafeInteger(h.revision) || !h.week || !Array.isArray(h.recipes)) throw new MealError('Household data needs recovery',503);
-  h.prepStatus??={};h.shopping??={};return h;
+  h.archived??=[];h.prepStatus??={};h.shopping??={};return h;
 }
 export class FileStore implements Store {
   private root:string;
