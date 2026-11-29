@@ -117,7 +117,7 @@ export default function ChatWidget() {
   }, []);
 
   // Fetch presigned WebSocket URL and connect
-  const connectToAgentCore = useCallback(async () => {
+  const connectToAgentCore = useCallback(async function connect() {
     if (isConnecting || wsRef.current?.readyState === WebSocket.OPEN) {
       return;
     }
@@ -261,7 +261,7 @@ export default function ChatWidget() {
           reconnectTimeoutRef.current = setTimeout(() => {
             reconnectTimeoutRef.current = null;
             if (isOpen) {
-              connectToAgentCore();
+              connect();
             }
           }, 5000);
         }

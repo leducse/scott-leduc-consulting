@@ -2,11 +2,50 @@
 
 Audited: 2026-11-29
 
+## Current result
+User-approved local remediation is installed. Both `npm audit --json` and
+`npm audit --omit=dev --json` exit 0 and report zero vulnerabilities in all severity
+categories. This reports known advisory coverage, not a guarantee that no vulnerabilities exist.
+Final verification passes with the private installation: 41 native tests, TypeScript,
+ESLint, scoped secret patterns, production build, 16 security boundary tests plus
+built-server smoke, and desktop/mobile browser paths. The approved two-line named
+reconnect callback fixes the updated hooks lint rule without suppressing it. A read-only
+review found no new blocking dependency or patch findings.
+
+Legacy generated Next.js types were moved aside before regenerating them with the
+new version. Type generation alone had left old route-level generated files in place;
+the clean regeneration and subsequent build/gate pass resolve that migration issue.
+
+| Existing direct dependency | Before manifest | After / installed |
+|---|---|---|
+| next | 16.0.1 | 16.4.6 |
+| eslint-config-next | 16.0.1 | 16.4.6 |
+| @aws-sdk/client-ses | ^3.958.0 | ^3.1179.0 / 3.1179.0 |
+| @aws-sdk/credential-provider-node | ^3.958.0 | ^3.972.99 / 3.972.99 |
+| @aws-sdk/credential-providers | ^3.958.0 | ^3.1179.0 / 3.1179.0 |
+
+Installation: `npm install --ignore-scripts --no-fund`, then
+`npm audit fix --ignore-scripts --no-fund` for compatible transitive fixes. No forced
+major upgrade or new top-level dependency was added. Package lifecycle scripts were disabled.
+The isolated node_modules symlink was detached first; this checkout now has its own
+package directory. The original portfolio manifests and working-tree status match
+the pre-install baseline.
+
+The initial post-install audit had eight remaining entries (one production and seven
+development). Compatible transitive patches cleared those too, including source-map-js,
+minimatch, brace-expansion, flatted, js-yaml, picomatch, ajv and humanfs.
+
+## Before approved remediation
+
+The following is the preserved baseline that motivated the approved update.
+
+Audited: 2026-11-29
+
 Command: `npm audit --omit=dev --json`
 
-Result: release blocked; 25 affected production package entries (2 critical, 23 high). These are package-level entries, not a count of independent advisories.
+Baseline result: release blocked; 25 affected production package entries (2 critical, 23 high). These are package-level entries, not a count of independent advisories.
 
-The existing package manifests and lockfile are unchanged from base `4c09470`. Local behavior, compilation, browser checks and localhost security checks pass independently of this failed dependency tier. No packages were installed, upgraded or downloaded for remediation.
+At this baseline, package manifests and the lockfile were unchanged from base `4c09470`; the local feature checks passed but the dependency tier failed.
 
 | Package | Severity | Direct dependency | Reported remediation |
 |---|---|---|---|
@@ -106,6 +145,6 @@ The existing package manifests and lockfile are unchanged from base `4c09470`. L
 - [sharp : Vulnerability in librsvg dependency CVE-2026-96889](https://github.com/advisories/GHSA-wq5f-xc86-pv6w)
 - [source-map-js allows event-loop denial of service through indexed source-map section offsets](https://github.com/advisories/GHSA-68fv-2mgg-jv7q)
 
-## Proposed remediation boundary
+## Approved remediation boundary
 
-Approve updates to the existing Next.js and AWS SDK dependency families and their affected transitives, install packages in this isolated checkout, then rerun gate, build, browser smoke, local security and dependency audit. The current node_modules symlink must first be detached so installation cannot alter the separate portfolio checkout. Do not push or deploy as part of remediation.
+Scott explicitly approved the existing Next.js/AWS SDK dependency-family updates, affected transitives and a private local installation on 2026-11-29. Verification and local commits remain authorized; pushes, deployment, cloud writes and actual sends remain outside this remediation.

@@ -5,15 +5,17 @@ Mode: prototype with private access and durable state.
 ## Purpose and current status
 A simple private survey lets Scott and Amy choose dinners, finalize a varied week,
 shop from measured requirements, and record what was cooked or skipped.
-The local implementation and review fixes are complete. The 41-test gate, production
-build, localhost security/smoke and browser checks pass. Release remains blocked by
-existing dependency audit findings; dependency-remediation approval is pending.
+The local implementation and review fixes are complete, including the approved dependency
+remediation. The 41-test gate, production build, localhost security/smoke, desktop/mobile
+browser checks and full/production dependency audits all pass. The audits report zero
+vulnerabilities; hosted identity, cloud integration and deployment setup remain future work.
 No push, deployment, cloud write, actual email, live schedule, cart or purchase occurred.
 
 This isolated clone is on `meal-survey`, based at `4c09470`. The separate checkout
 at `/Users/scottleduc/Projects/consulting-website` contains unrelated portfolio work
-and must remain untouched. Its installed packages are currently reused by a symlink;
-any approved installation here must first replace only the symlink with a private install.
+and remains untouched. The former node_modules symlink was detached before installing
+private packages in this checkout; original manifest hashes and working-tree status match
+the pre-install baseline.
 The pre-existing untracked HANDOFF.md is retained unchanged as historical context.
 
 ## Run and verify
@@ -26,7 +28,9 @@ The pre-existing untracked HANDOFF.md is retained unchanged as historical contex
   disables sends/scheduler, and persists data in ignored `.meal-data/kitchen` by default.
 - `MEALS_PORT` and `MEALS_DATA_DIR` customize the local port/data directory.
 - `bash scripts/gate.sh`; `bash scripts/security.sh`; `bash scripts/smoke.sh`.
-- `npm audit --omit=dev --json` currently fails; see docs/meals/DEPENDENCY_AUDIT.md.
+- `npm audit --omit=dev --json` and `npm audit --json` both pass with zero vulnerabilities; see docs/meals/DEPENDENCY_AUDIT.md.
+- Current private installation: Next.js/eslint-config-next 16.4.6; SES and credential-providers 3.1179.0; credential-provider-node 3.972.99. No new top-level dependencies were added.
+- After a future Next.js update, regenerate types from a fresh ignored .next directory to avoid stale internal-type imports.
 
 ## Architecture and key logic map
 | Boundary | File / responsibility |
@@ -99,7 +103,7 @@ Dependency injection keeps external service tests offline. Atomic compare-and-sw
 immutable recipe snapshots and explicit uncertainty prevent silent success claims.
 
 ## Known limitations and next iterations
-- Resolve the dependency audit before internet exposure; upgrade only in a private install.
+- Keep dependency audits and the existing gate/build/security tiers green before future releases. The present private install passes both full and production audits.
 - Allergy text is a manual review note, not an automated allergen checker. Hard mushroom
   exclusions are enforced independently. Review labels and cross-contact separately.
 - Metric instruction quantities, including fractions and mixed numbers, scale; count-based prose and equipment/time estimates

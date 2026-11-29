@@ -41,10 +41,10 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - [x] 8. Plan and grocery views: browser smoke proves finalization, shopping, pantry, and cooked/skipped controls.
 - [x] 9. Settings and recipe review: `import.test.mjs` plus browser smoke prove safe draft import and validated publication.
 - [x] 10. Sharing and reminders: `notifications.test.mjs` proves scoped links, deduplication, and obsolete-notice cancellation.
-- [ ] 11. Edge cases, security, and release audit: local tests/build/browser/security pass; dependency tier remains blocked pending remediation approval (see docs/meals/DEPENDENCY_AUDIT.md).
+- [x] 11. Edge cases, security, and release audit: 41-test gate, production build, localhost security/smoke, desktop/mobile browser checks, and full/production dependency audits pass after the approved updates (see docs/meals/DEPENDENCY_AUDIT.md).
 
 ## Production next steps
-1. Approve dependency updates and a private install; rerun every tier until the critical/high audit findings are resolved.
+1. Keep the gate, production build, localhost security/smoke and full dependency audit as prerequisites for future releases; dependency remediation is complete in this private checkout.
 2. Configure hosted identity/abuse controls, private secrets and a DynamoDB table with least-privilege GetItem/conditional PutItem; verify a non-production integration before deployment.
 3. Verify SES sender/recipient permissions and enable delivery only after approved live checks. Provision a worker/scheduler and receipt reconciliation; no live schedule exists.
 4. Confirm household restrictions, count, servings, budget, dinner time, leftover/storage and notification policies through the app. Review count-based scaling and equipment capacity.
@@ -56,5 +56,5 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - Production build, built-server smoke and 16-test localhost security tier: pass.
 - Browser: survey persistence, settings/import, groceries/pantry/export, selector isolation/revocation, scaled servings, blocked replacement, move/version and archived recipes: pass.
 - Review fixes are committed separately; real cloud/SES/retailer behavior remains unverified.
-- Existing dependency audit: 25 affected production package entries, including 2 critical; approval is required before downloading updated packages. This checkbox remains open honestly.
+- Dependency remediation: Next.js/eslint-config-next 16.4.6, updated existing AWS v3 packages and compatible transitives; full and production npm audits both exit 0 with zero vulnerabilities. The approved two-line reconnect callback fix passes the updated hooks lint rule. All local verification was rerun with the private installation.
 - Deployment, pushes, shared writes, messages, live schedules and purchases remain outside local construction authorization.

@@ -31,3 +31,9 @@ https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
 - Context: a catalog regression exposed salmon/cod and ground pork/chop aggregation.
 - Choice: recipe protein controls variety; ingredient identities distinguish actual products, cuts and preparation forms. No generic protein substitutions in groceries.
 - Revisit if: a reviewed product-specific conversion/substitution table is introduced.
+
+## D-5: Private dependency remediation within existing major versions (2026-11-29)
+- Context: the original dependency audit reported 25 affected production package entries, including two critical, and the source checkout contains unrelated user work.
+- Choice: detach only the isolated node_modules symlink; update Next.js and its ESLint config together to 16.4.6, existing AWS v3 families and compatible affected transitives. Keep the original checkout unchanged and disable package lifecycle scripts for installation.
+- Validation: full and production npm audits report zero vulnerabilities; all local test/build/security/browser tiers pass. The updated hooks lint rule required the approved two-line named reconnect callback.
+- Revisit if: a future advisory needs a major upgrade or a package API change breaks an existing boundary.
