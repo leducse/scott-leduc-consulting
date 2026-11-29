@@ -66,7 +66,7 @@ branch. It does not authorize purchases, routine messages or unrelated portfolio
 Estimated incremental cost: $2–$6/month at household traffic, excluding unusual usage.
 
 - [x] 12. Hosted configuration: tests prove runtime secret loading, caching, fail-closed errors and safe metadata generation without plaintext secrets in build output.
-- [ ] 13. Isolated infrastructure: validate a retained/encrypted/PITR DynamoDB table, generated secret, rotated KMS key and least-privilege branch compute role; inspect the change set before execution.
+- [x] 13. Isolated infrastructure: validate a retained/encrypted/PITR DynamoDB table, generated secret, rotated KMS key and least-privilege branch compute role; inspect the change set before execution.
 - [ ] 14. Build and hosting isolation: Node 24 Amplify build, dedicated branch, meal-only host routing, public readiness check without household disclosure.
 - [ ] 15. Deploy and observe: publish validated feature branch, provision the reviewed stack, deploy Amplify, wait for terminal build status and inspect real anonymous/readiness behavior.
 - [ ] 16. Domain and handoff: route meals.decision-layer.com only after real hosted verification; preserve existing domain mappings and production main; record live URL and owner onboarding.
