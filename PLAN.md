@@ -30,7 +30,7 @@ and requested mini-aidlc-auto and mini-test-auto execution on November 29, 2026.
 ## Slices
 Each numbered slice is an independently gated commit; additional UI pieces are
 planned separately to keep changes under 400 lines, excluding recipe fixtures.
-- [ ] 0. Test harness and recipe contract: `recipe.test.mjs` rejects mushrooms, unsupported proteins, and 60-minute dinners.
+- [x] 0. Test harness and recipe contract: `recipe.test.mjs` rejects mushrooms, unsupported proteins, and 60-minute dinners.
 - [ ] 1. Preferences and planner: `planner.test.mjs` proves vetoes, week boundaries, refill, and protein ordering.
 - [ ] 2. Groceries and preparation: `groceries.test.mjs` proves quantity, expiry, package, and reminder calculations.
 - [ ] 3. Household commands: `state.test.mjs` proves finalization, history, settings, and optimistic revisions.

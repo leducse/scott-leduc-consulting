@@ -1,0 +1,21 @@
+# Testing
+Last audited: 2026-11-29
+
+## How to run
+- Gate: `bash scripts/gate.sh` (native Node tests, TypeScript, ESLint, scoped secret patterns).
+- Build: `npm run build` (close / UI verification).
+- No new packages, network calls or AWS calls in the gate. Node 26 executes TypeScript.
+
+## Inventory
+| Layer | Location | Covers | Tests |
+|---|---|---|---|
+| Unit / abuse cases | tests/meals/recipe.test.mjs | Recipe validation, Unicode exclusions, unsafe URLs, image permissions | 3 |
+
+## Security checks and gaps
+Next data-security guidance and OWASP REST Security Cheat Sheet guide authorization,
+input caps, generic errors and keeping server data out of client responses (DECISIONS.md).
+ESLint and meal-source secret-pattern checks run in the gate. ARCC, builder-security,
+gitleaks, specialized SAST and property-testing packages are unavailable. Deterministic
+invariant loops will cover date/quantity math without installing a second runner.
+Dependency audit, localhost DAST, integration and browser smoke are pending later slices.
+No pipeline configuration is changed; CI should run the gate then pre-PR and post-build smoke.
