@@ -6,7 +6,7 @@ import type { Actor, Household } from './types.ts';
 import type { Store } from './store.ts';
 import { command, MealError } from './state.ts';
 import type { Command } from './state.ts';
-import { candidates } from './planner.ts';
+import { candidates, localDate } from './planner.ts';
 import { cookieToken, issue, ownerKeyMatches, requireCsrf, requireOrigin, scope, sessionCookie, verify } from './auth.ts';
 export type Dependencies={store:Store;initial:()=>Household;secret:string;ownerKey:string;household:string;origin:string;now?:()=>number;deliver?:Deliver;workerKey?:string};
 export const response=(body:unknown,status=200,headers:Record<string,string>={})=>Response.json(body,{status,headers:{'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff',...headers}});
@@ -79,7 +79,7 @@ export function createHandler(d:Dependencies) {
       }
       if(path!=='') throw new MealError('Not found',404);
       if(!Number.isSafeInteger(body.revision) || !body.command || typeof body.command!=='object' || Array.isArray(body.command) || typeof (body.command as Command).type!=='string') throw new MealError('A command and revision are required');
-      const next=command(h,body.command as Command,actor,Number(body.revision));await d.store.save(next,h.revision);
+      const next=command(h,body.command as Command,actor,Number(body.revision),localDate(new Date(now*1000)),new Date(now*1000));await d.store.save(next,h.revision);
       return response({state:visible(next,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver}});
     } catch(e) {
       const known=e instanceof MealError;

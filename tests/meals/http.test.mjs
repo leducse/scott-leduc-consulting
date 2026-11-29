@@ -39,3 +39,9 @@ test('HTTP rejects oversized, malformed and cross-origin bodies without disclosi
  const malformed=await handler(new Request(origin+'/api/meals/session',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{'}));assert.equal(malformed.status,400);
  assert.ok((await malformed.json()).correlationId);
 });
+test('HTTP rejects malformed known commands and recipe drafts with explicit client errors',async()=>{
+ const {handler,req}=setup(),login=await handler(req('/session',{ownerKey:'synthetic-owner-key'})),cookie=login.headers.get('set-cookie').split(';')[0],v=await(await handler(req('',undefined,cookie))).json();
+ for(const command of [{type:'reject'},{type:'reject',id:'../../etc/passwd'},{type:'settings',settings:'invalid'},{type:'publish',reviewed:true,recipe:{id:'invalid'}}]) {
+  const result=await handler(req('',{revision:0,command},cookie,v.csrf));assert.equal(result.status,400,JSON.stringify(command));
+ }
+});

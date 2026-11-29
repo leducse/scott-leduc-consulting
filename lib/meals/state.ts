@@ -1,6 +1,6 @@
 import type { Actor, Household, Lot, Recipe, Settings } from './types.ts';
 import { addDays, arrange, candidates, lastProtein, localDate, monday, validDate } from './planner.ts';
-import { assertRecipe, validId } from './recipe.ts';
+import { assertRecipe, validId, validateRecipe } from './recipe.ts';
 import { dinnerInstant, ingredientKey, groceries } from './groceries.ts';
 export class MealError extends Error {
   status: number;
@@ -32,6 +32,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
   if(revision!==current.revision) fail('This week changed. Reload before saving.',409);
   if(actor.role==='selector' && (actor.week!==current.week.id || actor.inviteVersion!==current.inviteVersion)) fail('Selection link expired or revoked',403);
   if(actor.role!=='owner' && !['choose','reject','unchoose','refill','preference'].includes(c.type)) fail('Owner access required',403);
+  if(['choose','reject','unchoose','preference','outcome','move','replace','prep','history-outcome','remove-lot'].includes(c.type)&&(!('id' in c)||!validId(c.id)))fail('A valid meal or inventory identity is required');
   const h=structuredClone(current),w=h.week;
   const survey=()=>{if(w.status!=='survey') fail('Reopen the plan before changing choices');};
   const eligible=()=>candidates({...h,week:{...w,selected:[]}});
@@ -41,14 +42,14 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
       if(w.selected.length>=h.settings.dinners) fail('All dinner slots are filled');
       if(!w.selected.includes(c.id)) w.selected.push(c.id);break;
     case 'unchoose': survey();w.selected=w.selected.filter(id=>id!==c.id);break;
-    case 'reject': survey();w.selected=w.selected.filter(id=>id!==c.id);if(!w.rejected.includes(c.id)) w.rejected.push(c.id);break;
+    case 'reject': survey();if(!h.recipes.some(r=>r.id===c.id))fail('Unknown meal');w.selected=w.selected.filter(id=>id!==c.id);if(!w.rejected.includes(c.id)) w.rejected.push(c.id);break;
     case 'refill': survey();w.rejected=[...new Set([...w.rejected,...w.offered.filter(id=>!w.selected.includes(id))])];w.offered=candidates(h).slice(0,8).map(r=>r.id);break;
     case 'preference':
       if(!h.recipes.some(r=>r.id===c.id) || ![-1,0,1].includes(c.rating)) fail('Invalid preference');
       if(c.rating===-1 && w.selected.includes(c.id)) fail('Remove the chosen meal before marking it disliked');
       h.preferences[c.id]={...h.preferences[c.id],[actor.person]:c.rating};break;
     case 'settings': {
-      survey();const s={...h.settings,...c.settings};
+      survey();if(!c.settings||typeof c.settings!=='object'||Array.isArray(c.settings)||Object.keys(c.settings).some(k=>!['weeklyBudget','dinners','servings','dinnerTime','allergies','restrictionsConfirmed'].includes(k)))fail('Invalid household settings');const s={...h.settings,...c.settings};
       if(!Number.isInteger(s.dinners)||s.dinners<1||s.dinners>7||!Number.isInteger(s.servings)||s.servings<1||s.servings>12||typeof s.allergies!=='string'||s.allergies.length>1000||typeof s.restrictionsConfirmed!=='boolean') fail('Check dinners, servings and restrictions');
       if(s.weeklyBudget!==undefined && s.weeklyBudget!==null && (!Number.isFinite(s.weeklyBudget)||s.weeklyBudget<0||s.weeklyBudget>5000)) fail('Budget must be a nonnegative amount');
       dinnerInstant(w.id,s.dinnerTime);
@@ -119,14 +120,14 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
       const slot=w.slots.find(s=>s.recipe.id===c.id&&s.outcome==='planned');
       if(!slot?.recipe.prep.some(p=>p.id===c.step)||!['done','snoozed','blocked'].includes(c.state)) fail('Invalid preparation task');
       if(c.state==='snoozed'&&(!c.until||!Number.isFinite(Date.parse(c.until))||Date.parse(c.until)<=now.getTime()||Date.parse(c.until)>=Date.parse(dinnerInstant(slot.date,h.settings.dinnerTime)))) fail('Snooze until a future time before dinner');
-      h.prepStatus[c.id+':'+c.step]={state:c.state,...(c.until?{until:new Date(c.until).toISOString()}:{})};break;
+      h.prepStatus[c.id+':'+c.step]={state:c.state,...(c.state==='snoozed'?{until:new Date(c.until!).toISOString()}:{})};break;
     }
     case 'shopping':
       if(w.status!=='finalized' || !groceries(w.slots,h.pantry).some(r=>r.key===c.key) || !['wholefoods','safeway'].includes(c.store) || (c.pack!==undefined && (!Number.isFinite(c.pack) || c.pack<=0 || c.pack>100000))) fail('Check item, store and package size');
       h.shopping[c.key]={store:c.store,...(c.pack===undefined?{}:{pack:c.pack})};break;
     case 'remove-lot': h.pantry=h.pantry.filter(x=>x.lotId!==c.id);break;
     case 'publish': {
-      assertRecipe(c.recipe);if(c.reviewed!==true) fail('Review all recipe ingredients, amounts, time and restrictions');
+      const errors=validateRecipe(c.recipe);if(errors.length)fail('Recipe review required: '+errors.join('; '));if(c.reviewed!==true) fail('Review all recipe ingredients, amounts, time and restrictions');
       const old=h.recipes.find(r=>r.id===c.recipe.id);
       if(old && c.recipe.revision!==old.revision+1) fail('Recipe revisions must increase by one');
       if(!old && c.recipe.revision!==1) fail('New recipes start at revision one');
