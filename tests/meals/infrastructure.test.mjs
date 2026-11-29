@@ -15,3 +15,6 @@ test('compute trust binds the exact branch and missing household context cannot 
  const trust=r.ComputeRole.Properties.AssumeRolePolicyDocument.Statement[0];assert.ok(trust.Condition.StringEquals['aws:SourceAccount']);assert.match(trust.Condition.ArnEquals['aws:SourceArn']['Fn::Sub'],/branches\/\$\{BranchName\}/);
  const state=r.ComputeRole.Properties.Policies[0].PolicyDocument.Statement.find(s=>s.Sid==='HouseholdState');assert.equal(state.Condition.Null['dynamodb:LeadingKeys'],'false');
 });
+test('repository buildspec prepares hosted metadata before compilation on Node 24',async()=>{
+ const spec=await readFile(new URL('../../amplify.yml',import.meta.url),'utf8');assert.match(spec,/nvm use 24/);assert.match(spec,/node scripts\/meals-build-config.mjs/);assert.ok(spec.indexOf('meals-build-config.mjs')<spec.indexOf('npm run build'));
+});
