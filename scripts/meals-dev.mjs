@@ -1,0 +1,8 @@
+import { randomBytes } from 'node:crypto';
+import { spawn } from 'node:child_process';
+const port=process.env.MEALS_PORT??'3107';
+console.log(`Kitchen preview: http://127.0.0.1:${port}/apps/meals`);
+console.log('Synthetic local owner key: local-demo-kitchen-access-for-preview-only');
+const child=spawn(process.execPath,['node_modules/next/dist/bin/next','dev','--webpack','--hostname','127.0.0.1','--port',port],{stdio:'inherit',env:{...process.env,MEALS_LOCAL_ONLY:'1',MEALS_ORIGIN:`http://127.0.0.1:${port}`,MEALS_OWNER_KEY:'local-demo-kitchen-access-for-preview-only',MEALS_SESSION_SECRET:randomBytes(48).toString('base64url')}});
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));
+child.on('exit',code=>process.exit(code??0));

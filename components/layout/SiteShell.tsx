@@ -7,7 +7,7 @@ import ChatWidgetLoader from "@/components/chat/ChatWidgetLoader";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isStandaloneApp = pathname.startsWith("/futurewealth");
+  const isStandaloneApp = pathname.startsWith("/futurewealth") || pathname.startsWith("/apps/meals") || pathname.startsWith("/meals");
   const hasEmbeddedChat = pathname.startsWith("/apps/recallgraph-ai");
 
   if (isStandaloneApp) {

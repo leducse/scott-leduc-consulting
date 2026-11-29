@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const APP_SLUGS = new Set(["recallgraph-ai", "virtual-data-scientist"]);
+const APP_SLUGS = new Set(["meals", "recallgraph-ai", "virtual-data-scientist"]);
 
 function subdomainFromHost(host: string) {
   const hostname = host.split(":")[0].toLowerCase();
