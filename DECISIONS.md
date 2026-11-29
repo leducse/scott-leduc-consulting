@@ -26,3 +26,8 @@ ARCC, builder-security, gitleaks, and specialized SAST are unavailable; do not c
 https://nextjs.org/docs/app/guides/data-security
 https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html
 https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
+
+## D-4: Product identity is narrower than main protein (2026-11-29)
+- Context: a catalog regression exposed salmon/cod and ground pork/chop aggregation.
+- Choice: recipe protein controls variety; ingredient identities distinguish actual products, cuts and preparation forms. No generic protein substitutions in groceries.
+- Revisit if: a reviewed product-specific conversion/substitution table is introduced.

@@ -1,7 +1,7 @@
 import type { Ingredient, Protein, Recipe } from './types.ts';
 const ingredient=(id:string,name:string,quantity:number,unit:Ingredient['unit']='g',form:Ingredient['form']='raw',protein?:Protein):Ingredient=>({id,name,quantity,unit,form,...(protein?{protein}:{})});
 const oil=ingredient('olive-oil','Olive oil',15,'ml'),salt=ingredient('salt','Salt',2,'g','dry');
-const main=(protein:Protein,name:string)=>ingredient(protein,name,400,'g','raw',protein);
+const main=(protein:Protein,name:string)=>ingredient(protein==='chicken'?'chicken-breast':protein==='beef'?'ground-beef':protein==='pork'?(/ground/i.test(name)?'ground-pork':'pork-chops'):(/salmon/i.test(name)?'salmon':'cod'),name,400,'g','raw',protein);
 const r=(id:string,title:string,protein:Protein,cuisine:string,activeMinutes:number,dinnerMinutes:number,path:string,ingredients:Ingredient[],steps:string[],note='Two-serving household adaptation with a vegetable side and independently estimated timing.'):Recipe=>({id,revision:1,title,protein,cuisine,activeMinutes,dinnerMinutes,servings:2,ingredients:[...ingredients,oil,salt],steps,prep:[],source:{url:`https://www.budgetbytes.com/${path}/`,publisher:'Budget Bytes',note}});
 // Household adaptations are original concise instructions, not publisher recipe copies.
 // No publisher photos are reused. Amounts and labels still require household review.
@@ -22,7 +22,7 @@ export const catalog:Recipe[]=[
   main('beef','Ground beef'),ingredient('black-beans','Drained black beans',200,'g','cooked'),ingredient('tortilla','Tortillas',6,'each','dry'),ingredient('tomato','Tomato',200),ingredient('cheddar','Cheddar cheese',60),ingredient('cumin','Ground cumin',3,'g','dry')
  ],['Heat oven to 400°F. Brown beef with oil, salt and cumin to 160°F. Stir in beans.','Fill tortillas with beef mixture and cheese. Bake in a dish for 8–10 minutes, until the filling reaches 165°F.','Dice tomato and serve with tacos.']),
  r('beef-taco-soup','Beef, tomato & bean soup','beef','Southwestern',20,40,'taco-soup',[
-  main('beef','Ground beef'),ingredient('tomato','Canned crushed tomatoes',400),ingredient('black-beans','Drained black beans',200,'g','cooked'),ingredient('corn','Sweetcorn',150),ingredient('onion','Onion',100),ingredient('cumin','Ground cumin',3,'g','dry')
+  main('beef','Ground beef'),ingredient('canned-tomato','Canned crushed tomatoes',400,'g','cooked'),ingredient('black-beans','Drained black beans',200,'g','cooked'),ingredient('corn','Sweetcorn',150),ingredient('onion','Onion',100),ingredient('cumin','Ground cumin',3,'g','dry')
  ],['Dice onion and soften in oil for 5 minutes. Add ground beef and cumin; cook until the meat reaches 160°F.','Stir in tomatoes, beans, corn and 300 ml water. Simmer for 20 minutes, stirring occasionally.','Taste, season with salt and serve.']),
  r('pork-chops','Air fryer pork & green beans','pork','American',15,30,'air-fryer-pork-chops',[
   main('pork','Boneless pork chops'),ingredient('green-beans','Green beans',300),ingredient('potato','Small potatoes',300),ingredient('paprika','Paprika',3,'g','dry')
