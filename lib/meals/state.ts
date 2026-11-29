@@ -94,6 +94,10 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
     case 'history-outcome': {
       const event=h.history.find(x=>x.mealId===c.id&&x.date===c.date);
       if(!event||c.date>=w.id||c.date>today||!['cooked','skipped'].includes(c.outcome))fail('Choose a past household meal');
+      if(c.outcome==='cooked'&&event.outcome!=='cooked'){
+        const recipe=h.archived.flatMap(week=>week.slots).find(slot=>slot.recipe.id===c.id&&slot.date===c.date)?.recipe;
+        for(const lot of h.pantry)if(!recipe||recipe.ingredients.some(i=>ingredientKey(i)===ingredientKey(lot)))lot.confirmed=false;
+      }
       event.outcome=c.outcome;
       for(const week of h.archived)for(const slot of week.slots)if(slot.recipe.id===c.id&&slot.date===c.date)slot.outcome=c.outcome;
       break;

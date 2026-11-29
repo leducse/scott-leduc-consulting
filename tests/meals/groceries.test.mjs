@@ -33,3 +33,7 @@ test('cooking and preparation quantities scale from the same recipe revision as 
  const scaled=scaledRecipe(r,4);assert.equal(scaled.ingredients[0].quantity,800);
  assert.match(scaled.prep[0].text,/800 g/);assert.equal(r.ingredients[0].quantity,400);
 });
+test('instruction scaling treats fractions and mixed numbers as complete quantities',async()=>{
+ const { scaledRecipe }=await import('../../lib/meals/groceries.ts');
+ const r=recipe({steps:['Add 1/2 g salt and 1 1/2 ml oil. Heat to 165°F.']});assert.equal(scaledRecipe(r,4).steps[0],'Add 1 g salt and 3 ml oil. Heat to 165°F.');
+});

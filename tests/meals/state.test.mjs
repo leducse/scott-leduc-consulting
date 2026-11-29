@@ -52,3 +52,6 @@ test('a blocked remaining dinner can be replaced after another dinner has an out
  let h=initial();h.recipes.push(recipe({id:'replacement'}));h=run(h,{type:'settings',settings:{dinners:2,restrictionsConfirmed:true}});h=run(h,{type:'choose',id:'fish'});h=run(h,{type:'choose',id:'chicken-fajitas'});h=run(h,{type:'finalize'});h=run(h,{type:'outcome',id:'fish',outcome:'skipped',consume:false});
  h=command(h,{type:'replace',id:'chicken-fajitas',replacement:'replacement',reviewed:true},owner,h.revision,'2026-11-29');assert.equal(h.week.slots.some(s=>s.recipe.id==='replacement'),true);assert.equal(h.week.version,2);
 });
+test('resolving prior cooking marks unreconciled historical ingredients uncertain',()=>{
+ let h=initial();h=run(h,{type:'settings',settings:{dinners:1,restrictionsConfirmed:true}});h=run(h,{type:'choose',id:'chicken-fajitas'});h=run(h,{type:'finalize'});h.pantry=[{lotId:'lot',id:'chicken',name:'Chicken',quantity:400,unit:'g',form:'raw',reserved:0,confirmed:true,expires:'2026-12-30',location:'freezer'}];h=run(h,{type:'next-week',date:'2026-12-07'});h=run(h,{type:'history-outcome',id:'chicken-fajitas',date:'2026-11-30',outcome:'cooked'});assert.equal(h.pantry[0].confirmed,false);
+});

@@ -40,7 +40,10 @@ export function dinnerInstant(date:string,time:string):string {
 }
 export function scaledRecipe(recipe:Recipe,servings:number):Recipe {
   const ratio=servings/recipe.servings;
-  const quantities=(text:string)=>text.replace(/(\d+(?:\.\d+)?)\s*(g|ml|each)\b/g,(_,n,unit)=>`${Number((Number(n)*ratio).toFixed(3))} ${unit}`);
+  const quantities=(text:string)=>text.replace(/(?<![\d./])(\d+(?:\s+\d+\/\d+|\/\d+|\.\d+)?)\s*(g|ml|each)\b/g,(original,n:string,unit:string)=>{
+    const amount=n.split(/\s+/).reduce((sum,part)=>{const [a,b]=part.split('/').map(Number);return sum+(b===undefined?a:a/b);},0);
+    return Number.isFinite(amount)?`${Number((amount*ratio).toFixed(6))} ${unit}`:original;
+  });
   return {...recipe,servings,ingredients:recipe.ingredients.map(i=>({...i,quantity:i.quantity*ratio})),steps:recipe.steps.map(quantities),prep:recipe.prep.map(p=>({...p,text:quantities(p.text)}))};
 }
 export function preparation(slots:Slot[],time:string) {

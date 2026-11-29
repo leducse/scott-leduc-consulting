@@ -13,7 +13,7 @@ export type Act=(command:Command)=>Promise<boolean>;
 export function RecipeDetails({recipe,servings=recipe.servings}:{recipe:Recipe;servings?:number}){
  const r=scaledRecipe(recipe,servings);
  return <details className="recipe-details"><summary>Recipe & ingredients</summary>
-  <p>Quantities for {servings} servings. {servings!==recipe.servings&&`Instructions originated at ${recipe.servings} servings; review any count-based quantities, pan capacity and timing.`}</p><p>{r.ingredients.map(i=>`${i.quantity} ${i.unit} ${i.name}`).join(' · ')}</p>
+  <p>Quantities for {servings} servings. {servings!==recipe.servings&&`Instructions originated at ${recipe.servings} servings; review prose quantities, pan capacity and timing.`}</p><p>{r.ingredients.map(i=>`${i.quantity} ${i.unit} ${i.name}`).join(' · ')}</p>
   {r.prep.map(p=><p className="notice" key={p.id}>Earlier prep: {p.text} ({p.activeMinutes} min active)</p>)}
   <ol>{r.steps.map((s,i)=><li key={i}>{s}</li>)}</ol>
   {r.source?<p><a href={r.source.url} target="_blank" rel="noreferrer">Source: {r.source.publisher}</a><br/>{r.source.note}</p>:<p>Household original recipe</p>}
