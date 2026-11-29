@@ -1,5 +1,5 @@
 # Household meal planner
-Mode: autonomous   Depth: M   Branch: meal-survey
+Mode: autonomous   Depth: M   Project: productionization   Branch: meal-survey
 Gate: `bash scripts/gate.sh`   Checks: security, property, resiliency
 
 ## Problem
@@ -58,3 +58,20 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - Review fixes are committed separately; real cloud/SES/retailer behavior remains unverified.
 - Dependency remediation: Next.js/eslint-config-next 16.4.6, updated existing AWS v3 packages and compatible transitives; full and production npm audits both exit 0 with zero vulnerabilities. The approved two-line reconnect callback fix passes the updated hooks lint rule. All local verification was rerun with the private installation.
 - Deployment, pushes, shared writes, messages, live schedules and purchases remain outside local construction authorization.
+
+## Hosted delivery (authorized 2026-11-29)
+User requested continuing development and deployment as needed. This authorizes the
+new isolated meal deployment, required resource provisioning and publishing its feature
+branch. It does not authorize purchases, routine messages or unrelated portfolio edits.
+Estimated incremental cost: $2–$6/month at household traffic, excluding unusual usage.
+
+- [x] 12. Hosted configuration: tests prove runtime secret loading, caching, fail-closed errors and safe metadata generation without plaintext secrets in build output.
+- [ ] 13. Isolated infrastructure: validate a retained/encrypted/PITR DynamoDB table, generated secret, rotated KMS key and least-privilege branch compute role; inspect the change set before execution.
+- [ ] 14. Build and hosting isolation: Node 24 Amplify build, dedicated branch, meal-only host routing, public readiness check without household disclosure.
+- [ ] 15. Deploy and observe: publish validated feature branch, provision the reviewed stack, deploy Amplify, wait for terminal build status and inspect real anonymous/readiness behavior.
+- [ ] 16. Domain and handoff: route meals.decision-layer.com only after real hosted verification; preserve existing domain mappings and production main; record live URL and owner onboarding.
+
+Acceptance: HTTPS meal login loads; no anonymous household access; runtime secret is
+not in environment build artifacts; dedicated-role access to its table/secret works;
+main production and the original local checkout remain unchanged. Cloud account messages,
+retailer checkout and actual household selections remain user-driven.
