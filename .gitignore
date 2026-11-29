@@ -80,3 +80,6 @@ __pycache__/
 # Zip files
 *.zip
 
+
+# Local household records
+.meal-data/

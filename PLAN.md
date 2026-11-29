@@ -35,7 +35,7 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - [x] 2. Groceries and preparation: `groceries.test.mjs` proves quantity, expiry, package, and reminder calculations.
 - [x] 3. Household commands: `state.test.mjs` proves finalization, history, settings, and optimistic revisions.
 - [x] 4. Private access: `auth.test.mjs` proves tamper, expiry, scope, and CSRF rejection.
-- [ ] 5. Durable stores: `store.test.mjs` proves file persistence and conditional DynamoDB behavior with fakes.
+- [x] 5. Durable stores: `store.test.mjs` proves file persistence and conditional DynamoDB behavior with fakes.
 - [ ] 6. API integration: `http.test.mjs` proves owner/selector boundaries and input/error handling.
 - [ ] 7. Simple meal survey: browser smoke proves choices, rejection/refill, saved state, and source details.
 - [ ] 8. Plan and grocery views: browser smoke proves finalization, shopping, pantry, and cooked/skipped controls.
