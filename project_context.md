@@ -1,0 +1,129 @@
+# Household meal planner project context
+Updated: 2026-11-29
+Mode: prototype with private access and durable state.
+
+## Purpose and current status
+A simple private survey lets Scott and Amy choose dinners, finalize a varied week,
+shop from measured requirements, and record what was cooked or skipped.
+The local implementation and review fixes are complete. The 39-test gate, production
+build, localhost security/smoke and browser checks pass. Release remains blocked by
+existing dependency audit findings; dependency-remediation approval is pending.
+No push, deployment, cloud write, actual email, live schedule, cart or purchase occurred.
+
+This isolated clone is on `meal-survey`, based at `4c09470`. The separate checkout
+at `/Users/scottleduc/Projects/consulting-website` contains unrelated portfolio work
+and must remain untouched. Its installed packages are currently reused by a symlink;
+any approved installation here must first replace only the symlink with a private install.
+The pre-existing untracked HANDOFF.md is retained unchanged as historical context.
+
+## Run and verify
+- Development: `node scripts/meals-dev.mjs`.
+- Production compilation: `npm run build -- --webpack`.
+- Local built preview: `node scripts/meals-dev.mjs --built`.
+- Open `http://127.0.0.1:3107/apps/meals`.
+- Preview-only synthetic owner key: `local-demo-kitchen-access-for-preview-only`.
+- This launcher binds loopback, generates a new session-signing secret per process,
+  disables sends/scheduler, and persists data in ignored `.meal-data`.
+- `MEALS_PORT` and `MEALS_DATA_DIR` customize the local port/data directory.
+- `bash scripts/gate.sh`; `bash scripts/security.sh`; `bash scripts/smoke.sh`.
+- `npm audit --omit=dev --json` currently fails; see docs/meals/DEPENDENCY_AUDIT.md.
+
+## Architecture and key logic map
+| Boundary | File / responsibility |
+|---|---|
+| App entry | app/apps/meals/page.tsx: noindex, no-referrer, standalone kitchen |
+| Routing | proxy.ts app slug; components/layout/SiteShell.tsx bypasses portfolio chrome |
+| Client | components/meals/MealApp.tsx: session, survey, saved commands; PlanViews.tsx: plans, groceries, pantry, history |
+| Settings / sharing | SettingsPanel.tsx: reviewed imports and catalog revisions; SharingPanel.tsx: scoped links and delivery reconciliation |
+| API entry | app/api/meals/[[...path]]/route.ts -> lib/meals/runtime.ts -> http.ts |
+| Recipe contract | lib/meals/recipe.ts validates unknown input; catalog.ts has 12 source-linked household adaptations; types.ts defines records |
+| Planner | planner.ts: NY weeks, canonical repeats, vetoes, ranking, complete protein arrangement |
+| Groceries / prep | groceries.ts: compatible product identities/units/forms, usable stock allocation, packages, scaled recipe view and NY deadlines |
+| Commands | state.ts: roles, revisions, finalization, immutable snapshots, inventory, outcome history, replacements and moves |
+| Access | auth.ts: HMAC session/invite kinds, audience, expiry, generation, CSRF and origin |
+| Persistence | store.ts: local atomic files/CAS and injected conditional DynamoDB calls; aws.ts: bounded SigV4 transport |
+| Outbound | notifications.ts: current notices, claims, duplicate suppression, uncertain outcomes; email.ts: bounded SES, one attempt |
+| Verification | tests/meals, scripts/gate.sh, scripts/security.sh, scripts/meals-smoke.mjs, TESTING.md |
+
+## Data flow and trust boundaries
+Browser commands carry a session cookie, CSRF value and expected household revision.
+The API authenticates, authorizes, validates, applies a pure state transition, then
+conditionally saves the whole household. Concurrent changes return 409 for reload.
+Selectors receive only selection-relevant state, never pantry, history or allergy notes.
+
+Recipes have canonical IDs and increasing revisions. Finalized slots hold independent
+recipe snapshots. Groceries and cooking use the same snapshot and serving multiplier.
+Recipe protein controls menu variety; ingredient IDs distinguish the actual product,
+cut and form (e.g. salmon versus cod, ground pork versus chops).
+Unconfirmed or expired stock never offsets demand. Cooking without confirmed usage
+marks affected stock uncertain; measured receipts/leftovers are separate pantry entries.
+
+Finalization records planned outcomes, not cooked history. Later weeks archive frozen
+slots and preserve unresolved history. Owners can resolve past outcomes or replace a
+remaining dinner after other outcomes exist. Moving/replacing increments plan version.
+New York Monday–Sunday repeat rules and adjacent protein variety remain enforced.
+
+Link creation returns an expiring, revocable week-scoped invite. Only POST exchanges
+it for a session. The browser removes the fragment; GET/link previews never select or
+consume anything. Owner/shopping permissions stay separate from selector access.
+
+Imports fetch only explicit public source hosts with bounded, revalidated redirects,
+time and size caps, or accept pasted JSON-LD. Imported amounts, dinner timing, protein
+and prep remain review fields. No imported HTML executes, and no imported photo is reused.
+
+A reminder worker derives current tasks, suppresses obsolete versions, atomically claims
+a message, and records sent/uncertain. An uncertain send is not retried until an owner
+checks delivery and explicitly allows it. Stuck claimed records need operator review.
+Snoozes have distinct deadline keys. The local launcher cannot send messages.
+
+## Configuration and external dependencies
+Names only; never store or print real values in the repository.
+- Hosted access: MEALS_ORIGIN (HTTPS origin), MEALS_SESSION_SECRET (32+ characters),
+  MEALS_OWNER_KEY (32+), optional MEALS_HOUSEHOLD_ID.
+- Hosted data: MEALS_TABLE with string partition key `id`, AWS_REGION; the runtime uses
+  the default credential chain. GetItem is strongly consistent; PutItem is conditional.
+- Local data only: MEALS_LOCAL_ONLY=1 with a loopback origin; optional MEALS_DATA_DIR.
+- Outbound opt-in: MEALS_SEND_ENABLED=1, SES_FROM_EMAIL, MEALS_TO_EMAIL.
+- Worker authentication: MEALS_SCHEDULER_KEY (32+ characters); POST /api/meals/reminders
+  with a Bearer header. No real scheduler was created or tested.
+- Source import hosts: www.budgetbytes.com, www.canada.ca, www.myplate.gov. Other
+  sources can be entered manually; public HTTPS/source URLs do not imply image permission.
+- Retailers are store links and store-grouped text export only. Real stores, accounts,
+  availability, packages, discounts, fees, fulfillment and checkout require verification.
+
+## Decisions and implementation patterns
+DECISIONS.md is the durable decision record; PLAN.md tracks gated slices.
+Code makes exact eligibility, quantity, date and authorization decisions; no meal LLM
+is needed. Node's installed native runner avoids a second test dependency.
+Dependency injection keeps external service tests offline. Atomic compare-and-swap,
+immutable recipe snapshots and explicit uncertainty prevent silent success claims.
+
+## Known limitations and next iterations
+- Resolve the dependency audit before internet exposure; upgrade only in a private install.
+- Allergy text is a manual review note, not an automated allergen checker. Hard mushroom
+  exclusions are enforced independently. Review labels and cross-contact separately.
+- Metric instruction quantities scale; count-based prose and equipment/time estimates
+  still require review when changing servings. No nutritional or price guarantees.
+- Household settings begin at five dinners/two servings/18:30 Eastern and remain editable.
+  Budget is a note until actual prices/fees are known. Notification delivery timing is
+  recipe-derived; routine planning/reminder policies need real household setup.
+- Household JSON is capped at 300 KB; build a full export/retention/archive workflow before
+  long-term use. Local crash locks fail closed and require operator recovery.
+- Hosted identity/rate limiting, real AWS permissions, backups and delivery reconciliation
+  need a separately approved production setup. Do not interpret fake-client tests as live proof.
+- Photos intentionally use a labeled fallback. Grocery automation stops at export and
+  store handoff; real cart/ordering support is a future separately authorized integration.
+
+## Three explanations
+Principal engineer: one bounded household aggregate provides an atomic concurrency and
+idempotency boundary. Independent catalog, plan and invite versions separate recipe
+immutability, schedule invalidation and access revocation. Conservative uncertainty
+propagation protects purchase requirements and side-effect retries.
+
+Undergraduate: the browser sends a command with the version it read. If someone else
+saved first, the server asks it to reload. A finished plan contains copies of its recipes,
+so later edits cannot change that week's groceries. Tests substitute fake cloud clients.
+
+Non-technical: pick dinners together, save the week, and shop from one list. The kitchen
+remembers what actually happened and asks for review when an amount, restriction or
+message result is uncertain. Amy's link can choose meals; it cannot buy groceries.

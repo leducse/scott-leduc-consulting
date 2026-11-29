@@ -13,7 +13,7 @@ and requested mini-aidlc-auto and mini-test-auto execution on November 29, 2026.
 - `/apps` uses subdomain rewrites; SiteShell surrounds most pages with site chrome.
 - Contact POST validates input and calls SES; its success-on-error fallback is unsuitable for meal messages.
 - Existing AWS signing/credential packages can support DynamoDB without a new dependency.
-- No meal storage, auth, tests, or test gate existed. Baseline tsc and lint pass.
+- At inception no meal storage, auth, tests or test gate existed; the local feature now passes 39 tests and build.
 - Isolated local clone at 4c09470; unrelated source-checkout edits remain untouched.
 
 ## Approach and assumptions
@@ -41,8 +41,20 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 - [x] 8. Plan and grocery views: browser smoke proves finalization, shopping, pantry, and cooked/skipped controls.
 - [x] 9. Settings and recipe review: `import.test.mjs` plus browser smoke prove safe draft import and validated publication.
 - [x] 10. Sharing and reminders: `notifications.test.mjs` proves scoped links, deduplication, and obsolete-notice cancellation.
-- [ ] 11. Edge cases, security, and release audit: all tiers pass; blocked external checks are documented honestly.
+- [ ] 11. Edge cases, security, and release audit: local tests/build/browser/security pass; dependency tier remains blocked pending remediation approval (see docs/meals/DEPENDENCY_AUDIT.md).
 
 ## Production next steps
-Populate at close after verification. Deployment is a separate, explicit approval
-under the project guidance and the requested mini workflow; commits stay local.
+1. Approve dependency updates and a private install; rerun every tier until the critical/high audit findings are resolved.
+2. Configure hosted identity/abuse controls, private secrets and a DynamoDB table with least-privilege GetItem/conditional PutItem; verify a non-production integration before deployment.
+3. Verify SES sender/recipient permissions and enable delivery only after approved live checks. Provision a worker/scheduler and receipt reconciliation; no live schedule exists.
+4. Confirm household restrictions, count, servings, budget, dinner time, leftover/storage and notification policies through the app. Review count-based scaling and equipment capacity.
+5. Verify retailer accounts, exact store/session, product quantities, discounts, fees and fulfillment before any future cart adapter or checkout authorization.
+6. Add whole-household export/retention and backup recovery before the 300 KB document cap becomes operationally relevant.
+
+## Close evidence
+- 39/39 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
+- Production build, built-server smoke and 16-test localhost security tier: pass.
+- Browser: survey persistence, settings/import, groceries/pantry/export, selector isolation/revocation, scaled servings, blocked replacement, move/version and archived recipes: pass.
+- Review fixes are committed separately; real cloud/SES/retailer behavior remains unverified.
+- Existing dependency audit: 25 affected production package entries, including 2 critical; approval is required before downloading updated packages. This checkbox remains open honestly.
+- Deployment, pushes, shared writes, messages, live schedules and purchases remain outside local construction authorization.
