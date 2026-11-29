@@ -1,3 +1,4 @@
+import { fetchRecipePage, recipeDraft } from './import.ts';
 import { randomUUID } from 'node:crypto';
 import type { Actor, Household } from './types.ts';
 import type { Store } from './store.ts';
@@ -55,6 +56,11 @@ export function createHandler(d:Dependencies) {
       if(path==='/invite') {
         if(actor.role!=='owner') throw new MealError('Owner access required',403);
         return response({token:issue({role:'selector',person:'amy',household:d.household,kind:'invite',week:h.week.id,inviteVersion:h.inviteVersion},d.secret,172800,now),expires:new Date((now+172800)*1000).toISOString()});
+      }
+      if(path==='/import') {
+        if(actor.role!=='owner') throw new MealError('Owner access required',403);
+        if(typeof body.url!=='string' || body.url.length>2000 || (body.html!==undefined && typeof body.html!=='string')) throw new MealError('A recipe source URL is required');
+        return response(recipeDraft(typeof body.html==='string'?body.html:await fetchRecipePage(body.url),body.url));
       }
       if(path!=='') throw new MealError('Not found',404);
       if(!Number.isSafeInteger(body.revision) || !body.command || typeof body.command!=='object' || Array.isArray(body.command) || typeof (body.command as Command).type!=='string') throw new MealError('A command and revision are required');

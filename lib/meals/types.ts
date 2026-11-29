@@ -21,7 +21,7 @@ export type Week = {
   id: string; version: number; status: 'survey' | 'finalized';
   selected: string[]; rejected: string[]; offered: string[]; slots: Slot[];
 };
-export type Settings = { dinners: number; servings: number; dinnerTime: string; allergies: string; restrictionsConfirmed: boolean };
+export type Settings = { weeklyBudget?:number|null; dinners: number; servings: number; dinnerTime: string; allergies: string; restrictionsConfirmed: boolean };
 export type Household = {
   revision: number; inviteVersion: number; settings: Settings; recipes: Recipe[];
   preferences: Preferences; history: History[]; pantry: Lot[]; week: Week;

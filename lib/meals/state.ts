@@ -9,7 +9,7 @@ export class MealError extends Error {
 function fail(message:string,status=400):never { throw new MealError(message,status); }
 export function createHousehold(recipes:Recipe[],week=monday(addDays(localDate(),7))):Household {
   recipes.forEach(assertRecipe);
-  const h:Household={revision:0,inviteVersion:0,settings:{dinners:5,servings:2,dinnerTime:'18:30',allergies:'',restrictionsConfirmed:false},recipes:structuredClone(recipes),preferences:{},history:[],pantry:[],shopping:{},notifications:{},week:{id:week,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]}};
+  const h:Household={revision:0,inviteVersion:0,settings:{weeklyBudget:null,dinners:5,servings:2,dinnerTime:'18:30',allergies:'',restrictionsConfirmed:false},recipes:structuredClone(recipes),preferences:{},history:[],pantry:[],shopping:{},notifications:{},week:{id:week,version:1,status:'survey',selected:[],rejected:[],offered:[],slots:[]}};
   h.week.offered=candidates(h).slice(0,8).map(r=>r.id);return h;
 }
 export type Command =
@@ -45,6 +45,7 @@ export function command(current:Household,c:Command,actor:Actor,revision:number,
     case 'settings': {
       survey();const s={...h.settings,...c.settings};
       if(!Number.isInteger(s.dinners)||s.dinners<1||s.dinners>7||!Number.isInteger(s.servings)||s.servings<1||s.servings>12||typeof s.allergies!=='string'||s.allergies.length>1000||typeof s.restrictionsConfirmed!=='boolean') fail('Check dinners, servings and restrictions');
+      if(s.weeklyBudget!==undefined && s.weeklyBudget!==null && (!Number.isFinite(s.weeklyBudget)||s.weeklyBudget<0||s.weeklyBudget>5000)) fail('Budget must be a nonnegative amount');
       dinnerInstant(w.id,s.dinnerTime);
       if(w.selected.length>s.dinners) fail('Remove extra chosen meals first');
       h.settings=s;break;
