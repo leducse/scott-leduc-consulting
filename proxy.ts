@@ -1,3 +1,5 @@
+import hosted from './lib/meals/hosted-config.json';
+import { hostedPath } from './lib/meals/hosted';
 import { NextRequest, NextResponse } from "next/server";
 
 const APP_SLUGS = new Set(["meals", "recallgraph-ai", "virtual-data-scientist"]);
@@ -10,6 +12,9 @@ function subdomainFromHost(host: string) {
 }
 
 export function proxy(request: NextRequest) {
+  const action=hostedPath(request.nextUrl.pathname,(hosted as {origin?:string}).origin);
+  if(action==='deny')return new NextResponse('Not found',{status:404});
+  if(action==='redirect')return NextResponse.redirect(new URL('/apps/meals',request.url));
   const subdomain = subdomainFromHost(request.headers.get("host") ?? "");
   const { pathname } = request.nextUrl;
 
@@ -36,5 +41,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!.*\\..*).*)"],
+  matcher: ["/:path*"],
 };

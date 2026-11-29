@@ -13,3 +13,10 @@ test('build metadata allowlists non-secret runtime settings and rejects unsafe h
  assert.throws(()=>buildMetadata({MEALS_ORIGIN:'http://evil.example.com'}));
  assert.deepEqual(buildMetadata({}),{});
 });
+test('dedicated hosting exposes only meal routes and required assets',async()=>{
+ const {hostedPath}=await import('../../lib/meals/hosted.ts');
+ assert.equal(hostedPath('/','https://meals.example.com'),'redirect');
+ for(const path of ['/apps/meals','/api/meals','/api/meals/health','/_next/static/a.js','/favicon.svg'])assert.equal(hostedPath(path,'https://meals.example.com'),'allow');
+ for(const path of ['/api/contact','/api/apps/virtual-data-scientist/artifacts/a.json','/about','/api/meals-other'])assert.equal(hostedPath(path,'https://meals.example.com'),'deny');
+ assert.equal(hostedPath('/about',undefined),'allow');
+});

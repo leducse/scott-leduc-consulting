@@ -54,6 +54,7 @@ export function createHandler(d:Dependencies) {
         const token=issue({...claims,kind:'session'},d.secret,lifetime,now);
         return response({ok:true},200,{'set-cookie':sessionCookie(token,d.origin.startsWith('https:'),lifetime)});
       }
+      if(path==='/health'&&request.method==='GET'){await d.store.load();return response({status:'ready'});}
       const actor=verify(cookieToken(request),d.secret,d.household,'session',now);
       const h=await d.store.load();if(!h) throw new MealError('Household is not ready',503);scope(actor,h);
       if(request.method==='GET' && path==='') return response({state:visible(h,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver}});

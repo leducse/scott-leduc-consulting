@@ -23,3 +23,8 @@ export function hostedAccess(fetchSecret:(id:string)=>Promise<{SecretString?:str
     })();cache.set(id,{expires:now+300000,value});return value;
   };
 }
+export function hostedPath(path:string,origin?:string):'allow'|'deny'|'redirect' {
+  if(!origin)return 'allow';
+  if(path==='/')return 'redirect';
+  return path==='/apps/meals'||path.startsWith('/apps/meals/')||path==='/api/meals'||path.startsWith('/api/meals/')||path.startsWith('/_next/')||path==='/favicon.svg'?'allow':'deny';
+}

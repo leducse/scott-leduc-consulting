@@ -45,3 +45,6 @@ test('HTTP rejects malformed known commands and recipe drafts with explicit clie
   const result=await handler(req('',{revision:0,command},cookie,v.csrf));assert.equal(result.status,400,JSON.stringify(command));
  }
 });
+test('readiness verifies storage without disclosing or changing household records',async()=>{
+ const {handler,req}=setup();const r=await handler(req('/health'));assert.equal(r.status,200);assert.deepEqual(await r.json(),{status:'ready'});assert.equal((await handler(req())).status,401);
+});
