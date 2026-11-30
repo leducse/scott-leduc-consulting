@@ -55,3 +55,11 @@ https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
 - Choice: align amplify.yml with the infrastructure BuildSpec: Node 24, install without lifecycle scripts, metadata generation, the full gate, production audit and webpack build. A regression test requires metadata preparation before compilation. Verify real runtime behavior after every deployment.
 - Tradeoff: the patched Next.js 16 version is newer than Amplify's documented feature matrix. Keep deployment isolated and require actual routing/readiness checks before custom-domain cutover.
 - Revisit if: Amplify runtime behavior fails or the repository build and infrastructure specifications diverge.
+
+## D-9: Managed, selection-only account for Amy (2026-11-30)
+- Context: Scott wants a familiar username/password login and selected meal-selection access only. The existing link expires with the week and the owner key is inconvenient to share.
+- Choice: Cognito Lite manages credentials, first-login password replacement and throttling. Disable self-signup and automatic messages; allow an owner to create/reset Amy's temporary password inside the kitchen. A permanent app membership binds the provider subject and revocation version, with selection-only permissions and personal preferences. Remembered cookies last up to 30 days; removing/resetting membership invalidates them.
+- Tradeoff: passwords add a managed service and first-login setup. No MFA is required for this private household use. Owner-key recovery and existing scoped links remain available. Passwords are never stored in household JSON or logs.
+- Cost: Cognito Lite's shared 10,000-MAU monthly free tier normally covers two users; no paid add-ons, SMS or email delivery are enabled.
+- Revisit if: more households or account recovery needs justify a broader identity flow.
+- Sources: https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html ; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html ; https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html ; https://aws.amazon.com/cognito/pricing/

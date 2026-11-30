@@ -81,3 +81,25 @@ release passes HTTPS login, readiness 200, anonymous state 401, unrelated routes
 and root redirect 307. Desktop/mobile login layouts pass. Domain root/www still map
 to unchanged main production; source checkout baselines match. Owner sign-in,
 cloud save/reload and household review are the next user-driven steps.
+
+## Persistent member sign-in (2026-11-30)
+Scott requested a username/password account for Amy and explicitly chose meal-selection
+access only. Continue productionization with the mini workflows and existing deploy
+permission. The owner key remains valid; do not change household meals/preferences.
+Use Cognito Lite for managed passwords and throttling, with self-signup disabled,
+no MFA requirement and no email/SMS sends. New credentials are entered only in the app.
+Amy uses the stable kitchen URL and can remember this device for 30 days. Owner creation
+uses a temporary password; Amy must choose her own password on first sign-in.
+
+- [ ] 17. Persistent restricted membership: claims bind to the current member identity/version; survive week changes but fail after disable/reset; member commands/projection remain selection-only.
+- [ ] 18. Managed credentials: injected Cognito adapter proves suppressed provisioning, password challenges, subject binding and safe errors without network calls.
+- [ ] 19. Member HTTP flow: owner-only create/reset/disable, CAS, CSRF/origin, password sign-in and remembered sessions; preserve existing owner/invite access.
+- [ ] 20. Usable sign-in and membership controls: browser verifies first-password setup, remembered login, restricted navigation and owner management at desktop/mobile sizes.
+- [ ] 21. Hosted identity: retained admin-only Cognito pool/client, exact-pool IAM and allowlisted non-secret runtime metadata; reviewed change set preserves existing resources.
+- [ ] 22. Final verification and release: gate/build/security/audits, read-only review, deployed login/readiness/isolation checks, updated onboarding and limitations.
+
+Security guidance: OWASP Authentication Cheat Sheet and Cognito API documentation.
+Specialist security scanners remain unavailable; do not claim their checks ran.
+Cognito Lite has a shared 10,000-MAU monthly free tier; two household users are normally
+within it. If already exhausted, base MAU charges are cents at this scale. Existing
+hosting cost estimate remains $2–$6/month, with actual usage/builds billed separately.
