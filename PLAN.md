@@ -13,7 +13,7 @@ and requested mini-aidlc-auto and mini-test-auto execution on November 29, 2026.
 - `/apps` uses subdomain rewrites; SiteShell surrounds most pages with site chrome.
 - Contact POST validates input and calls SES; its success-on-error fallback is unsuitable for meal messages.
 - Existing AWS signing/credential packages can support DynamoDB without a new dependency.
-- At inception no meal storage, auth, tests or test gate existed; the feature now passes 48 tests and build.
+- At inception no meal storage, auth, tests or test gate existed; the feature now passes 64 tests and build.
 - Isolated local clone at 4c09470; unrelated source-checkout edits remain untouched.
 
 ## Approach and assumptions
@@ -45,15 +45,15 @@ planned separately to keep changes under 400 lines, excluding recipe fixtures.
 
 ## Production next steps
 1. Keep the gate, production build, localhost security/smoke and full dependency audit as prerequisites for future releases; dependency remediation is complete in this private checkout.
-2. Complete first-owner sign-in and cloud save/reload; review household settings. The private branch, generated access secret, least-privilege role and retained DynamoDB table are provisioned. Add identity/abuse controls before broader exposure.
+2. Complete real member provisioning/first-password setup and a cloud save/reload; review household settings. The private branch, generated access secret, least-privilege role and retained DynamoDB table are provisioned. Add identity/abuse controls before broader exposure.
 3. Verify SES sender/recipient permissions and enable delivery only after approved live checks. Provision a worker/scheduler and receipt reconciliation; no live schedule exists.
 4. Confirm household restrictions, count, servings, budget, dinner time, leftover/storage and notification policies through the app. Review count-based scaling and equipment capacity.
 5. Verify retailer accounts, exact store/session, product quantities, discounts, fees and fulfillment before any future cart adapter or checkout authorization.
 6. Add whole-household export/retention and backup recovery before the 300 KB document cap becomes operationally relevant.
 
 ## Close evidence
-- 48/48 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
-- Production build, built-server smoke and 17-test localhost security tier: pass.
+- 64/64 native tests; TypeScript; ESLint; scoped secret-pattern scan: pass.
+- Production build, built-server smoke and 39-test localhost security tier: pass.
 - Browser: survey persistence, settings/import, groceries/pantry/export, selector isolation/revocation, scaled servings, blocked replacement, move/version and archived recipes: pass.
 - Review fixes are committed separately; hosted readiness verifies real secret/table access. Real SES/retailer behavior remains unverified.
 - Dependency remediation: Next.js/eslint-config-next 16.4.6, updated existing AWS v3 packages and compatible transitives; full and production npm audits both exit 0 with zero vulnerabilities. The approved two-line reconnect callback fix passes the updated hooks lint rule. All local verification was rerun with the private installation.
@@ -96,10 +96,16 @@ uses a temporary password; Amy must choose her own password on first sign-in.
 - [x] 19. Member HTTP flow: owner-only create/reset/disable, CAS, CSRF/origin, password sign-in and remembered sessions; preserve existing owner/invite access. Persist revocation/setup intent before provider writes; recover interrupted creation and reject stale reset completion.
 - [x] 20. Usable sign-in and membership controls: browser verifies first-password setup, remembered login, restricted navigation and owner management at desktop/mobile sizes.
 - [x] 21. Hosted identity: retained admin-only Cognito pool/client, exact-pool IAM and allowlisted non-secret runtime metadata; reviewed change set preserves existing resources.
-- [ ] 22. Final verification and release: gate/build/security/audits, read-only review, deployed login/readiness/isolation checks, updated onboarding and limitations.
+- [x] 22. Final verification and release: gate/build/security/audits, read-only review, deployed login/readiness/isolation checks, updated onboarding and limitations.
 
 Security guidance: OWASP Authentication Cheat Sheet and Cognito API documentation.
 Specialist security scanners remain unavailable; do not claim their checks ran.
 Cognito Lite has a shared 10,000-MAU monthly free tier; two household users are normally
 within it. If already exhausted, base MAU charges are cents at this scale. Existing
 hosting cost estimate remains $2–$6/month, with actual usage/builds billed separately.
+
+Member release close: Amplify job 4 at 580f03e succeeded. The live custom domain
+passes login 200, readiness 200, anonymous state 401, unrelated routes 404 and root
+redirect 307. New member/owner login modes and remembered-device control pass desktop
+and mobile checks. Real account provisioning/password replacement remains user-driven;
+no real accounts, household changes or messages were created by automated verification.

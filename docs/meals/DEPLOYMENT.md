@@ -1,6 +1,6 @@
 # Private meal hosting
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 Mode: isolated private beta. Existing production `main` is preserved.
 
 ## Target and scope
@@ -53,6 +53,49 @@ before finalizing the first real week. Create Amy's scoped link from Sharing.
 
 Email/scheduler delivery remains disabled and the meal role has no SES sending grant.
 No retailer cart or purchase integration is enabled.
+
+## Amy’s member sign-in
+- Owner: open Sharing, add a username (default amy) and a temporary password of
+  15–256 characters without spaces. Share those credentials directly with Amy; the app
+  sends no message. Your existing owner key and sessions keep working.
+- Amy: open the same live kitchen URL, use Member sign in, enter the temporary
+  credentials and choose a new password. Remember this device uses a 30-day HttpOnly,
+  Secure, SameSite cookie; a reset/removal invalidates it. No AWS login or MFA is required.
+- Permissions: choose/reject meals and save Amy’s preferences. No shopping, pantry,
+  settings, account management, finalization or household-history access. Access persists
+  across weeks. Scott remains the household owner.
+- Reset/remove: use Sharing. Uncertain setup stays disabled; wait five minutes, reload
+  and retry. An interrupted creation can resume with the same username. The temporary
+  password expires after seven days if unused. Existing week links are independent;
+  revoke selection links separately when withdrawing all selection access.
+- Identity: retained, deletion-protected Cognito Lite pool us-east-1_D3CpBWqjN, an
+  app client without a client secret, admin-only signup and password recovery, no
+  email/SMS, no mandatory MFA. IAM allows only exact-pool create/read/reset actions.
+- Cost: the shared 10,000-MAU free tier normally covers this household; no paid identity
+  add-ons are enabled. Existing hosting estimates are not a cap.
+- First real provisioning/login/reset remains an owner/Amy onboarding check. Local
+  synthetic tests do not establish actual Cognito account behavior.
+
+## Member release (2026-11-30)
+- CloudFormation update completed after a reviewed change set: add MemberPool/MemberClient,
+  modify branch metadata and compute-role policy, no replacement or household-table/secret
+  modification. Native validation had no errors. Actual pool configuration is Lite,
+  admin-only, deletion protected, 15-character policy and MFA off.
+- IAM simulation allows create/read/reset on the meal pool and denies another pool.
+- Full gate: 64 tests/type/lint/scoped secret checks; production webpack build; 39-test
+  local security tier plus built-server smoke; full/production audits: all pass, zero
+  dependency findings. Read-only release review cleared confirmed blockers.
+- Production UI with the real local handler and synthetic identity passed account
+  creation, first password, saved preferences/choices, reset revocation and desktop/mobile
+  layouts. Tests have not written real household/account data.
+- Amplify job 4 at 580f03e succeeded (build/deploy/verify). Live custom-domain checks
+  pass with TLS verification: login 200, readiness 200, anonymous state 401, contact
+  and dotted legacy API 404, root redirect 307. Desktop/mobile member login, remembered
+  device and owner-access modes render correctly with no overflow. Browser console
+  contains only the expected anonymous 401. No real credentials were entered.
+- Main deployment metadata, root/www domain mappings and original checkout manifest/
+  working-tree baselines remain unchanged. Documentation-only commits after 580f03e
+  do not require another runtime release.
 
 ## Deployment record
 - CloudFormation decision-layer-meals: CREATE_COMPLETE, then UPDATE_COMPLETE for the
@@ -108,3 +151,9 @@ before execution and preserve existing domain mappings.
 - https://aws.amazon.com/amplify/pricing/
 - https://aws.amazon.com/dynamodb/pricing/
 - https://aws.amazon.com/secrets-manager/pricing/
+
+Member identity sources:
+- https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html
+- https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html
+- https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUser.html
+- https://aws.amazon.com/cognito/pricing/

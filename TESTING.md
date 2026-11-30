@@ -1,13 +1,13 @@
 # Testing
-Last audited: 2026-11-29
+Last audited: 2026-11-30
 Scope: the private household meal feature; existing portfolio behavior receives type/lint/build coverage only.
 
 ## Commands and actual results
 | Tier | Command | Latest result |
 |---|---|---|
-| Gate | `bash scripts/gate.sh` | PASS: 48 tests, TypeScript, ESLint, scoped secret patterns; about 4 seconds |
+| Gate | `bash scripts/gate.sh` | PASS: 64 tests, TypeScript, ESLint, scoped secret patterns; about 4 seconds |
 | Build | `npm run build -- --webpack` | PASS: production compilation, page generation and meal routes |
-| Local security | `bash scripts/security.sh` | PASS: 17 boundary tests, scoped secret patterns, built-server smoke / HTTP abuse checks |
+| Local security | `bash scripts/security.sh` | PASS: 39 boundary tests, scoped secret patterns, built-server smoke / HTTP abuse checks |
 | Smoke | `bash scripts/smoke.sh` | PASS via local security: starts a built server with a temporary store and synthetic credentials |
 | Read-only smoke | `bash scripts/smoke.sh http://127.0.0.1:3107` | Available; rejects non-loopback targets; checks page and unauthorized API only |
 | Dependencies | `npm audit --omit=dev --json` and `npm audit --json` | PASS: zero vulnerabilities in production and full dependency trees; see DEPENDENCY_AUDIT.md |
@@ -35,9 +35,12 @@ Webpack remains the validated build mode. After the Next.js update, legacy gener
 | http.test.mjs: integration / abuse | Native Request/Response, owner/selector sessions, projections, revocation, caps, malformed commands, safe errors, storage readiness | 5 |
 | import.test.mjs: parser / abuse | Review-draft uncertainty, JSON-LD errors, host restriction, redirect escape, oversize, transport failure | 3 |
 | notifications.test.mjs: regression / resiliency | Current version notices, move/skip cancellation, single claims, uncertain sends, done/snooze, reviewed retries | 5 |
-| hosted.test.mjs: unit / security | Runtime secret cache/failure, non-secret metadata, dedicated host route isolation | 3 |
-| infrastructure.test.mjs: configuration / security | Retained encrypted state, least-privilege role/trust, required build preparation | 3 |
-| Total | All tests observed red before implementation or regression fix | 48 |
+| hosted.test.mjs: unit / security | Runtime secret cache/failure, non-secret metadata, host isolation, pool/client region validation | 4 |
+| infrastructure.test.mjs: configuration / security | Retained state, least-privilege trust, build preparation, admin-only retained identity | 4 |
+| member-scope.test.mjs: authorization | Cross-week access, subject/version revocation, own preferences, selection-only projection/commands | 2 |
+| identity.test.mjs: integration / resiliency | Suppressed creation, forced temporary reset, challenge/GetUser binding, sanitized errors, interrupted-create recovery | 4 |
+| member-http.test.mjs: integration / security | Owner-only management, first password, remembered cookie, disabled/reset sessions, wrong subject, setup-kind separation, CAS/provider failure, operation ordering/lease recovery | 8 |
+| Total | Behavioral regressions observed red; additional interleaving coverage | 64 |
 
 These layers overlap: the same test may exercise both a boundary and a regression.
 Deterministic generated loops cover date and quantity invariants; no property-test
@@ -59,6 +62,23 @@ Both development and production builds were checked, at 1360 x 1000 and 390 x 84
 - The updated React hooks lint rule catches the original reconnect callback self-reference; the approved named-function fix passes without suppressing the rule.
 - Local browser runs perform no real messages, schedules, carts or orders. Authorized cloud provisioning and read-only hosted checks are recorded in docs/meals/DEPLOYMENT.md.
 
+## Member browser verification (2026-11-30)
+The actual development and webpack production UI were exercised with the real HTTP
+handler and a loopback-only, in-memory Cognito fixture (helpers/member-preview.mjs).
+Separate owner/member browser contexts verified create, first-password confirmation,
+30-day HttpOnly/SameSite cookie, preference/choice save and reload, restricted navigation,
+stale owner revision, removal/reset, rejected old password and reset recovery. Switching
+from an owner Sharing tab to member login clears the owner panel. Desktop 1360 x 1000
+and mobile 390 x 844 have no horizontal overflow. No real accounts or household state
+were created or changed by these tests. Real Cognito first-use remains an owner-driven
+check after release; managed-service fakes are not live account proof.
+
+Review reproduced reset/CAS and overlapping-reset holes; fixes persist disabled setup
+state before provider calls and serialize credentials with a five-minute lease. Unknown
+completion stays disabled until recovery after expiry. Tests exercise failures, retries,
+concurrent preferences/removal and rejected overlapping resets. Read-only review cleared
+confirmed blockers after the fixes.
+
 ## Hosted verification (authorized deployment)
 Amplify jobs 2 and 3 succeeded at fc9db66. On the final custom domain:
 HTTPS login 200, readiness 200 with only status:ready, anonymous state 401, contact
@@ -67,6 +87,11 @@ login at 390 x 844 and 1360 x 1000 with no overflow; only the expected anonymous
 appears in the console. Real secret/table reads succeed; IAM simulation permits only
 the intended household write scope. No authenticated cloud household was modified.
 Existing main metadata, root/www mappings and original checkout baselines match.
+
+The member release, Amplify job 4 at 580f03e, also succeeded on 2026-11-30. The six
+custom-domain HTTPS checks still pass. Member login, remember control and owner fallback
+render at both viewport sizes with no overflow; only the expected anonymous 401 is
+logged. No real credentials were entered and no real account was provisioned by tests.
 
 ## Security inventory
 | Check | Tool / approach | Status |
@@ -81,8 +106,8 @@ Guidance: docs/SECURITY.md, Next data-security guidance, OWASP REST Security Che
 and DynamoDB conditional PutItem documentation (links in DECISIONS.md).
 
 ## Ranked remaining gaps
-1. Cloud persistence and delivery: hosted readiness validates real secret resolution and DynamoDB reads; IAM simulation checks the intended write scope. An authenticated cloud save/reload and backup restore drill remain user onboarding checks. SES sender verification and live receipt reconciliation remain untested.
-2. Hosted access: private owner-key/session logic is deployed; distributed abuse prevention and identity onboarding remain follow-ups for broader use.
+1. Real member onboarding: managed account creation, first-password setup and reset must be exercised by the owner/Amy in the hosted app. Unit/integration/browser tests use injected identity. Hosted readiness covers real secret/table reads; IAM simulation confirms exact-pool account administration and denies another pool. Backup restore, SES sending and receipt reconciliation remain untested.
+2. Hosted access: Amy has managed selection-only password sign-in and revocable remembered sessions; Scott retains owner-key access. Edge-wide abuse controls and broader identity/account recovery remain follow-ups for wider use. The five-minute credential lease assumes provider operations stay within documented local time bounds.
 3. Delivery operations: uncertain sends have an explicit review UI; stuck claimed sends need operator investigation, with no automatic claim reset.
 4. Food/retail review: allergy notes require human screening; count-based instruction scaling, equipment capacity, food storage, product labels, store/session, price, discount and fulfillment remain household review duties.
 5. Retention: the household document is capped at 300 KB; a full export/archive workflow is a production follow-up. No deletion of household data was implemented.

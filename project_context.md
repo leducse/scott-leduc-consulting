@@ -1,17 +1,22 @@
 # Household meal planner project context
-Updated: 2026-11-29
+Updated: 2026-11-30
 Mode: productionization of an isolated private household beta.
 
 ## Purpose and current status
 A simple private survey lets Scott and Amy choose dinners, finalize a varied week,
 shop from measured requirements, and record what was cooked or skipped.
-The meal implementation and dependency remediation pass the 48-test gate, production
+The meal implementation and dependency remediation pass the 64-test gate, production
 build, localhost security/smoke, desktop/mobile browser checks and full/production audits
 (zero vulnerabilities). The user authorized isolated AWS hosting on November 29; the
 meal-survey branch is published and decision-layer-meals resources are provisioned.
-Live: https://meals.decision-layer.com/apps/meals. The final Amplify job 3 at fc9db66
+Live: https://meals.decision-layer.com/apps/meals. The current Amplify job 4 at 580f03e
 passes HTTPS, readiness, anonymous authorization and route isolation, plus mobile/desktop
 login checks. See docs/meals/DEPLOYMENT.md for access setup and rollback evidence.
+Amy now has an owner-managed, selection-only username/password implementation. Cognito
+Lite resources are provisioned; the member-account release is tracked in DEPLOYMENT.md.
+Scott retains owner-key access. Live member/owner login modes render correctly at
+desktop/mobile sizes. Automated tests have not created real household accounts; the
+owner and Amy complete first real provisioning/password replacement inside the app.
 No actual email, live schedule, cart or purchase has been performed.
 
 This isolated clone is on `meal-survey`, based at `4c09470`. The separate checkout
@@ -47,7 +52,9 @@ The pre-existing untracked HANDOFF.md is retained unchanged as historical contex
 | Planner | planner.ts: NY weeks, canonical repeats, vetoes, ranking, complete protein arrangement |
 | Groceries / prep | groceries.ts: compatible product identities/units/forms, usable stock allocation, packages, scaled recipe view and NY deadlines |
 | Commands | state.ts: roles, revisions, finalization, immutable snapshots, inventory, outcome history, replacements and moves |
-| Access | auth.ts: HMAC session/invite kinds, audience, expiry, generation, CSRF and origin |
+| Access | auth.ts: separate session/invite/password-challenge kinds, expiry, membership generations, CSRF/origin |
+| Managed member | identity.ts: Cognito password/challenge/GetUser binding; membership.ts: disabled intent, CAS and credential-operation lease |
+| Account UI | KitchenLogin.tsx: member/owner modes and first password; MemberPanel.tsx: owner create/reset/remove in Sharing |
 | Persistence | store.ts: atomic files/CAS and conditional DynamoDB; aws.ts: bounded SigV4 transport |
 | Hosted access | hosted.ts: runtime secret cache and metadata allowlist; runtime.ts: server initialization; infra/meals.json: retained AWS resources |
 | Outbound | notifications.ts: current notices, claims, duplicate suppression, uncertain outcomes; email.ts: bounded SES, one attempt |
@@ -57,7 +64,9 @@ The pre-existing untracked HANDOFF.md is retained unchanged as historical contex
 Browser commands carry a session cookie, CSRF value and expected household revision.
 The API authenticates, authorizes, validates, applies a pure state transition, then
 conditionally saves the whole household. Concurrent changes return 409 for reload.
-Selectors receive only selection-relevant state, never pantry, history or allergy notes.
+Selectors and Amy's persistent member account receive only selection-relevant state, never
+pantry, history, account records or allergy notes. Every member session is checked against
+the current provider subject, enabled flag and revocation version, independent of week.
 
 Recipes have canonical IDs and increasing revisions. Finalized slots hold independent
 recipe snapshots. Groceries and cooking use the same snapshot and serving multiplier.
@@ -84,12 +93,22 @@ a message, and records sent/uncertain. An uncertain send is not retried until an
 checks delivery and explicitly allows it. Stuck claimed records need operator review.
 Snoozes have distinct deadline keys. The local launcher cannot send messages.
 
+Member create/reset persists a disabled versioned intent before provider writes. A
+five-minute lease serializes credential changes and survives removal/uncertain failures.
+Only matching completion re-enables access; retries after lease expiry can recover an
+interrupted provider username. Passwords/tokens stay out of household records and logs.
+A separate three-minute signed password challenge cannot authorize household reads.
+Remembered member cookies last 30 days and are invalidated by membership reset/removal.
+
 ## Configuration and external dependencies
 Names only; never store or print real values in the repository.
 - Hosted metadata: MEALS_ORIGIN (HTTPS), MEALS_TABLE, MEALS_AUTH_SECRET_ID (ARN),
   MEALS_AWS_REGION and optional MEALS_HOUSEHOLD_ID. scripts/meals-build-config.mjs
   writes only these non-secret values. The server retrieves its own generated access key
   through the dedicated compute role and derives the session key; plaintext is never built in.
+- Hosted member metadata: MEALS_USER_POOL_ID and MEALS_USER_POOL_CLIENT_ID (both
+  non-secret). Only the exact retained member pool grants AdminCreateUser/AdminGetUser/
+  AdminSetUserPassword to the branch role. Self-signup and automatic messages are disabled.
 - Hosted data uses string partition key `id`; the role is scoped to `household`. GetItem is
   strongly consistent; PutItem is conditional. Access refreshes every five minutes.
 - Local data only: MEALS_LOCAL_ONLY=1 with a loopback origin; optional MEALS_DATA_DIR.
@@ -120,7 +139,7 @@ immutable recipe snapshots and explicit uncertainty prevent silent success claim
 - Household JSON is capped at 300 KB; build a full export/retention/archive workflow before
   long-term use. Local crash locks fail closed and require operator recovery.
 - The dedicated cloud role and retained table are provisioned; live evidence is recorded in
-  DEPLOYMENT.md. Public identity onboarding/distributed abuse protection, restore drills
+  DEPLOYMENT.md. Broader identity onboarding/distributed abuse protection, restore drills
   and real delivery reconciliation remain follow-ups. Never treat fake tests as live proof.
 - Next.js 16 is newer than Amplify's documented feature matrix; real routing/readiness
   checks are mandatory after releases. Keep deployment isolated from the main website.
@@ -131,12 +150,16 @@ immutable recipe snapshots and explicit uncertainty prevent silent success claim
 Principal engineer: one bounded household aggregate provides an atomic concurrency and
 idempotency boundary. Independent catalog, plan and invite versions separate recipe
 immutability, schedule invalidation and access revocation. Conservative uncertainty
-propagation protects purchase requirements and side-effect retries.
+propagation protects purchase requirements and side-effect retries. A persisted disabled
+credential intent and operation lease protect the separate provider-write/CAS boundary.
 
 Undergraduate: the browser sends a command with the version it read. If someone else
 saved first, the server asks it to reload. A finished plan contains copies of its recipes,
-so later edits cannot change that week's groceries. Tests substitute fake cloud clients.
+so later edits cannot change that week's groceries. Password setup temporarily disables
+member access and enables it only after a matching successful save. Tests substitute
+fake cloud clients.
 
 Non-technical: pick dinners together, save the week, and shop from one list. The kitchen
 remembers what actually happened and asks for review when an amount, restriction or
-message result is uncertain. Amy's link can choose meals; it cannot buy groceries.
+message result is uncertain. Amy can sign in and choose meals with her own preferences;
+she cannot change owner settings or buy groceries.

@@ -1,13 +1,13 @@
 # Meal planner dependency audit
 
-Audited: 2026-11-29
+Audited: 2026-11-30
 
 ## Current result
 User-approved local remediation is installed. Both `npm audit --json` and
 `npm audit --omit=dev --json` exit 0 and report zero vulnerabilities in all severity
 categories. This reports known advisory coverage, not a guarantee that no vulnerabilities exist.
-Current verification passes with the private installation: 48 native tests, TypeScript,
-ESLint, scoped secret patterns, production build, 17 security boundary tests plus
+Current verification passes with the private installation: 64 native tests, TypeScript,
+ESLint, scoped secret patterns, production build, 39 security boundary tests plus
 built-server smoke, and desktop/mobile browser paths. The approved two-line named
 reconnect callback fixes the updated hooks lint rule without suppressing it. A read-only
 review found no new blocking dependency or patch findings.
@@ -34,6 +34,9 @@ the pre-install baseline.
 The initial post-install audit had eight remaining entries (one production and seven
 development). Compatible transitive patches cleared those too, including source-map-js,
 minimatch, brace-expansion, flatted, js-yaml, picomatch, ajv and humanfs.
+
+The member-account release reuses existing SigV4 packages and native fetch; no new
+dependency was added. Full and production audits were rerun on 2026-11-30 and remain zero.
 
 ## Before approved remediation
 
