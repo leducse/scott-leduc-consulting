@@ -3,12 +3,14 @@ import type { Deliver } from './notifications.ts';
 import { fetchRecipePage, recipeDraft } from './import.ts';
 import { randomUUID } from 'node:crypto';
 import type { Actor, Household } from './types.ts';
+import type { Identity } from './identity.ts';
+import { updateMember } from './membership.ts';
 import type { Store } from './store.ts';
 import { command, MealError } from './state.ts';
 import type { Command } from './state.ts';
 import { candidates, localDate } from './planner.ts';
 import { cookieToken, issue, ownerKeyMatches, requireCsrf, requireOrigin, scope, sessionCookie, verify } from './auth.ts';
-export type Dependencies={store:Store;initial:()=>Household;secret:string;ownerKey:string;household:string;origin:string;now?:()=>number;deliver?:Deliver;workerKey?:string};
+export type Dependencies={store:Store;initial:()=>Household;secret:string;ownerKey:string;household:string;origin:string;now?:()=>number;deliver?:Deliver;workerKey?:string;identity?:Identity};
 export const response=(body:unknown,status=200,headers:Record<string,string>={})=>Response.json(body,{status,headers:{'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff',...headers}});
 export async function jsonBody(request:Request):Promise<Record<string,unknown>> {
   if(!request.headers.get('content-type')?.startsWith('application/json')) throw new MealError('Use a JSON request',415);
@@ -42,25 +44,46 @@ export function createHandler(d:Dependencies) {
         const body=await jsonBody(request);
         if(now>=reset) {attempts=0;reset=now+600;}
         if(++attempts>20) throw new MealError('Too many sign-in attempts. Try again later.',429);
-        let claims;
+        let claims:Actor&{household:string;exp?:number},lifetime=43200;
         if(typeof body.ownerKey==='string' && ownerKeyMatches(body.ownerKey,d.ownerKey)) {
           claims={role:'owner' as const,person:'scott' as const,household:d.household};
           if(!await d.store.load()) await d.store.save(d.initial(),null);
+        } else if(typeof body.username==='string'){
+          if(!d.identity)throw new MealError('Member sign-in is not configured',503);
+          const h=await d.store.load(),member=h?.member;
+          if(!member?.enabled||body.username.trim().toLowerCase()!==member.username)throw new MealError('Username or password is incorrect. Ask Scott if you need a reset.',401);
+          let session;
+          if(body.session!==undefined){
+            if(typeof body.session!=='string')throw new MealError('Sign in again to set your password',401);
+            const c=verify(body.session,d.secret,d.household,'password',now);scope(c,h!);session=c.challenge;
+          }
+          const result=await d.identity.signIn({username:member.username,password:body.password,session,newPassword:body.newPassword});
+          if(result.kind==='new-password')return response({challenge:'new-password',session:issue({role:'member',person:'amy',memberId:member.subject,memberVersion:member.version,household:d.household,kind:'password',challenge:result.session},d.secret,180,now)});
+          const current=await d.store.load();
+          claims={role:'member' as const,person:'amy' as const,household:d.household,memberId:result.subject,memberVersion:member.version};
+          if(!current)throw new MealError('Household is not ready',503);scope(claims,current);
+          lifetime=body.remember===true?2592000:43200;
         } else if(typeof body.invite==='string') {
           const c=verify(body.invite,d.secret,d.household,'invite',now);const h=await d.store.load();
           if(!h) throw new MealError('Household is not ready',503);scope(c,h);claims=c;
         } else throw new MealError('Access key or selection link is invalid',401);
-        const lifetime='exp' in claims?Math.min(43200,claims.exp-now):43200;
+        if(claims.exp!==undefined)lifetime=Math.min(43200,claims.exp-now);
         const token=issue({...claims,kind:'session'},d.secret,lifetime,now);
         return response({ok:true},200,{'set-cookie':sessionCookie(token,d.origin.startsWith('https:'),lifetime)});
       }
       if(path==='/health'&&request.method==='GET'){await d.store.load();return response({status:'ready'});}
       const actor=verify(cookieToken(request),d.secret,d.household,'session',now);
       const h=await d.store.load();if(!h) throw new MealError('Household is not ready',503);scope(actor,h);
-      if(request.method==='GET' && path==='') return response({state:visible(h,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver}});
+      const payload=(state:Household)=>({state:visible(state,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver,members:!!d.identity}});
+      if(request.method==='GET' && path==='') return response(payload(h));
       if(request.method!=='POST') throw new MealError('Not found',404);
       requireCsrf(request,actor);const body=await jsonBody(request);
       if(path==='/logout') return response({ok:true},200,{'set-cookie':sessionCookie('',d.origin.startsWith('https:'),0)});
+      if(path==='/member'){
+        if(actor.role!=='owner')throw new MealError('Owner access required',403);
+        const next=await updateMember(h,body,d.identity);await d.store.save(next,h.revision);
+        return response(payload(next));
+      }
       if(path==='/invite') {
         if(actor.role!=='owner') throw new MealError('Owner access required',403);
         return response({token:issue({role:'selector',person:'amy',household:d.household,kind:'invite',week:h.week.id,inviteVersion:h.inviteVersion},d.secret,172800,now),expires:new Date((now+172800)*1000).toISOString()});
@@ -81,7 +104,7 @@ export function createHandler(d:Dependencies) {
       if(path!=='') throw new MealError('Not found',404);
       if(!Number.isSafeInteger(body.revision) || !body.command || typeof body.command!=='object' || Array.isArray(body.command) || typeof (body.command as Command).type!=='string') throw new MealError('A command and revision are required');
       const next=command(h,body.command as Command,actor,Number(body.revision),localDate(new Date(now*1000)),new Date(now*1000));await d.store.save(next,h.revision);
-      return response({state:visible(next,actor),actor:{person:actor.person,role:actor.role},csrf:actor.csrf,capabilities:{email:!!d.deliver}});
+      return response(payload(next));
     } catch(e) {
       const known=e instanceof MealError;
       return response({error:known?e.message:'Unable to complete the request. Reload and try again.',correlationId:randomUUID()},known?e.status:500);

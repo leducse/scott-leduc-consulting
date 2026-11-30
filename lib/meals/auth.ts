@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { Actor, MemberAccount } from './types.ts';
 import { MealError } from './state.ts';
-export type Claims = Actor & { household:string;kind:'session'|'invite';exp:number;csrf:string };
+export type Claims = Actor & { household:string;kind:'session'|'invite'|'password';exp:number;csrf:string;challenge?:string };
 type Input = Omit<Claims,'exp'|'csrf'>;
 const same=(a:string,b:string)=>timingSafeEqual(createHash('sha256').update(a).digest(),createHash('sha256').update(b).digest());
 export const ownerKeyMatches=(input:string,expected:string)=>!!expected && same(input,expected);
@@ -15,13 +15,14 @@ export function issue(claims:Input,secret:string,lifetime=43200,now=Math.floor(D
 }
 export function verify(token:string,secret:string,household:string,kind:Claims['kind'],now=Math.floor(Date.now()/1000)):Claims {
   try {
-    if(token.length>2000) throw new Error();
+    if(token.length>(kind==='password'?4500:2000)) throw new Error();
     const parts=token.split('.');
     if(parts.length!==2 || !same(signature(parts[0],secret),parts[1])) throw new Error();
     const c=JSON.parse(Buffer.from(parts[0],'base64url').toString()) as Claims;
+    if(kind==='password'&&(c.role!=='member'||typeof c.challenge!=='string'||!c.challenge||c.challenge.length>2048))throw new Error();
     if(c.household!==household || c.kind!==kind || !Number.isSafeInteger(c.exp) || c.exp<=now || typeof c.csrf!=='string' || c.csrf.length<20 ||
       !((c.role==='owner' && c.person==='scott') || (c.role==='selector' && c.person==='amy' && typeof c.week==='string' && Number.isSafeInteger(c.inviteVersion)) ||
-      (c.role==='member'&&c.person==='amy'&&c.kind==='session'&&typeof c.memberId==='string'&&c.memberId.length>0&&c.memberId.length<=128&&Number.isSafeInteger(c.memberVersion)&&(c.memberVersion??0)>0))) throw new Error();
+      (c.role==='member'&&c.person==='amy'&&(c.kind==='session'||c.kind==='password')&&typeof c.memberId==='string'&&c.memberId.length>0&&c.memberId.length<=128&&Number.isSafeInteger(c.memberVersion)&&(c.memberVersion??0)>0))) throw new Error();
     return c;
   } catch { throw new MealError('Sign in again or request a new selection link',401); }
 }
