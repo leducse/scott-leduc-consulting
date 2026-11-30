@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { FileStore, DynamoStore } from './store.ts';
 import metadata from './hosted-config.json';
 import { hostedAccess } from './hosted.ts';
-import { dynamoTransport, secretReader } from './aws.ts';
+import { dynamoTransport, secretReader, cognitoTransport } from './aws.ts';
+import { cognitoIdentity } from './identity.ts';
 import { createHandler, response } from './http.ts';
 import { catalog } from './catalog.ts';
 import { createHousehold } from './state.ts';
@@ -22,8 +23,10 @@ export async function handle(request:Request) {
       const household=hosted.household??process.env.MEALS_HOUSEHOLD_ID??'household';
       const store=local?new FileStore(resolve(process.env.MEALS_DATA_DIR??'.meal-data')):new DynamoStore(dynamoTransport(hosted.region??process.env.AWS_REGION??'us-east-1'),hosted.table??process.env.MEALS_TABLE!,household);
       const deliver=process.env.MEALS_SEND_ENABLED==='1'&&process.env.SES_FROM_EMAIL&&process.env.MEALS_TO_EMAIL?emailSender(process.env.AWS_REGION??'us-east-1',process.env.SES_FROM_EMAIL,process.env.MEALS_TO_EMAIL):undefined;
+      const pool=hosted.userPoolId??process.env.MEALS_USER_POOL_ID,client=hosted.userPoolClientId??process.env.MEALS_USER_POOL_CLIENT_ID;
+      const identity=pool&&client?cognitoIdentity(cognitoTransport(hosted.region??'us-east-1'),pool,client):undefined;
       validUntil=hosted.secretId?Date.now()+300000:Infinity;
-      handler=createHandler({store,secret,ownerKey,household,origin,deliver,workerKey:(process.env.MEALS_SCHEDULER_KEY?.length??0)>=32?process.env.MEALS_SCHEDULER_KEY:undefined,initial:()=>createHousehold(catalog)});
+      handler=createHandler({store,secret,ownerKey,household,origin,deliver,identity,workerKey:(process.env.MEALS_SCHEDULER_KEY?.length??0)>=32?process.env.MEALS_SCHEDULER_KEY:undefined,initial:()=>createHousehold(catalog)});
     }
     return await handler(request);
   } catch { return response({error:'Private meal planning is unavailable'},503); }

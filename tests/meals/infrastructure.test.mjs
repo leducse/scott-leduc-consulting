@@ -18,3 +18,12 @@ test('compute trust binds the exact branch and missing household context cannot 
 test('repository buildspec prepares hosted metadata before compilation on Node 24',async()=>{
  const spec=await readFile(new URL('../../amplify.yml',import.meta.url),'utf8');assert.match(spec,/nvm use 24/);assert.match(spec,/node scripts\/meals-build-config.mjs/);assert.ok(spec.indexOf('meals-build-config.mjs')<spec.indexOf('npm run build'));
 });
+test('member identity is retained, admin-created and limited to exact-pool provisioning',async()=>{
+ const r=JSON.parse(await readFile(new URL('../../infra/meals.json',import.meta.url),'utf8')).Resources,pool=r.MemberPool,client=r.MemberClient;
+ assert.equal(pool.DeletionPolicy,'Retain');assert.equal(pool.Properties.DeletionProtection,'ACTIVE');assert.equal(pool.Properties.UserPoolTier,'LITE');
+ assert.equal(pool.Properties.AdminCreateUserConfig.AllowAdminCreateUserOnly,true);assert.equal(pool.Properties.MfaConfiguration,'OFF');assert.equal(pool.Properties.Policies.PasswordPolicy.MinimumLength,15);
+ assert.equal(client.Properties.GenerateSecret,false);assert.equal(client.Properties.PreventUserExistenceErrors,'ENABLED');assert.deepEqual(client.Properties.ExplicitAuthFlows,['ALLOW_USER_PASSWORD_AUTH']);
+ const policy=r.ComputeRole.Properties.Policies[0].PolicyDocument.Statement.find(s=>s.Sid==='MemberAccounts');
+ assert.deepEqual(policy.Action,['cognito-idp:AdminCreateUser','cognito-idp:AdminGetUser','cognito-idp:AdminSetUserPassword']);assert.deepEqual(policy.Resource,{'Fn::GetAtt':['MemberPool','Arn']});
+ for(const name of ['MEALS_USER_POOL_ID','MEALS_USER_POOL_CLIENT_ID'])assert.ok(r.Branch.Properties.EnvironmentVariables.some(e=>e.Name===name));
+});

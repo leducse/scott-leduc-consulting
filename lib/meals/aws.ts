@@ -4,6 +4,7 @@ import { Sha256 } from '@aws-crypto/sha256-js';
 import { defaultProvider } from '@aws-sdk/credential-provider-node';
 import { MealError } from './state.ts';
 import type { DynamoCall } from './store.ts';
+import type { CognitoCall } from './identity.ts';
 // Only evaluated by the server runtime; tests inject DynamoCall and never sign.
 export function dynamoTransport(region:string):DynamoCall {
   if(!/^[a-z]{2}-[a-z]+-\d$/.test(region)) throw new MealError('Invalid AWS region',503);
@@ -28,5 +29,19 @@ export function secretReader(region:string) {
     const response=await fetch(`https://${hostname}/`,{method:'POST',headers:req.headers,body:req.body,redirect:'error',signal:AbortSignal.timeout(8000)});
     if(!response.ok)throw new MealError('Private access is unavailable',503);
     return response.json();
+  };
+}
+// Public sign-in calls use the pool client; only provisioning/reset uses IAM signing.
+export function cognitoTransport(region:string):CognitoCall {
+  if(!/^[a-z]{2}-[a-z]+-\d$/.test(region))throw new MealError('Invalid region',503);
+  const hostname=`cognito-idp.${region}.amazonaws.com`;
+  const signer=new SignatureV4({service:'cognito-idp',region,credentials:defaultProvider(),sha256:Sha256});
+  return async(action,body,admin)=>{
+    const raw=new HttpRequest({protocol:'https:',hostname,method:'POST',path:'/',headers:{host:hostname,'content-type':'application/x-amz-json-1.1','x-amz-target':`AWSCognitoIdentityProviderService.${action}`},body:JSON.stringify(body)});
+    const request=admin?await signer.sign(raw):raw;
+    const response=await fetch(`https://${hostname}/`,{method:'POST',headers:request.headers,body:request.body,redirect:'error',signal:AbortSignal.timeout(8000)});
+    const output=await response.json();
+    if(!response.ok)throw Object.assign(new Error('Identity request failed'),{code:String(output.__type??'').split('#').pop()});
+    return output;
   };
 }

@@ -20,3 +20,8 @@ test('dedicated hosting exposes only meal routes and required assets',async()=>{
  for(const path of ['/api/contact','/api/apps/virtual-data-scientist/artifacts/a.json','/about','/api/meals-other'])assert.equal(hostedPath(path,'https://meals.example.com'),'deny');
  assert.equal(hostedPath('/about',undefined),'allow');
 });
+test('hosted identity metadata requires a same-region pool and client without credential values',()=>{
+ const env={MEALS_ORIGIN:'https://meals.example.com',MEALS_TABLE:'Meals',MEALS_AUTH_SECRET_ID:'arn:aws:secretsmanager:us-east-1:123456789012:secret:meals',MEALS_USER_POOL_ID:'us-east-1_Testpool',MEALS_USER_POOL_CLIENT_ID:'abc123',MEMBER_PASSWORD:'synthetic-do-not-build'};
+ const m=buildMetadata(env);assert.equal(m.userPoolId,'us-east-1_Testpool');assert.equal(m.userPoolClientId,'abc123');assert.equal(JSON.stringify(m).includes(env.MEMBER_PASSWORD),false);
+ assert.throws(()=>buildMetadata({...env,MEALS_USER_POOL_CLIENT_ID:undefined}));assert.throws(()=>buildMetadata({...env,MEALS_USER_POOL_ID:'us-west-2_Testpool'}));
+});

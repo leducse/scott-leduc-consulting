@@ -246,6 +246,26 @@
                   "Resource": {
                     "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/amplify/${AppId}*"
                   }
+                },
+                {
+                  "Sid": "MemberAccounts",
+                  "Effect": "Allow",
+                  "Action": [
+                    "cognito-idp:AdminCreateUser",
+                    "cognito-idp:AdminGetUser",
+                    "cognito-idp:AdminSetUserPassword"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "MemberPool",
+                      "Arn"
+                    ]
+                  },
+                  "Condition": {
+                    "Bool": {
+                      "aws:SecureTransport": "true"
+                    }
+                  }
                 }
               ]
             }
@@ -318,6 +338,18 @@
           {
             "Name": "NEXT_TELEMETRY_DISABLED",
             "Value": "1"
+          },
+          {
+            "Name": "MEALS_USER_POOL_ID",
+            "Value": {
+              "Ref": "MemberPool"
+            }
+          },
+          {
+            "Name": "MEALS_USER_POOL_CLIENT_ID",
+            "Value": {
+              "Ref": "MemberClient"
+            }
           }
         ],
         "Tags": [
@@ -329,6 +361,72 @@
             "Key": "Environment",
             "Value": "private-beta"
           }
+        ]
+      }
+    },
+    "MemberPool": {
+      "Type": "AWS::Cognito::UserPool",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "UserPoolTier": "LITE",
+        "DeletionProtection": "ACTIVE",
+        "AdminCreateUserConfig": {
+          "AllowAdminCreateUserOnly": true
+        },
+        "MfaConfiguration": "OFF",
+        "UsernameConfiguration": {
+          "CaseSensitive": false
+        },
+        "AccountRecoverySetting": {
+          "RecoveryMechanisms": [
+            {
+              "Name": "admin_only",
+              "Priority": 1
+            }
+          ]
+        },
+        "Policies": {
+          "PasswordPolicy": {
+            "MinimumLength": 15,
+            "RequireLowercase": false,
+            "RequireUppercase": false,
+            "RequireNumbers": false,
+            "RequireSymbols": false,
+            "TemporaryPasswordValidityDays": 7
+          }
+        },
+        "UserPoolTags": {
+          "Application": "household-meals",
+          "Environment": "private-beta"
+        }
+      }
+    },
+    "MemberClient": {
+      "Type": "AWS::Cognito::UserPoolClient",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "MemberPool"
+        },
+        "GenerateSecret": false,
+        "ExplicitAuthFlows": [
+          "ALLOW_USER_PASSWORD_AUTH"
+        ],
+        "PreventUserExistenceErrors": "ENABLED",
+        "EnableTokenRevocation": true,
+        "AuthSessionValidity": 3,
+        "AccessTokenValidity": 5,
+        "IdTokenValidity": 5,
+        "RefreshTokenValidity": 1,
+        "TokenValidityUnits": {
+          "AccessToken": "minutes",
+          "IdToken": "minutes",
+          "RefreshToken": "days"
+        },
+        "ReadAttributes": [
+          "sub"
         ]
       }
     }
@@ -359,6 +457,12 @@
       "Description": "Default isolated meal branch URL",
       "Value": {
         "Fn::Sub": "https://${BranchName}.${AppDomain}/apps/meals"
+      }
+    },
+    "MemberPoolId": {
+      "Description": "Private managed member credentials",
+      "Value": {
+        "Ref": "MemberPool"
       }
     }
   }

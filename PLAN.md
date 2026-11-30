@@ -95,7 +95,7 @@ uses a temporary password; Amy must choose her own password on first sign-in.
 - [x] 18. Managed credentials: injected Cognito adapter proves suppressed provisioning, password challenges, subject binding and safe errors without network calls.
 - [x] 19. Member HTTP flow: owner-only create/reset/disable, CAS, CSRF/origin, password sign-in and remembered sessions; preserve existing owner/invite access. Persist revocation/setup intent before provider writes; recover interrupted creation and reject stale reset completion.
 - [x] 20. Usable sign-in and membership controls: browser verifies first-password setup, remembered login, restricted navigation and owner management at desktop/mobile sizes.
-- [ ] 21. Hosted identity: retained admin-only Cognito pool/client, exact-pool IAM and allowlisted non-secret runtime metadata; reviewed change set preserves existing resources.
+- [x] 21. Hosted identity: retained admin-only Cognito pool/client, exact-pool IAM and allowlisted non-secret runtime metadata; reviewed change set preserves existing resources.
 - [ ] 22. Final verification and release: gate/build/security/audits, read-only review, deployed login/readiness/isolation checks, updated onboarding and limitations.
 
 Security guidance: OWASP Authentication Cheat Sheet and Cognito API documentation.
