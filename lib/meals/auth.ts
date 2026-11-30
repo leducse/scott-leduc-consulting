@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import type { Actor } from './types.ts';
+import type { Actor, MemberAccount } from './types.ts';
 import { MealError } from './state.ts';
 export type Claims = Actor & { household:string;kind:'session'|'invite';exp:number;csrf:string };
 type Input = Omit<Claims,'exp'|'csrf'>;
@@ -20,7 +20,8 @@ export function verify(token:string,secret:string,household:string,kind:Claims['
     if(parts.length!==2 || !same(signature(parts[0],secret),parts[1])) throw new Error();
     const c=JSON.parse(Buffer.from(parts[0],'base64url').toString()) as Claims;
     if(c.household!==household || c.kind!==kind || !Number.isSafeInteger(c.exp) || c.exp<=now || typeof c.csrf!=='string' || c.csrf.length<20 ||
-      !((c.role==='owner' && c.person==='scott') || (c.role==='selector' && c.person==='amy' && typeof c.week==='string' && Number.isSafeInteger(c.inviteVersion)))) throw new Error();
+      !((c.role==='owner' && c.person==='scott') || (c.role==='selector' && c.person==='amy' && typeof c.week==='string' && Number.isSafeInteger(c.inviteVersion)) ||
+      (c.role==='member'&&c.person==='amy'&&c.kind==='session'&&typeof c.memberId==='string'&&c.memberId.length>0&&c.memberId.length<=128&&Number.isSafeInteger(c.memberVersion)&&(c.memberVersion??0)>0))) throw new Error();
     return c;
   } catch { throw new MealError('Sign in again or request a new selection link',401); }
 }
@@ -30,8 +31,9 @@ export function requireOrigin(request:Request,origin:string) {
 export function requireCsrf(request:Request,c:{csrf:string}) {
   if(!same(request.headers.get('x-meals-csrf')??'',c.csrf)) throw new MealError('Reload before saving',403);
 }
-export function scope(c:Actor,h:{inviteVersion:number;week:{id:string}}) {
+export function scope(c:Actor,h:{inviteVersion:number;week:{id:string};member?:MemberAccount}) {
   if(c.role==='selector' && (c.week!==h.week.id || c.inviteVersion!==h.inviteVersion)) throw new MealError('Selection link expired or revoked',403);
+  if(c.role==='member'&&(!h.member?.enabled||c.memberId!==h.member.subject||c.memberVersion!==h.member.version))throw new MealError('Member access changed. Sign in again or ask Scott.',401);
 }
 export function sessionCookie(token:string,secure:boolean,seconds=43200) {
   return `meals_session=${token}; HttpOnly; SameSite=Strict; Path=/api/meals; Max-Age=${seconds}${secure?'; Secure':''}`;

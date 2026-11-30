@@ -31,6 +31,7 @@ export type Command =
 export function command(current:Household,c:Command,actor:Actor,revision:number,today=localDate(),now=new Date()):Household {
   if(revision!==current.revision) fail('This week changed. Reload before saving.',409);
   if(actor.role==='selector' && (actor.week!==current.week.id || actor.inviteVersion!==current.inviteVersion)) fail('Selection link expired or revoked',403);
+  if(actor.role==='member'&&(!current.member?.enabled||actor.memberId!==current.member.subject||actor.memberVersion!==current.member.version))fail('Member access changed. Sign in again or ask Scott.',401);
   if(actor.role!=='owner' && !['choose','reject','unchoose','refill','preference'].includes(c.type)) fail('Owner access required',403);
   if(['choose','reject','unchoose','preference','outcome','move','replace','prep','history-outcome','remove-lot'].includes(c.type)&&(!('id' in c)||!validId(c.id)))fail('A valid meal or inventory identity is required');
   const h=structuredClone(current),w=h.week;

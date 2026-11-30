@@ -22,7 +22,9 @@ export type Week = {
   selected: string[]; rejected: string[]; offered: string[]; slots: Slot[];
 };
 export type Settings = { weeklyBudget?:number|null; dinners: number; servings: number; dinnerTime: string; allergies: string; restrictionsConfirmed: boolean };
+export type MemberAccount = {username:string;subject:string;version:number;enabled:boolean};
 export type Household = {
+  member?: MemberAccount;
   revision: number; inviteVersion: number; settings: Settings; recipes: Recipe[];
   preferences: Preferences; history: History[]; pantry: Lot[]; week: Week;
   archived: Week[];
@@ -30,4 +32,4 @@ export type Household = {
   shopping: Record<string,{store:'wholefoods'|'safeway';pack?:number}>;
   notifications: Record<string, 'claimed' | 'sent' | 'uncertain'>;
 };
-export type Actor = { person: Person; role: 'owner' | 'selector'; week?: string; inviteVersion?: number };
+export type Actor = { person: Person; role: 'owner' | 'selector' | 'member'; week?: string; inviteVersion?: number; memberId?:string;memberVersion?:number };
