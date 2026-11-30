@@ -1,27 +1,33 @@
 import type { Household } from './types.ts';
 import type { Identity } from './identity.ts';
-import { username } from './identity.ts';
+import type { Store } from './store.ts';
+import { username, temporaryPassword } from './identity.ts';
 import { MealError } from './state.ts';
-// Credential changes happen only after owner/CSRF/revision checks in the HTTP boundary.
-// A provider success followed by a failed CAS never authorizes an unrecorded subject.
-export async function updateMember(h:Household,body:Record<string,unknown>,identity?:Identity):Promise<Household>{
+// Revoke and persist a recoverable setup intent before any credential mutation.
+export async function updateMember(store:Store,h:Household,body:Record<string,unknown>,identity?:Identity):Promise<Household>{
   if(body.revision!==h.revision)throw new MealError('This week changed. Reload before saving.',409);
   const next=structuredClone(h),member=h.member;
   if(body.action==='disable'){
     if(!member)throw new MealError('Amy has no member account yet');
     next.member={...member,enabled:false,version:member.version+1};
+    next.revision++;await store.save(next,h.revision);return next;
   }else if(body.action==='create'||body.action==='reset'){
     if(!identity)throw new MealError('Member sign-in is not configured',503);
-    if(typeof body.temporaryPassword!=='string')throw new MealError('A temporary password is required');
-    if(body.action==='create'){
-      if(member)throw new MealError('Amy already has an account. Reset her password instead.',409);
-      const name=username(body.username),created=await identity.create(name,body.temporaryPassword);
-      next.member={username:name,subject:created.subject,version:1,enabled:true};
-    }else{
-      if(!member)throw new MealError('Add Amy before resetting her password');
-      await identity.reset(member.username,body.temporaryPassword);
-      next.member={...member,enabled:true,version:member.version+1};
+    const value=temporaryPassword(body.temporaryPassword);
+    if(body.action==='create'&&member)throw new MealError('Amy already has an account. Reset her password instead.',409);
+    if(body.action==='reset'&&!member)throw new MealError('Add Amy before resetting her password');
+    const pending={username:member?.username??username(body.username),subject:member?.subject??'',version:(member?.version??0)+1,enabled:false};
+    next.member=pending;next.revision++;await store.save(next,h.revision);
+    let resolved=pending.subject;
+    try{
+      if(resolved)await identity.reset(pending.username,value);
+      else resolved=(await identity.create(pending.username,value)).subject;
+    }catch(e){
+      throw new MealError('Amy is signed out, but account setup did not finish. Reload and retry with a new temporary password.',e instanceof MealError?e.status:503);
     }
+    const current=await store.load(),active=current?.member;
+    if(!current||!active||active.enabled||active.version!==pending.version||active.subject!==pending.subject||active.username!==pending.username)throw new MealError('Member access changed during setup. Reload before trying again.',409);
+    const complete={...current,revision:current.revision+1,member:{...pending,subject:resolved,enabled:true}};
+    await store.save(complete,current.revision);return complete;
   }else throw new MealError('Choose add, reset or remove member access');
-  next.revision++;return next;
 }

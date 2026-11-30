@@ -29,3 +29,11 @@ test('identity errors are safe and an unexpected provider identity cannot authen
  const identity=cognitoIdentity(async action=>action==='GetUser'?{Username:'someone-else',UserAttributes:[{Name:'sub',Value:'other'}]}:{AuthenticationResult:{AccessToken:'synthetic-token'}},'pool','client');
  await assert.rejects(()=>identity.signIn({username:'amy',password:'Synthetic-password'}));
 });
+test('owner retry recovers an already provisioned username and requires a fresh temporary password',async()=>{
+ const calls=[],identity=cognitoIdentity(async(action,body)=>{
+  calls.push({action,body});if(action==='AdminCreateUser')throw Object.assign(new Error('Synthetic existing user'),{code:'UsernameExistsException'});
+  if(action==='AdminGetUser')return {UserAttributes:[{Name:'sub',Value:'provider-amy'}]};return {};
+ },'pool','client');
+ assert.deepEqual(await identity.create('amy','Synthetic-retry-password'),{subject:'provider-amy'});
+ assert.deepEqual(calls.map(c=>c.action),['AdminCreateUser','AdminGetUser','AdminSetUserPassword']);assert.equal(calls[2].body.Permanent,false);
+});

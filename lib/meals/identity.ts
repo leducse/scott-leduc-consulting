@@ -1,5 +1,5 @@
 import { MealError } from './state.ts';
-export type CognitoAction='AdminCreateUser'|'AdminSetUserPassword'|'InitiateAuth'|'RespondToAuthChallenge'|'GetUser';
+export type CognitoAction='AdminCreateUser'|'AdminGetUser'|'AdminSetUserPassword'|'InitiateAuth'|'RespondToAuthChallenge'|'GetUser';
 export type CognitoCall=(action:CognitoAction,body:Record<string,unknown>,admin:boolean)=>Promise<Record<string,unknown>>;
 export type SignInInput={username:unknown;password?:unknown;session?:unknown;newPassword?:unknown};
 export type SignInResult={kind:'new-password';session:string}|{kind:'authenticated';subject:string};
@@ -12,6 +12,7 @@ function password(value:unknown,newPassword=false):string {
   if(typeof value!=='string'||value.length>(256)||value.length<(newPassword?15:1)||/\s/.test(value))throw new MealError(newPassword?'Use a password of 15–256 characters without spaces':'Username or password is incorrect',newPassword?400:401);
   return value;
 }
+export const temporaryPassword=(value:unknown)=>password(value,true);
 function subject(attributes:unknown) {
   const sub=Array.isArray(attributes)?attributes.find(a=>a?.Name==='sub')?.Value:undefined;
   if(typeof sub!=='string'||!sub||sub.length>128)throw new MealError('Member sign-in is temporarily unavailable',503);
@@ -31,9 +32,17 @@ export function cognitoIdentity(call:CognitoCall,pool:string,client:string):Iden
   };
   return {
     async create(name,temporaryPassword){
-      const output=await invoke('AdminCreateUser',{UserPoolId:pool,Username:username(name),TemporaryPassword:password(temporaryPassword,true),MessageAction:'SUPPRESS'},true);
-      const user=output.User as {Attributes?:unknown}|undefined;
-      return {subject:subject(user?.Attributes)};
+      const userName=username(name),value=password(temporaryPassword,true);
+      try{
+        const output=await invoke('AdminCreateUser',{UserPoolId:pool,Username:userName,TemporaryPassword:value,MessageAction:'SUPPRESS'},true);
+        return {subject:subject((output.User as {Attributes?:unknown}|undefined)?.Attributes)};
+      }catch(e){
+        if(!(e instanceof MealError)||e.status!==409)throw e;
+        // A persisted owner-only setup intent can recover an interrupted create.
+        const user=await invoke('AdminGetUser',{UserPoolId:pool,Username:userName},true),id=subject(user.UserAttributes);
+        await invoke('AdminSetUserPassword',{UserPoolId:pool,Username:userName,Password:value,Permanent:false},true);
+        return {subject:id};
+      }
     },
     async reset(name,temporaryPassword){await invoke('AdminSetUserPassword',{UserPoolId:pool,Username:username(name),Password:password(temporaryPassword,true),Permanent:false},true);},
     async signIn(input){

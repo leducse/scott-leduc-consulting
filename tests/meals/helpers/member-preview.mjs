@@ -14,6 +14,7 @@ const identity=cognitoIdentity(async(action,body)=>{
   const account={subject:randomUUID(),password:body.TemporaryPassword,temporary:true};accounts.set(body.Username,account);
   return {User:{Attributes:[{Name:'sub',Value:account.subject}]}};
  }
+ if(action==='AdminGetUser'){const account=accounts.get(body.Username);return {UserAttributes:[{Name:'sub',Value:account?.subject}]};}
  if(action==='AdminSetUserPassword'){const account=accounts.get(body.Username);account.password=body.Password;account.temporary=true;return {};}
  if(action==='GetUser'){const [name,account]=[...accounts].find(([,a])=>a.subject===body.AccessToken)??[];return {Username:name,UserAttributes:[{Name:'sub',Value:account?.subject}]};}
  const name=action==='InitiateAuth'?body.AuthParameters.USERNAME:body.ChallengeResponses.USERNAME,account=accounts.get(name);
