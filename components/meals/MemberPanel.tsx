@@ -16,6 +16,7 @@ export function MemberPanel({view,onRefresh}:{view:View;onRefresh:()=>Promise<vo
  return <section className="member-panel"><h3>Amy’s member account</h3><p>Meal selection only: Amy can choose dinners and save her own preferences. Her account works across weeks.</p>
   {view.capabilities?.members?<>
    {member&&<p className="notice">Username: <strong>{member.username}</strong> · {member.enabled?'Access enabled':member.subject?'Access removed':'Setup unfinished'}</p>}
+   {member?.setupUntil&&<p className="notice">Account setup is unfinished. If you just started it, wait a few minutes before retrying. Amy’s account access stays off until setup succeeds.</p>}
    <form onSubmit={e=>{e.preventDefault();void update(member?'reset':'create');}}>
     {!member&&<label>Member username<input autoComplete="off" autoCapitalize="none" spellCheck={false} value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={32} required/></label>}
     <label>Temporary password<input type="password" autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} minLength={15} maxLength={256} required/></label>

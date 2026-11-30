@@ -63,3 +63,9 @@ https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
 - Cost: Cognito Lite's shared 10,000-MAU monthly free tier normally covers two users; no paid add-ons, SMS or email delivery are enabled.
 - Revisit if: more households or account recovery needs justify a broader identity flow.
 - Sources: https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html ; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html ; https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html ; https://aws.amazon.com/cognito/pricing/
+
+## D-10: Serialize credential setup and fail closed on partial completion (2026-11-30)
+- Context: provider writes and household CAS saves are separate operations. Review reproduced stale sessions after a failed reset save, orphaned usernames after interrupted creation and overlapping reset completion.
+- Choice: persist a disabled versioned setup intent before provider writes. A five-minute lease rejects overlapping credential operations and is preserved by removal. Matching successful completion clears the lease; uncertain failures stay disabled until owner retry after expiry. A retry can recover the reserved provider username and force a fresh temporary password. Merge unrelated meal changes; never override a newer membership version.
+- Timing assumption: the lease exceeds the bounded provider path (8 seconds per request, at most three calls for interrupted-create recovery). Check the abort signal after signing so a delayed signer cannot initiate a request after its deadline.
+- Validation: tests cover revocation during provider calls, provider uncertainty, CAS failure, interrupted creation, overlapping reset rejection, lease recovery, concurrent meal updates and removal.

@@ -5,18 +5,18 @@ import { catalog } from '../../lib/meals/catalog.ts';
 import { createHandler } from '../../lib/meals/http.ts';
 const origin='https://app.test',secret='synthetic-session-key-at-least-32-characters',temporaryPassword='Synthetic-temporary-password';
 function setup(){
- let h=createHousehold(catalog,'2026-11-30'),calls=0,race=false,wrongSubject=false,resetEffect=async()=>{},createEffect=async()=>{};
+ let now=1796036400,h=createHousehold(catalog,'2026-11-30'),calls=0,race=false,wrongSubject=false,resetEffect=async()=>{},createEffect=async()=>{};
  const store={load:async()=>structuredClone(h),save:async(next,expected)=>{if(expected!==h.revision||race)throw new MealError('Reload before saving',409);h=structuredClone(next);}};
  const identity={create:async()=>{calls++;await createEffect();return {subject:'provider-amy'};},reset:async()=>{calls++;await resetEffect();},signIn:async input=>{
   if(input.password===temporaryPassword)return {kind:'new-password',session:'synthetic-challenge'};
   if(input.session==='synthetic-challenge'||input.password==='Synthetic-final-password')return {kind:'authenticated',subject:wrongSubject?'someone-else':'provider-amy'};
   throw new MealError('Username or password is incorrect',401);
  }};
- const handler=createHandler({store,initial:()=>h,identity,secret,ownerKey:'synthetic-owner',household:'home',origin,now:()=>1796036400});
+ const handler=createHandler({store,initial:()=>h,identity,secret,ownerKey:'synthetic-owner',household:'home',origin,now:()=>now});
  const req=(path='',body,cookie='',csrf='')=>new Request(origin+'/api/meals'+path,{method:body===undefined?'GET':'POST',headers:{origin,'content-type':'application/json',cookie,'x-meals-csrf':csrf},...(body===undefined?{}:{body:JSON.stringify(body)})});
  const login=async body=>{const r=await handler(req('/session',body));return {response:r,cookie:r.headers.get('set-cookie')?.split(';')[0]??''};};
  const view=async cookie=>(await handler(req('',undefined,cookie))).json();
- return {handler,req,login,view,current:()=>h,calls:()=>calls,setRace:value=>{race=value;},wrongSubject:()=>{wrongSubject=true;},onReset:fn=>{resetEffect=fn;},onCreate:fn=>{createEffect=fn;}};
+ return {handler,req,login,view,current:()=>h,calls:()=>calls,setRace:value=>{race=value;},wrongSubject:()=>{wrongSubject=true;},onReset:fn=>{resetEffect=fn;},onCreate:fn=>{createEffect=fn;},advance:seconds=>{now+=seconds;}};
 }
 test('owner creates a member and first-password completion grants remembered selection-only access',async()=>{
  const t=setup(),owner=await t.login({ownerKey:'synthetic-owner'}),v=await t.view(owner.cookie);
@@ -72,7 +72,7 @@ test('reset revokes access before the provider call and remains revoked on uncer
   const reset=await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf));
   assert.equal(reset.status,failure==='provider'?503:409);assert.equal(revokedDuringProvider,true);
   assert.equal(t.current().member.enabled,false);assert.equal((await t.handler(t.req('',undefined,member.cookie))).status,401);
-  t.setRace(false);t.onReset(async()=>{});
+  t.setRace(false);t.onReset(async()=>{});t.advance(301);
   assert.equal((await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf))).status,200);
   assert.equal((await t.handler(t.req('',undefined,member.cookie))).status,401);assert.equal(t.current().member.enabled,true);
  }
@@ -84,7 +84,7 @@ test('interrupted creation retains a disabled intent and recovers the same usern
   const create=await t.handler(t.req('/member',{action:'create',revision:0,username:'amy',temporaryPassword},owner.cookie,v.csrf));
   assert.equal(create.status,failure==='provider'?503:409);assert.equal(t.current().member.username,'amy');assert.equal(t.current().member.enabled,false);assert.equal(t.current().member.subject,'');
   assert.equal((await t.login({username:'amy',password:'Synthetic-final-password'})).response.status,401);
-  t.onCreate(async()=>{});t.setRace(false);
+  t.onCreate(async()=>{});t.setRace(false);t.advance(301);
   assert.equal((await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf))).status,200);
   assert.equal(t.current().member.username,'amy');assert.equal(t.current().member.subject,'provider-amy');assert.equal(t.current().member.enabled,true);
  }
@@ -99,4 +99,18 @@ test('reset completion preserves concurrent meal updates and cannot override a l
   assert.equal(reset.status,mutation==='disable'?409:200);assert.equal(t.current().member.enabled,mutation!=='disable');
   if(mutation==='preference')assert.equal(t.current().preferences[id].scott,1);
  }
+});
+
+test('overlapping credential operations are serialized and failed leases require expiry before owner recovery',async()=>{
+ const t=setup(),owner=await t.login({ownerKey:'synthetic-owner'}),v=await t.view(owner.cookie);
+ await t.handler(t.req('/member',{action:'create',revision:0,username:'amy',temporaryPassword},owner.cookie,v.csrf));
+ let overlappingStatus=0;
+ t.onReset(async()=>{const r=await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf));overlappingStatus=r.status;});
+ const reset=await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf));
+ assert.equal(overlappingStatus,409);assert.equal(reset.status,200);assert.equal(t.current().member.setupUntil,undefined);
+ t.onReset(async()=>{throw new MealError('Synthetic uncertain provider completion',503);});
+ await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf));
+ const calls=t.calls();assert.equal((await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf))).status,409);assert.equal(t.calls(),calls);
+ t.advance(301);t.onReset(async()=>{});
+ assert.equal((await t.handler(t.req('/member',{action:'reset',revision:t.current().revision,temporaryPassword},owner.cookie,v.csrf))).status,200);assert.equal(t.current().member.enabled,true);
 });

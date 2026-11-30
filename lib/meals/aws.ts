@@ -37,9 +37,11 @@ export function cognitoTransport(region:string):CognitoCall {
   const hostname=`cognito-idp.${region}.amazonaws.com`;
   const signer=new SignatureV4({service:'cognito-idp',region,credentials:defaultProvider(),sha256:Sha256});
   return async(action,body,admin)=>{
+    const signal=AbortSignal.timeout(8000);
     const raw=new HttpRequest({protocol:'https:',hostname,method:'POST',path:'/',headers:{host:hostname,'content-type':'application/x-amz-json-1.1','x-amz-target':`AWSCognitoIdentityProviderService.${action}`},body:JSON.stringify(body)});
     const request=admin?await signer.sign(raw):raw;
-    const response=await fetch(`https://${hostname}/`,{method:'POST',headers:request.headers,body:request.body,redirect:'error',signal:AbortSignal.timeout(8000)});
+    signal.throwIfAborted();
+    const response=await fetch(`https://${hostname}/`,{method:'POST',headers:request.headers,body:request.body,redirect:'error',signal});
     const output=await response.json();
     if(!response.ok)throw Object.assign(new Error('Identity request failed'),{code:String(output.__type??'').split('#').pop()});
     return output;

@@ -81,7 +81,7 @@ export function createHandler(d:Dependencies) {
       if(path==='/logout') return response({ok:true},200,{'set-cookie':sessionCookie('',d.origin.startsWith('https:'),0)});
       if(path==='/member'){
         if(actor.role!=='owner')throw new MealError('Owner access required',403);
-        const next=await updateMember(d.store,h,body,d.identity);
+        const next=await updateMember(d.store,h,body,d.identity,now);
         return response(payload(next));
       }
       if(path==='/invite') {

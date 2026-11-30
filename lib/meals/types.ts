@@ -22,7 +22,7 @@ export type Week = {
   selected: string[]; rejected: string[]; offered: string[]; slots: Slot[];
 };
 export type Settings = { weeklyBudget?:number|null; dinners: number; servings: number; dinnerTime: string; allergies: string; restrictionsConfirmed: boolean };
-export type MemberAccount = {username:string;subject:string;version:number;enabled:boolean};
+export type MemberAccount = {username:string;subject:string;version:number;enabled:boolean;setupUntil?:number};
 export type Household = {
   member?: MemberAccount;
   revision: number; inviteVersion: number; settings: Settings; recipes: Recipe[];
