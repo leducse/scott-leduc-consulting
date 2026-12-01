@@ -49,7 +49,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-[var(--foreground)] mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {["Portfolio", "Capabilities", "Case Studies", "Apps", "About"].map((item) => (
+              {["Portfolio", "Capabilities", "Case Studies", "Apps", "About", "Resume"].map((item) => (
                 <li key={item}>
                   <Link
                     href={`/${item === "Capabilities" ? "services" : item.toLowerCase().replace(" ", "-")}`}

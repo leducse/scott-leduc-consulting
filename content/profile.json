@@ -1,0 +1,139 @@
+{
+  "name": "Scott LeDuc",
+  "headline": "Data science & AI leadership",
+  "summary": "Data science and AI leader at AWS connecting statistical rigor, product strategy, and hands-on engineering. Lead governed AI and analytics products from stakeholder discovery through internal launch, with experience in causal inference, predictive modeling, secure data access, and technical enablement. Bring 13+ years across enterprise analytics, digital strategy, and consulting.",
+  "updated": "November 2026",
+  "skills": [
+    {
+      "name": "Data science & measurement",
+      "items": "Causal inference, propensity-score matching, difference-in-differences, experimentation, forecasting, customer segmentation, random forests, XGBoost, scikit-learn"
+    },
+    {
+      "name": "AI products & engineering",
+      "items": "Python, SQL, TypeScript, React, RAG, MCP, LangGraph, Amazon Bedrock, AgentCore, model evaluation, output validation"
+    },
+    {
+      "name": "Platforms & leadership",
+      "items": "AWS, S3, Lambda, Redshift, OpenSearch, DynamoDB, CDK, Tableau, Power BI, product discovery, governance, cross-functional delivery, mentoring"
+    }
+  ],
+  "roles": [
+    {
+      "company": "Amazon Web Services (AWS)",
+      "title": "Senior AI Engineer, Business Intelligence",
+      "start": "2022-01",
+      "end": "Present",
+      "bullets": [
+        "Led product and technical delivery across five pillars, coordinating engineering and security stakeholders to launch governed AI tools adopted by 500 internal users.",
+        "Built a GenAI performance-review tool for 1,100 WWPS solutions architects and customer success managers, translating VP and director requirements into quantitative data pipelines and a chat interface for reviews tailored to role and level. Handed off the tool to another team for expansion across business segments and job families while maintaining the WWPS implementation.",
+        "Built a causal-inference framework across 638K+ customer-month observations using matching, difference-in-differences, bootstrap intervals, and robustness checks; estimated $706K in annual revenue impact with a 6:1 ROI.",
+        "Developed engagement recommendation and win-probability models using random forests, XGBoost, logistic regression, PCA and feature engineering to support customer targeting.",
+        "Owned MCP architecture and built original feature prototypes connecting structured warehouse data and unstructured business knowledge through RAG, S3 retrieval, and OpenSearch vector search.",
+        "Established 600+ automated tests, including property-based checks, and live cross-user access validation to enforce governance and prevent regressions.",
+        "Led GenAI workshops and hackathons for 50+ builders and presented to audiences of 200+; coached colleagues through architecture reviews and implementation."
+      ]
+    },
+    {
+      "company": "T-Mobile and Sprint",
+      "title": "Manager, Digital Analytics and Strategy",
+      "start": "2018-06",
+      "end": "2021-12",
+      "bullets": [
+        "Built churn, segmentation, propensity, and conversion models in Python and SQL to guide customer engagement and investment decisions.",
+        "Standardized measurement and built self-service Power BI reporting used by one-third of the digital organization, reducing reporting turnaround from days to minutes.",
+        "Standardized more than 200 metrics across 25 categories to align digital performance measurement across teams."
+      ]
+    },
+    {
+      "company": "Celerity (Randstad Digital)",
+      "title": "Digital Analytics Lead",
+      "start": "2015-12",
+      "end": "2018-06",
+      "bullets": [
+        "Led customer requirements discovery and technical implementation for enterprise analytics consulting engagements across telecom, media, and membership organizations.",
+        "Integrated web, CRM, and media data for governed reporting; established shared KPI frameworks and trained customer teams on analytics tools."
+      ]
+    },
+    {
+      "company": "BeaconfireRED",
+      "title": "Web Analyst",
+      "start": "2013-09",
+      "end": "2015-12",
+      "bullets": [
+        "Ran A/B and multivariate tests for nonprofit and consumer-facing clients; used behavioral and conversion data to recommend campaign and user-experience improvements."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Virtual Data Scientist",
+      "href": "https://mlworkbench.decision-layer.com/",
+      "scope": "Independent project | Hosted development preview",
+      "bullets": [
+        "Built a natural-language analytics workbench for CSV and Excel data, combining trusted DuckDB queries with reviewed forecasting and machine-learning execution in AgentCore Code Interpreter.",
+        "Added source-based numerical checks, independent model review, owner-scoped artifacts, reproducible Python and notebook exports, and an event-driven agent activity view."
+      ],
+      "linkLabel": "Open workbench"
+    },
+    {
+      "name": "RecallGraph AI",
+      "href": "/case-studies/recallgraph-ai",
+      "scope": "Independent project | Fixture-backed portfolio demo",
+      "bullets": [
+        "Built a product-safety intelligence workbench with hybrid retrieval, cited risk briefs, agent traces, and offline retrieval and citation-quality evaluation."
+      ],
+      "linkLabel": "View case study"
+    },
+    {
+      "name": "Local-model Research Observatory",
+      "href": "/contact",
+      "scope": "Independent project | Local research system",
+      "bullets": [
+        "Built a configurable local-model research workflow with public-data adapters, persisted evidence, and a dashboard for source coverage, model timing, and run status; kept research separate from broker execution."
+      ],
+      "linkLabel": "Discuss this project"
+    }
+  ],
+  "education": [
+    {
+      "institution": "College of William & Mary",
+      "studyType": "M.S.",
+      "area": "Business Analytics",
+      "endDate": "2022"
+    },
+    {
+      "institution": "James Madison University",
+      "studyType": "B.B.A.",
+      "endDate": "2013"
+    }
+  ],
+  "certifications": [
+    "AWS Certified Generative AI Developer - Professional",
+    "AWS Certified Machine Learning Engineer - Associate",
+    "AWS Certified Machine Learning - Specialty",
+    "Tableau Certified Specialist"
+  ],
+  "sources": {
+    "career": "Career_Library/career.json",
+    "achievements": [
+      "aws-ai-launch",
+      "aws-drive-genai",
+      "aws-causal-measurement",
+      "aws-engagement-models",
+      "aws-mcp-rag",
+      "aws-validation",
+      "aws-enablement",
+      "tmobile-modeling",
+      "tmobile-reporting",
+      "tmobile-metric-governance",
+      "celerity-discovery",
+      "celerity-data-governance",
+      "beaconfire-experimentation"
+    ],
+    "projects": [
+      "virtual-data-scientist/project_context.md",
+      "portfolio/recallgraph-ai/project_context.md",
+      "trading/autonomous-alpaca-agent/README.md"
+    ]
+  }
+}
