@@ -41,15 +41,31 @@ The original checkout's unrelated edits and deleted app routes are preserved.
 The existing Amplify GitHub integration deploys `main`; verify the actual
 deployment and live content before calling publication complete.
 
+Published December 1, 2026: source commit `6c329294ec214e794cf16398305b0463267fcae6`,
+Amplify app `d3jq7pom4n937u`, main job `65`. Build, deploy and verify all succeeded.
+The live `/resume` page has the new section order and native PDF/text actions;
+both public downloads match the approved source bytes. Native browser download,
+live print button, mobile layout, footer discovery and existing page smoke checks
+passed. See `docs/resume/2026-12-01-verification.json`. Release metadata is recorded
+in a documentation-only commit using Amplify Hosting's documented `[skip-cd]`
+marker; the deployed application code remains the verified source commit above.
+
 Commands: `npm run build`, `npx tsc --noEmit`, targeted `npx eslint` on changed
 TypeScript, plus browser acceptance on the production server. Deployment needs
 no new infrastructure; use the existing hosting pipeline authorized for this page.
+Production build, TypeScript, scoped lint, release review, both dependency audits,
+seven responsive widths from 320px to 1440px, native PDF/text download identity,
+section navigation and two-page browser print inspection passed. Existing home,
+portfolio, About, RecallGraph and contact paths were checked; no message was sent.
 
 The inherited dependency audit required security updates before publishing.
 Next.js and its ESLint config are pinned to 16.4.6, React/React DOM to 19.2.9;
 compatible lockfile fixes remove the remaining inherited advisories. Both full
 and production-only audits report zero vulnerabilities. No new direct dependency
 was introduced. Source: the Next.js security advisories and 16.4.6 release notes.
+See the [Next.js advisory](https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2),
+[16.4.6 release](https://github.com/vercel/next.js/releases/tag/v16.4.6) and
+[Amplify build-skip documentation](https://docs.aws.amazon.com/amplify/latest/userguide/edit-build-settings.html).
 
 ## Decisions and next iterations
 

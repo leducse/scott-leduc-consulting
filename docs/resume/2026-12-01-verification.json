@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-01",
+  "source_commit": "6c329294ec214e794cf16398305b0463267fcae6",
+  "website": "https://www.decision-layer.com/resume",
+  "pdf": "https://www.decision-layer.com/Scott_LeDuc_Resume.pdf",
+  "approved_pdf_sha256": "ca63eae448d8443a1dca2e0ed8fbdedb2dea561c9a24569158cc813201edf0f2",
+  "approved_pdf_bytes": 7610,
+  "local_validation": {
+    "production_build": "passed",
+    "typescript": "passed",
+    "scoped_eslint": "passed",
+    "npm_audit_vulnerabilities": 0,
+    "npm_production_audit_vulnerabilities": 0,
+    "section_order": [
+      "Profile",
+      "Professional experience",
+      "Selected independent projects",
+      "Core expertise",
+      "Education & certifications"
+    ],
+    "visible_professional_roles": 4,
+    "native_pdf_download_matches_approved": true,
+    "native_text_download_matches_approved": true,
+    "browser_print_pages": 2,
+    "both_print_pages_visually_reviewed": true,
+    "print_action": "passed",
+    "footer_resume_link": "/resume",
+    "viewport_widths": [
+      320,
+      390,
+      768,
+      820,
+      1024,
+      1280,
+      1440
+    ],
+    "viewport_overflow": false,
+    "reduced_motion_anchor_top_px": 95.7734375,
+    "smoke_routes": [
+      "/",
+      "/portfolio",
+      "/about",
+      "/case-studies/recallgraph-ai",
+      "/apps/recallgraph-ai",
+      "/contact"
+    ],
+    "smoke_routes_status": 200,
+    "contact_required_fields_checked_without_sending": true,
+    "browser_page_errors": 0,
+    "release_review": "no blocking findings"
+  },
+  "packages": {
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "deployment": {
+    "app_id": "d3jq7pom4n937u",
+    "branch": "main",
+    "job_id": "65",
+    "status": "SUCCEED",
+    "steps": {
+      "BUILD": "SUCCEED",
+      "DEPLOY": "SUCCEED",
+      "VERIFY": "SUCCEED"
+    }
+  },
+  "preservation": {
+    "unrelated_canonical_checkout_edits": "not published",
+    "approved_pdf": "copied unchanged",
+    "profile_wording": "unchanged; working destination metadata only",
+    "model_invocations": 0,
+    "email_messages_sent": 0
+  },
+  "verified_at": "2026-12-01T15:34:37.445644+00:00",
+  "live_validation": {
+    "http_results": [
+      {
+        "path": "/resume",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "new_resume_verified": true
+      },
+      {
+        "path": "/Scott_LeDuc_Resume.pdf",
+        "status": 200,
+        "content_type": "application/pdf",
+        "matches_approved": true,
+        "sha256": "ca63eae448d8443a1dca2e0ed8fbdedb2dea561c9a24569158cc813201edf0f2",
+        "bytes": 7610
+      },
+      {
+        "path": "/Scott_LeDuc_Resume.md",
+        "status": 200,
+        "content_type": "text/markdown",
+        "matches_approved": true,
+        "sha256": "a5ca3de4ba99155d8338a10c1ee2108e17cb314587deb636dbb9310b2b5e08a4",
+        "bytes": 5143
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/portfolio",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/about",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/contact",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/case-studies/recallgraph-ai",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8"
+      }
+    ],
+    "native_browser_pdf_sha256": "ca63eae448d8443a1dca2e0ed8fbdedb2dea561c9a24569158cc813201edf0f2",
+    "native_browser_pdf_matches_approved": true,
+    "section_order_matches_local": true,
+    "print_button": "passed",
+    "mobile_overflow": false,
+    "footer_resume_link": "/resume",
+    "page_errors": 0,
+    "screenshots": [
+      "docs/resume/live-desktop.png",
+      "docs/resume/live-mobile.png"
+    ]
+  }
+}
