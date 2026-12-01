@@ -1,5 +1,6 @@
 "use client";
 
+import { ClipboardList, Package, Wrench } from "lucide-react";
 import { SERVICE_CONTENT } from "@/lib/content";
 import { CASE_STUDIES } from "@/lib/constants";
 import ServiceFeatures from "./ServiceFeatures";
@@ -14,12 +15,12 @@ interface ServicePageContentProps {
 }
 
 const serviceGradients: Record<ServiceKey, string> = {
-  "statistical-analysis": "from-purple-500 to-pink-500",
-  "machine-learning": "from-blue-500 to-cyan-500",
-  "aws-architecture": "from-indigo-500 to-purple-500",
-  "business-intelligence": "from-green-500 to-emerald-500",
-  "data-engineering": "from-orange-500 to-red-500",
-  "genai-governance": "from-violet-500 to-fuchsia-500",
+  "statistical-analysis": "from-brand-700 to-brand-600",
+  "machine-learning": "from-brand-700 to-brand-600",
+  "aws-architecture": "from-brand-700 to-brand-600",
+  "business-intelligence": "from-brand-700 to-brand-600",
+  "data-engineering": "from-brand-700 to-brand-600",
+  "genai-governance": "from-brand-700 to-brand-600",
 };
 
 export default function ServicePageContent({
@@ -37,13 +38,13 @@ export default function ServicePageContent({
   return (
     <div className="space-y-16">
       <section className="space-y-6">
-        <p className="text-sm uppercase tracking-[0.35em] text-cyan-400 font-semibold">
-          Services
+        <p className="text-sm uppercase tracking-[0.35em] text-brand-700 font-semibold">
+          Capabilities
         </p>
-        <h1 className="text-4xl md:text-5xl font-bold text-white">
+        <h1 className="text-4xl md:text-5xl font-bold text-ink">
           {service.title}
         </h1>
-        <p className="text-lg text-slate-300 max-w-3xl">
+        <p className="text-lg text-ink max-w-3xl">
           {service.overview}
         </p>
       </section>
@@ -52,14 +53,14 @@ export default function ServicePageContent({
         <ServiceFeatures
           title="Proven Methodology"
           items={service.methodology}
-          icon="📐"
+          icon={ClipboardList}
           gradient={serviceGradients[serviceKey]}
         />
         <ServiceFeatures
           title="Deliverables"
           items={service.deliverables}
-          icon="📦"
-          gradient="from-blue-500 to-cyan-500"
+          icon={Package}
+          gradient="from-brand-700 to-brand-600"
         />
       </section>
 
@@ -67,22 +68,22 @@ export default function ServicePageContent({
         <ServiceFeatures
           title="Tools & Platforms"
           items={service.tools}
-          icon="🛠️"
-          gradient="from-green-500 to-emerald-500"
+          icon={Wrench}
+          gradient="from-brand-700 to-brand-600"
         />
-        <GradientCard gradient="from-purple-500 to-pink-500" className="h-full">
+        <GradientCard gradient="from-brand-700 to-brand-600" className="h-full">
           <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-white">
-              Engagement Options
+            <h3 className="text-xl font-semibold text-ink">
+              How I apply this work
             </h3>
-            <p className="text-slate-200">
-              Flexible consulting models tailored to your organization:
+            <p className="text-ink">
+              Experience connecting technical implementation with team delivery:
             </p>
-            <ul className="space-y-3 text-slate-100">
-              <li>• Strategic advisory retainers</li>
-              <li>• End-to-end implementation projects</li>
-              <li>• Team enablement and training programs</li>
-              <li>• Fractional data & ML leadership</li>
+            <ul className="list-disc space-y-3 pl-5 text-ink">
+              <li>Product discovery and technical direction</li>
+              <li>Analytical and AI product implementation</li>
+              <li>Technical enablement and architecture reviews</li>
+              <li>Cross-functional delivery and handoff</li>
             </ul>
           </div>
         </GradientCard>
@@ -91,11 +92,11 @@ export default function ServicePageContent({
       {caseStudy && (
         <section className="space-y-6">
           <div>
-            <h2 className="text-3xl font-bold text-white mb-2">
+            <h2 className="text-3xl font-bold text-ink mb-2">
               Featured Case Study
             </h2>
-            <p className="text-slate-300">
-              Explore how this service delivered measurable outcomes.
+            <p className="text-ink">
+              Explore the methods, implementation and context behind this work.
             </p>
           </div>
           <CaseStudyCard
@@ -110,8 +111,12 @@ export default function ServicePageContent({
 
       <section>
         <ServiceCTA
-          headline={`Ready to get started with ${service.title}?`}
-          subheadline="Schedule a consultation to discuss goals, scope, and the impact we can create together."
+            headline="Explore the work behind the capability"
+            subheadline="Read a case study, try an application, or explore my professional background."
+            primaryHref="/portfolio"
+            primaryLabel="Explore the portfolio"
+            secondaryHref="/resume"
+            secondaryLabel="Read my resume"
         />
       </section>
     </div>

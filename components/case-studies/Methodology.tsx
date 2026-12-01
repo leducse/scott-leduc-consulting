@@ -17,8 +17,8 @@ export default function Methodology({ title, steps }: MethodologyProps) {
   return (
     <section className="space-y-6">
       <div>
-        <h2 className="text-3xl font-bold text-white mb-2">{title}</h2>
-        <p className="text-slate-200">
+        <h2 className="text-3xl font-bold text-ink mb-2">{title}</h2>
+        <p className="text-ink">
           A proven approach combining statistical rigor, automation, and AWS best practices.
         </p>
       </div>
@@ -31,16 +31,16 @@ export default function Methodology({ title, steps }: MethodologyProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: index * 0.05 }}
           >
-            <GradientCard className="h-full" gradient="from-cyan-500 to-blue-500">
+            <GradientCard className="h-full" gradient="from-brand-700 to-brand-600">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 text-[#0a1628] font-bold flex items-center justify-center">
+                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center">
                   {index + 1}
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                  <h3 className="text-xl font-semibold text-ink mb-2">
                     {step.name}
                   </h3>
-                  <p className="text-slate-100">{step.description}</p>
+                  <p className="text-ink">{step.description}</p>
                 </div>
               </div>
             </GradientCard>

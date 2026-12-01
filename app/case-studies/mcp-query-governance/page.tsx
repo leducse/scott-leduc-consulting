@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function McpQueryGovernanceCaseStudyPage() {
   return (
-    <div className="bg-[#0a1628]">
+    <div className="bg-surface-100">
       <CaseStudyPageContent caseStudyKey="mcp-query-governance" />
     </div>
   );

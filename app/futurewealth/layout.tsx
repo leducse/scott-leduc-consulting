@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "FutureWealth — Opportunity Cost Calculator",
+  title: "FutureWealth  -  Opportunity Cost Calculator",
   description:
     "See what impulse purchases and subscriptions could be worth if you invested the money instead.",
   manifest: "/futurewealth/manifest.webmanifest",
@@ -13,11 +13,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1419",
+  themeColor: "#f3f5ef",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function FutureWealthLayout({

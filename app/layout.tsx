@@ -6,15 +6,15 @@ import { SITE_CONFIG } from "@/lib/constants";
 export const metadata: Metadata = {
   metadataBase: new URL("https://decision-layer.com"),
   title: {
-    default: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
-    template: `%s | ${SITE_CONFIG.name}`,
+    default: "Scott LeDuc | Data science & AI leadership",
+    template: "%s | Scott LeDuc",
   },
   description: SITE_CONFIG.subtitle,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: SITE_CONFIG.name,
+    title: "Scott LeDuc | Data science & AI leadership",
     description: SITE_CONFIG.subtitle,
     type: "website",
     url: "https://decision-layer.com",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_CONFIG.name,
+    title: "Scott LeDuc | Data science & AI leadership",
     description: SITE_CONFIG.subtitle,
   },
 };

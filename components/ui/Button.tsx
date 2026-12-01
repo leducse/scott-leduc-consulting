@@ -5,10 +5,10 @@ import { forwardRef } from "react";
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700",
+    "bg-brand-700 text-white hover:from-brand-700 hover:to-brand-600",
   secondary:
-    "bg-white text-purple-600 border border-purple-200 hover:border-purple-300 hover:shadow-lg",
-  ghost: "bg-transparent text-purple-600 hover:bg-purple-50",
+    "bg-surface-50 text-brand-700 border border-brand-700 hover:border-brand-700 hover:shadow-lg",
+  ghost: "bg-transparent text-brand-700 hover:bg-brand-700/10",
 };
 
 const sizes = {
@@ -29,7 +29,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className={`rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 ${variants[variant]} ${sizes[size]} ${className}`}
+        className={`rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:ring-offset-2 ${variants[variant]} ${sizes[size]} ${className}`}
         {...props}
       />
     );

@@ -1,3 +1,84 @@
+# Decision Layer website
+
+Updated December 1, 2026. Mode: portfolio. The current delivery extends the
+published resume palette and approved leadership positioning across the site.
+
+## Current delivery
+
+- One light neutral/green palette with dark readable ink, semantic surface and
+  brand tokens, visible keyboard focus, readable controls and status colors.
+- Homepage and portfolio organize professional work, independent projects and
+  research by focus; new project destinations are explicit about current scope.
+- About derives summary, role chronology, expertise, education and certifications
+  from the same approved `content/profile.json` used by the resume.
+- Capability/process pages, historical case studies, SVG architecture diagrams,
+  contact, chat and demo shells now use the shared palette.
+- Copy uses standard keyboard punctuation. No emojis or decorative text arrows.
+  Use small SVG icons for purposeful controls and native lists for list content.
+- Native PDF/text resume downloads remain byte-identical. The web resume only
+  changes presentation and punctuation; the approved career profile is unchanged.
+
+## Architecture and data flow
+
+`app/globals.css` defines shared tokens and editorial layout; Tailwind semantic
+colors cover legacy capability, case-study and demo components. `SiteShell`
+provides navigation/footer and the lazy chat panel, while FutureWealth keeps its
+standalone app shell. `Navbar` switches to the mobile menu below 1024px and
+restores toggle focus on Escape. `WorkExplorer` uses shared project metadata from
+`lib/portfolio.ts` for focus tabs, keyboard navigation and URL/back history.
+The three recent project case studies use `app/case-studies/[slug]/page.tsx`.
+
+`content/profile.json` remains the resume/About source of truth. `lib/constants.ts`
+and `lib/content.ts` hold shared site metadata and historical case-study content.
+Contact still submits to the existing `/api/contact` endpoint. Chat retains its
+existing AgentCore connection; only local fallback content and UI are refreshed.
+This release does not publish a new agent runtime or knowledge bundle.
+
+External dependencies remain Next.js, React, Tailwind, Lucide, Framer Motion,
+external Fontshare/Google fonts and existing AWS integrations. No new direct
+runtime dependency or infrastructure is introduced.
+
+## Validation and publication
+
+Implementation: `/Users/scottleduc/Projects/.worktrees/decision-layer-site`, branch
+`feat/site-theme-and-about`, based on published `origin/main` at `54cc5b3`.
+The canonical dirty checkout and all unrelated draft/backend changes are preserved.
+Publication uses the existing authorized Amplify main-branch GitHub integration.
+Record the source commit, actual Amplify job and live acceptance after publishing.
+
+Local verification: production build (47 outputs), TypeScript, full ESLint (zero
+errors; inherited external-font warning), dependency audit (zero vulnerabilities),
+38 public route checks, 190 responsive checks at 320/390/768/1024/1440px, rendered
+text-contrast checks, eight SVG diagram contrast checks and screenshots. Exercise
+portfolio history/keyboard behavior, mobile navigation, offline chat, demo states,
+contact error/success fixtures and native PDF download without real messages or
+paid inference. See `docs/theme/2026-12-01-verification.json` and
+`docs/site-theme-plan.md` for detailed acceptance and boundaries.
+
+Commands: `npm ci`, `npm run build`, `npx tsc --noEmit`, `npm run lint`, `npm audit`.
+Use isolated browser contexts so mobile checks do not resize the user's browser.
+The automated contrast pass is one accessibility check, not a complete audit.
+The existing financial assumptions/calculations and agent request policies remain
+unchanged. Prior professional case studies retain their original context; the
+shared career profile is approved content, not independent employer verification.
+
+## Decisions and next iterations
+
+Readable neutral surfaces and dark green accents connect the portfolio to the
+resume. Semantic colors allow legacy components to migrate without changing
+business logic. Future work may refresh the assistant's separately deployed
+knowledge bundle and consolidate historical case-study data; neither blocks this
+presentation release.
+
+Principal engineer: a shared token layer and canonical career model make
+presentation consistent while preserving backend contracts and approved artifacts.
+Undergraduate: pages share colors, project data and career details instead of
+keeping separate copies; visual tests exercise the interactive states too.
+Non-technical: the website now looks consistent, reads more clearly, and tells
+the same career story as the resume while keeping the existing PDF download.
+
+## Prior resume delivery record
+
 # Decision Layer resume page
 
 Updated December 1, 2026. Mode: portfolio. This delivery updates `/resume` and

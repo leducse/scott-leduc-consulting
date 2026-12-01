@@ -12,7 +12,7 @@ interface GradientCardProps {
 
 export default function GradientCard({
   children,
-  gradient = "from-cyan-500 to-blue-500",
+  gradient = "from-brand-700 to-brand-600",
   hover = true,
   className = "",
 }: GradientCardProps) {

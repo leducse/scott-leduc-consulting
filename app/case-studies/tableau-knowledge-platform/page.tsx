@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function TableauKnowledgePlatformCaseStudyPage() {
   return (
-    <div className="bg-[#0a1628]">
+    <div className="bg-surface-100">
       <CaseStudyPageContent caseStudyKey="tableau-knowledge-platform" />
     </div>
   );

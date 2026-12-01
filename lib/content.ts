@@ -14,7 +14,7 @@ export const TESTIMONIALS = [
     highlight: "22K+ Annual Views",
   },
   {
-    quote: "Working with Scott transformed our approach to ML implementation. His ability to translate complex models into business value is exceptional—we saw a 53% improvement in conversion rates.",
+    quote: "Working with Scott transformed our approach to ML implementation. His ability to translate complex models into business value is exceptional - we saw a 53% improvement in conversion rates.",
     author: "Head of Data Science",
     role: "SaaS Platform",
     highlight: "53% Conversion Lift",
@@ -23,9 +23,9 @@ export const TESTIMONIALS = [
 
 export const COMPETITIVE_ADVANTAGE = {
   headline: "The Full-Stack Data Strategist",
-  subheadline: "Not just a data scientist, not just a BI developer, not just an AWS architect—the rare professional who bridges all three.",
+  subheadline: "Not just a data scientist, not just a BI developer, not just an AWS architect - the rare professional who bridges all three.",
   capabilities: [
-    { layer: "Strategy", description: "Translate business problems → analytical frameworks" },
+    { layer: "Strategy", description: "Translate business problems to analytical frameworks" },
     { layer: "Statistics", description: "Apply PhD-level causal inference (PSM, DiD, bootstrap)" },
     { layer: "Data Science", description: "Build ML models with 89%+ accuracy" },
     { layer: "Engineering", description: "Design serverless architectures on AWS" },
@@ -36,11 +36,11 @@ export const COMPETITIVE_ADVANTAGE = {
   valueProps: [
     {
       title: "Prove ROI, Not Just Estimate It",
-      description: "No vague claims—validated impact with propensity score matching, difference-in-differences, and statistical significance (p < 0.05). This builds executive trust and justifies investment.",
+      description: "No vague claims - validated impact with propensity score matching, difference-in-differences, and statistical significance (p < 0.05). This builds executive trust and justifies investment.",
     },
     {
       title: "From Idea to Production",
-      description: "Whiteboard the strategy AND deploy the Lambda function. No 'throw it over the wall' to engineering—faster delivery, fewer misunderstandings.",
+      description: "Whiteboard the strategy AND deploy the Lambda function. No 'throw it over the wall' to engineering - faster delivery, fewer misunderstandings.",
     },
     {
       title: "AWS Insider Perspective",
@@ -60,25 +60,24 @@ export const COMPETITIVE_ADVANTAGE = {
       { type: "Consultants", does: "Strategy decks", cantDo: "Hands-on implementation" },
       { type: "AWS Architects", does: "Infrastructure", cantDo: "Analytics, statistics" },
     ],
-    conclusion: "Scott spans ALL of these—that's extremely uncommon.",
+    conclusion: "Scott spans ALL of these - that's extremely uncommon.",
   },
 };
 
 export const ABOUT_CONTENT = {
-  summary: "Award-winning analytics leader with 10+ years of experience bridging digital marketing, media performance, and advanced data science. First dedicated SA operations member for AWS SLG & EDU vertical, supporting 1,200+ builders across 18 global sub-regions serving 10,200+ customers.",
-  headshot: "/headshot-placeholder.svg", // Replace with actual headshot
+  summary: "Data science and AI leader at AWS connecting statistical rigor, product strategy, and hands-on engineering. Lead governed AI and analytics products from stakeholder discovery through internal launch, with experience in causal inference, predictive modeling, secure data access, and technical enablement. Bring 13+ years across enterprise analytics, digital strategy, and consulting.",
+  headshot: "/scott-profile.png",
   achievements: [
-    "Drove 45% revenue increase contributing to 19% of segment revenue in 2023 through predictive modeling and performance forecasting",
-    "Delivered $17M+ in business impact through security engagement programs with statistical validation",
-    "Led Security Initiative supporting 1,000+ stakeholders including L8 managers and AWS leadership",
-    "Achieved 1,220 new customer adoptions (exceeded annual target 4 months early)",
-    "Generated $706K annual revenue with 6:1 ROI through a specialist engagement program",
-    "Recognized with PMO 'Awesome Award' for operational excellence",
-  ],
+    "Led product and technical delivery across five pillars, coordinating engineering and security stakeholders to launch governed AI tools adopted by 500 internal users.",
+    "Built a causal-inference framework across 638K+ customer-month observations using matching, difference-in-differences, bootstrap intervals, and robustness checks; estimated $706K in annual revenue impact with a 6:1 ROI.",
+    "Developed engagement recommendation and win-probability models using random forests, XGBoost, logistic regression, PCA and feature engineering to support customer targeting.",
+    "Established 600+ automated tests, including property-based checks, and live cross-user access validation to enforce governance and prevent regressions.",
+    "Led GenAI workshops and hackathons for 50+ builders and presented to audiences of 200+; coached colleagues through architecture reviews and implementation."
+],
   education: {
     degree: "Master of Science, Business Analytics",
     school: "College of William and Mary",
-    period: "Fall 2021 – Fall 2022",
+    period: "Fall 2021 - Fall 2022",
     coursework: [
       "Artificial Intelligence & Deep Learning: Neural networks, Keras, LSTM/RNN, CNN, hyperparameter optimization",
       "Machine Learning: Supervised/unsupervised learning, regression, classification, clustering, feature engineering",
@@ -89,11 +88,10 @@ export const ABOUT_CONTENT = {
     ],
   },
   certifications: [
-    { name: "AWS Certified Generative AI Developer – Professional", year: "2026" },
-    { name: "AWS Certified Machine Learning Engineer – Associate", year: "2025" },
-    { name: "AWS Certified Machine Learning – Specialty", year: "2024" },
+    { name: "AWS Certified Generative AI Developer - Professional", year: "2026" },
+    { name: "AWS Certified Machine Learning Engineer - Associate", year: "2025" },
+    { name: "AWS Certified Machine Learning - Specialty", year: "2024" },
     { name: "Tableau Certified Specialist", year: "2021" },
-    { name: "Certified SAFe 5 Agilist", year: "2021" },
   ],
   expertise: [
     "Statistical Analysis & Causal Inference",
@@ -260,7 +258,7 @@ export const SERVICE_CONTENT = {
   },
   "genai-governance": {
     title: "GenAI Readiness & Team Enablement",
-    overview: "Prepare your organization for AI—not just your data. Combine infrastructure readiness (data governance, contracts, evaluation frameworks) with hands-on team enablement so your people can confidently leverage AI tools and your systems support safe, governed adoption.",
+    overview: "Prepare your organization for AI - not just your data. Combine infrastructure readiness (data governance, contracts, evaluation frameworks) with hands-on team enablement so your people can confidently leverage AI tools and your systems support safe, governed adoption.",
     methodology: [
       "GenAI Readiness Assessment - Evaluate data, dashboards, and team capabilities for AI enablement",
       "Team AI Training - Hands-on workshops covering prompt engineering, tool selection, and use case identification",
@@ -443,22 +441,22 @@ export const CASE_STUDY_CONTENT = {
       {
         name: "AI/ML Integration",
         winRate: "72%",
-        sequence: "Discovery → Architecture Review → POC Planning → Technical Deep Dive → Business Case",
+        sequence: "Discovery to Architecture Review to POC Planning to Technical Deep Dive to Business Case",
       },
       {
         name: "Oracle Alternatives",
         winRate: "68%",
-        sequence: "Assessment → Migration Workshop → Cost Analysis → Technical Validation → Roadmap",
+        sequence: "Assessment to Migration Workshop to Cost Analysis to Technical Validation to Roadmap",
       },
       {
         name: "VMware Migration",
         winRate: "65%",
-        sequence: "Infrastructure Assessment → Planning Workshop → Pilot Identification → Validation → Timeline",
+        sequence: "Infrastructure Assessment to Planning Workshop to Pilot Identification to Validation to Timeline",
       },
       {
         name: "Landing Zone/Governance",
         winRate: "70%",
-        sequence: "Requirements Gathering → Design Workshop → Security Review → Implementation → Rollout",
+        sequence: "Requirements Gathering to Design Workshop to Security Review to Implementation to Rollout",
       },
     ],
     impact: "Created data-driven engagement playbooks replacing intuition-based approaches, resulting in measurable win rate improvements across all scenarios.",
@@ -482,7 +480,7 @@ export const CASE_STUDY_CONTENT = {
         },
         {
           name: "Lineage Graph Building",
-          description: "SQL parsing and dependency tracking from dashboard tiles → queries → tables → columns. Built comprehensive lineage graph for impact analysis.",
+          description: "SQL parsing and dependency tracking from dashboard tiles to queries to tables to columns. Built comprehensive lineage graph for impact analysis.",
         },
         {
           name: "Automated Auditing",
@@ -525,7 +523,7 @@ export const CASE_STUDY_CONTENT = {
       steps: [
         {
           name: "Dependency Graph Building",
-          description: "Ingest BI metadata (QuickSight/Tableau) and data pipeline code (dbt/SQL) to build comprehensive dependency graph from PR → model → table → metric → dashboard tile.",
+          description: "Ingest BI metadata (QuickSight/Tableau) and data pipeline code (dbt/SQL) to build comprehensive dependency graph from PR to model to table to metric to dashboard tile.",
         },
         {
           name: "Impact Analysis",
@@ -557,7 +555,7 @@ export const CASE_STUDY_CONTENT = {
     impact: "Eliminated production dashboard breakage, reduced time to assess change impact from hours to minutes, and built trust with executives by catching regressions before they go live. Enabled faster, safer data pipeline deployments.",
   },
   "consulting-platform": {
-    problem: "Independent consultants need a professional web presence that demonstrates technical credibility—not just claims expertise but proves it. Most consulting sites are static brochures that don't showcase implementation ability.",
+    problem: "Independent consultants need a professional web presence that demonstrates technical credibility - not just claims expertise but proves it. Most consulting sites are static brochures that don't showcase implementation ability.",
     solution: "Built a production consulting platform from scratch demonstrating full-stack capabilities: Next.js frontend with React and TypeScript, Python Lambda backend, Amazon Bedrock AI chatbot with multi-agent architecture, and fully automated CI/CD deployment.",
     results: [
       "Full-stack deployment completed in under 2 weeks",
@@ -596,7 +594,7 @@ export const CASE_STUDY_CONTENT = {
       "CloudWatch for observability",
       "AWS SES for email",
     ],
-    impact: "A working demonstration that bridges strategy and implementation. The site itself is the portfolio piece—proving the ability to deliver end-to-end from concept to production deployment.",
+    impact: "A working demonstration that bridges strategy and implementation. The site itself is the portfolio piece - proving the ability to deliver end-to-end from concept to production deployment.",
   },
   "ai-coding-spillover": {
     problem:
@@ -604,9 +602,9 @@ export const CASE_STUDY_CONTENT = {
     solution:
       "Built a reproducible causal analytics pipeline: panel construction with event-time alignment, K-means segmentation for heterogeneous effects, SMOTE + propensity matching for covariate balance, and difference-in-differences with clustered standard errors, bootstrap CIs, and placebo timing tests. Entire demo runs on synthetic data with a known injected lift.",
     results: [
-      "5.84% DiD percent lift on semi-related service revenue (clustered 95% CI: 3.50%–8.23%)",
-      "Bootstrap mean lift 5.95% (95% CI 3.55%–8.37%)",
-      "Placebo adoption date lift −0.31% (p = 0.84) — no spurious effect",
+      "5.84% DiD percent lift on semi-related service revenue (clustered 95% CI: 3.50%-8.23%)",
+      "Bootstrap mean lift 5.95% (95% CI 3.55%-8.37%)",
+      "Placebo adoption date lift -0.31% (p = 0.84)  -  no spurious effect",
       "Recovered ~5% ground-truth lift baked into synthetic generator",
       "Covariate balance improved via SMOTE + matching (SMD reports in outputs/)",
     ],
@@ -616,7 +614,7 @@ export const CASE_STUDY_CONTENT = {
         {
           name: "Panel & Event Time",
           description:
-            "Merge revenue and activity signals; align each account to first coding-tool adoption with a ±6 month event window.",
+            "Merge revenue and activity signals; align each account to first coding-tool adoption with a +/-6 month event window.",
         },
         {
           name: "Clustering",
@@ -631,14 +629,14 @@ export const CASE_STUDY_CONTENT = {
         {
           name: "DiD + Robustness",
           description:
-            "Estimate treat×post with account-clustered SEs; event-study plot, bootstrap CIs, and placebo adoption timing.",
+            "Estimate treat x post with account-clustered SEs; event-study plot, bootstrap CIs, and placebo adoption timing.",
         },
       ],
     },
     scale: [
       "638K+ customer-month observations (synthetic panel design)",
-      "4 core methods — DiD, SMOTE, clustering, bootstrap",
-      "Reproducible CLI — generate data + run pipeline in one command",
+      "4 core methods  -  DiD, SMOTE, clustering, bootstrap",
+      "Reproducible CLI  -  generate data + run pipeline in one command",
     ],
     technologies: [
       "Python 3.11 + pandas / statsmodels",
@@ -650,17 +648,17 @@ export const CASE_STUDY_CONTENT = {
     portfolioNote:
       "Runnable portfolio MVP (synthetic data only). GitHub-ready repo with PLAN.md spec and case_study.md executive summary.",
     impact:
-      "Demonstrates how to answer “did this initiative work?” with defensible causal methods—not just dashboards—so leaders can fund programs with confidence intervals, not anecdotes.",
+      "Demonstrates how to answer 'did this initiative work?' with defensible causal methods - not just dashboards - so leaders can fund programs with confidence intervals, not anecdotes.",
   },
   "mcp-query-governance": {
     problem:
       "Programmatic database access through MCP and APIs creates shadow query paths: abusive principals can fan out scans, bypass governance, and exfiltrate data without traditional BI audit trails catching them in time.",
     solution:
-      "Designed a two-part platform: Sentinel (Part 1) aggregates per-principal features, trains an anomaly detector with a SageMaker RCF–swappable interface, and emits notify-only alerts with explainable scores; Governed MCP (Part 2) serves a cataloged query path with param validation, server-side RLS injection, and full audit logging. Local MVP uses SQLite + IsolationForest; production maps to RDS, Lambda, EventBridge, and SageMaker.",
+      "Designed a two-part platform: Sentinel (Part 1) aggregates per-principal features, trains an anomaly detector with a SageMaker RCF-swappable interface, and emits notify-only alerts with explainable scores; Governed MCP (Part 2) serves a cataloged query path with param validation, server-side RLS injection, and full audit logging. Local MVP uses SQLite + IsolationForest; production maps to RDS, Lambda, EventBridge, and SageMaker.",
     results: [
       "2/2 injected abusers detected (shadow-abuser-01 via ML + hard cap; shadow-abuser-02 ML-only under cap)",
       "0 false positives on baseline analyst principals",
-      "~4σ anomaly scores on abusers with 3.0σ default threshold",
+      "~4 standard deviations anomaly scores on abusers with 3.0 standard deviations default threshold",
       "Governed query path demonstrates allowed + rejected catalog calls",
       "Notify-only enforcement with simulated Slack/EventBridge payloads",
     ],
@@ -680,7 +678,7 @@ export const CASE_STUDY_CONTENT = {
         {
           name: "Governed Catalog",
           description:
-            "Cataloged queries with validation, RLS injection, and executed SQL audit trail—no ad-hoc SQL from agents.",
+            "Cataloged queries with validation, RLS injection, and executed SQL audit trail - no ad-hoc SQL from agents.",
         },
         {
           name: "AWS Production Path",
@@ -690,13 +688,13 @@ export const CASE_STUDY_CONTENT = {
       ],
     },
     scale: [
-      "12 synthetic principals — 10 normal + 2 injected abusers",
-      "Hybrid detection — ML + hard cap rules",
-      "MVP_SPEC — full AWS target architecture documented",
+      "12 synthetic principals  -  10 normal + 2 injected abusers",
+      "Hybrid detection  -  ML + hard cap rules",
+      "MVP_SPEC  -  full AWS target architecture documented",
     ],
     technologies: [
       "Python + pandas feature pipeline",
-      "scikit-learn IsolationForest (SageMaker RCF–swappable)",
+      "scikit-learn IsolationForest (SageMaker RCF-swappable)",
       "SQLite demo warehouse (RDS in production)",
       "Catalog + RLS executor (Lambda + API Gateway target)",
     ],
@@ -704,7 +702,7 @@ export const CASE_STUDY_CONTENT = {
     portfolioNote:
       "Portfolio MVP runs locally with zero AWS credentials. Detector backend swaps via DETECTOR_BACKEND=sagemaker.",
     impact:
-      "Shows how to govern agent and API database access without blocking innovation—catch abusive patterns early, route legitimate queries through auditable catalogs, and scale to enterprise AWS services.",
+      "Shows how to govern agent and API database access without blocking innovation - catch abusive patterns early, route legitimate queries through auditable catalogs, and scale to enterprise AWS services.",
   },
   "recallgraph-ai": {
     problem:
@@ -836,18 +834,18 @@ export const CASE_STUDY_CONTENT = {
   },
   "tableau-knowledge-platform": {
     problem:
-      "Tableau workbooks accumulate calculated fields, parameters, and dashboards that only original authors understand—blocking self-service analytics, safe GenAI answers, and consistent metric definitions across teams.",
+      "Tableau workbooks accumulate calculated fields, parameters, and dashboards that only original authors understand - blocking self-service analytics, safe GenAI answers, and consistent metric definitions across teams.",
     solution:
       "Built an end-to-end documentation platform: parse TWB/TWBX into condensed metadata, two-pass Amazon Bedrock generation (draft + metadata-grounded refine), rule-based validator for calc/param/datasource coverage, versioned doc store (S3 pattern), and MCP-style retrieval tools. Local demo uses template mock; real Bedrock via shared portfolio_aws library + CDK-deployed Lambda and Secrets Manager.",
     results: [
       "4/4 validation checks passed on demo workbook",
       "Two-pass doc generation with grounding against metadata.json",
       "MCP-style tools: list_workbooks, get_workbook_doc, search_docs",
-      "CDK stack: API Gateway → Lambda → Bedrock Converse → S3",
+      "CDK stack: API Gateway to Lambda to Bedrock Converse to S3",
       "No AWS credentials required for default local mock path",
     ],
     methodology: {
-      title: "Metadata → Trusted Docs",
+      title: "Metadata to Trusted Docs",
       steps: [
         {
           name: "Parse & Condense",
@@ -857,7 +855,7 @@ export const CASE_STUDY_CONTENT = {
         {
           name: "Two-Pass Generation",
           description:
-            "Bedrock Converse draft, then refine pass constrained to metadata—reduces hallucinated field names.",
+            "Bedrock Converse draft, then refine pass constrained to metadata - reduces hallucinated field names.",
         },
         {
           name: "Rule Validator",
@@ -872,9 +870,9 @@ export const CASE_STUDY_CONTENT = {
       ],
     },
     scale: [
-      "Demo workbook — full pipeline under 2 minutes locally",
-      "4 validation dimensions — calc, param, datasource, sections",
-      "CDK PortfolioDemosStack — real Bedrock when deployed",
+      "Demo workbook  -  full pipeline under 2 minutes locally",
+      "4 validation dimensions  -  calc, param, datasource, sections",
+      "CDK PortfolioDemosStack  -  real Bedrock when deployed",
     ],
     technologies: [
       "Python TWB XML parser",
@@ -885,24 +883,24 @@ export const CASE_STUDY_CONTENT = {
     ],
     architectureDiagram: "/case-studies/tableau-knowledge-arch.svg",
     portfolioNote:
-      "Sibling to Tableau → QuickSight Migration Assistant; shares metadata ingest layer.",
+      "Sibling to Tableau to QuickSight Migration Assistant; shares metadata ingest layer.",
     impact:
-      "Turns tribal Tableau knowledge into field-trusted documentation that humans and agents can query—foundation for governed GenAI over BI assets.",
+      "Turns tribal Tableau knowledge into field-trusted documentation that humans and agents can query - foundation for governed GenAI over BI assets.",
   },
   "tableau-quicksight-migration": {
     problem:
-      "Tableau → Amazon QuickSight migrations stall on manual remapping of calculations, visuals, and Amazon Q topics—teams ship incomplete assets or break executive metrics without parity checks before production.",
+      "Tableau to Amazon QuickSight migrations stall on manual remapping of calculations, visuals, and Amazon Q topics - teams ship incomplete assets or break executive metrics without parity checks before production.",
     solution:
       "Built a migration assistant that maps condensed Tableau metadata to QuickSight datasets, calculations, and visuals; generates reviewable deployment packages and ordered API plans; runs five validation dimensions including metric parity fixtures; gates deploy on confidence and structural checks. GenAI behind a swappable interface (rule-based mock default; guarded Bedrock path). deploy.py defaults to dry-run.",
     results: [
       "migration_report.json deploy_allowed: true on demo package",
-      "5 validation types — structural, datasource, calculation, parity, visual",
+      "5 validation types  -  structural, datasource, calculation, parity, visual",
       "1% tolerance metric parity on high-confidence, non-LOD calcs",
       "Ordered Create* API dry-run plan without AWS mutations",
       "Documented gaps for LOD, table calcs, and pixel-perfect layouts",
     ],
     methodology: {
-      title: "Map → Generate → Validate → Deploy",
+      title: "Map to Generate to Validate to Deploy",
       steps: [
         {
           name: "Metadata Mapping",
@@ -927,9 +925,9 @@ export const CASE_STUDY_CONTENT = {
       ],
     },
     scale: [
-      "Demo metadata — end-to-end run_migration.py loop",
-      "5 validation dimensions — FAIL blocks deploy",
-      "Explicit non-goals — LOD, table calcs, ATTR() documented",
+      "Demo metadata  -  end-to-end run_migration.py loop",
+      "5 validation dimensions  -  FAIL blocks deploy",
+      "Explicit non-goals  -  LOD, table calcs, ATTR() documented",
     ],
     technologies: [
       "Python mapping + validation engine",
@@ -942,7 +940,7 @@ export const CASE_STUDY_CONTENT = {
     portfolioNote:
       "Pairs with Tableau Workbook Knowledge Platform for documentation + migration.",
     impact:
-      "Accelerates QuickSight adoption with reviewable artifacts and hard deploy gates—so teams migrate with eyes open, not surprise broken KPIs.",
+      "Accelerates QuickSight adoption with reviewable artifacts and hard deploy gates - so teams migrate with eyes open, not surprise broken KPIs.",
   },
   "constrained-transformer-adaptation": {
     problem:
@@ -1060,7 +1058,7 @@ export const CASE_STUDY_CONTENT = {
   },
 };
 
-// Problem → Solution cards for homepage
+// Problem to Solution cards for homepage
 export const SOLUTION_CARDS = [
   {
     id: "causal-analytics",
@@ -1069,16 +1067,16 @@ export const SOLUTION_CARDS = [
     solution: "Statistical validation that separates correlation from causation. Defensible ROI with confidence intervals.",
     proof: "$706K annual revenue validated with 6:1 ROI (p < 0.05)",
     caseStudySlug: "g3-analysis",
-    gradient: "from-cyan-500 to-blue-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "genai-readiness",
     title: "GenAI Readiness & Enablement",
     problem: "Leadership wants us to 'use AI' but our data is messy and our team doesn't know where to start.",
-    solution: "Data audit, governance, and team enablement that makes your organization AI-ready—infrastructure to adoption.",
+    solution: "Data audit, governance, and team enablement that makes your organization AI-ready - infrastructure to adoption.",
     proof: "92% documentation coverage, 150+ dashboards audited, hands-on team training",
     caseStudySlug: "data-audit-platform",
-    gradient: "from-violet-500 to-purple-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "predictive-ml",
@@ -1087,25 +1085,25 @@ export const SOLUTION_CARDS = [
     solution: "ML models that predict which customers to prioritize and which approaches actually work.",
     proof: "53% conversion improvement, 89% model accuracy",
     caseStudySlug: "ml-recommender",
-    gradient: "from-blue-500 to-indigo-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "cloud-architecture",
     title: "Cloud Architecture",
     problem: "We have great analysis but no way to deploy it. Everything is manual, slow, or stuck in spreadsheets.",
-    solution: "Production-ready serverless systems on AWS—from concept to deployed application with real users.",
+    solution: "Production-ready serverless systems on AWS - from concept to deployed application with real users.",
     proof: "Full-stack consulting platform with AI chatbot, CI/CD pipeline, custom domain",
     caseStudySlug: "consulting-platform",
-    gradient: "from-cyan-500 to-violet-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "bi-dashboards",
     title: "BI & Dashboards",
     problem: "Everyone has different numbers. Reports take days. Executives don't trust what they're seeing.",
     solution: "Single source of truth with standardized KPIs, automated pipelines, and self-service access.",
-    proof: "22,000+ annual views—highest-utilized analytics tool in the organization",
+    proof: "22,000+ annual views - highest-utilized analytics tool in the organization",
     caseStudySlug: "aws-dashboard",
-    gradient: "from-teal-500 to-emerald-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "data-quality",
@@ -1114,7 +1112,7 @@ export const SOLUTION_CARDS = [
     solution: "Automated quality checks, lineage tracking, and CI/CD guardrails that catch issues before production.",
     proof: "85% reduction in data issues, 45+ regressions prevented",
     caseStudySlug: "bi-regression-guardrails",
-    gradient: "from-emerald-500 to-cyan-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "agent-governance",
@@ -1123,6 +1121,6 @@ export const SOLUTION_CARDS = [
     solution: "Anomaly detection on query patterns plus cataloged, RLS-enforced access paths with full audit trails.",
     proof: "2/2 abusive patterns detected, 0 false positives in synthetic demo",
     caseStudySlug: "mcp-query-governance",
-    gradient: "from-amber-500 to-orange-500",
+    gradient: "from-brand-700 to-brand-600",
   },
 ];

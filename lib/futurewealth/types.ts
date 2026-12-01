@@ -24,13 +24,12 @@ export interface AssetBenchmark {
   id: string;
   name: string;
   annualRate: number;
-  icon: string;
 }
 
 export const ASSET_BENCHMARKS: AssetBenchmark[] = [
-  { id: "hys", name: "High-Yield Savings", annualRate: 0.04, icon: "🏦" },
-  { id: "sp500", name: "S&P 500", annualRate: 0.1, icon: "📈" },
-  { id: "tech", name: "Blue Chip Tech", annualRate: 0.14, icon: "💻" },
+  { id: "hys", name: "High-Yield Savings", annualRate: 0.04 },
+  { id: "sp500", name: "S&P 500", annualRate: 0.1 },
+  { id: "tech", name: "Blue Chip Tech", annualRate: 0.14 },
 ];
 
 export const SP500 = ASSET_BENCHMARKS[1];

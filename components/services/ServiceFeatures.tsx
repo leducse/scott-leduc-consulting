@@ -1,28 +1,29 @@
 "use client";
 
+import { Layers3, type LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import GradientCard from "../shared/GradientCard";
 
 interface ServiceFeaturesProps {
   title: string;
   items: string[];
-  icon?: string;
+  icon?: LucideIcon;
   gradient?: string;
 }
 
 export default function ServiceFeatures({
   title,
   items,
-  icon = "✨",
-  gradient = "from-purple-500 to-pink-500",
+  icon: Icon = Layers3,
+  gradient = "from-brand-700 to-brand-600",
 }: ServiceFeaturesProps) {
   return (
     <GradientCard gradient={gradient} className="h-full">
       <div className="flex items-center gap-3 mb-4">
-        <span className="text-3xl">{icon}</span>
-        <h3 className="text-xl font-semibold text-white">{title}</h3>
+        <Icon className="h-5 w-5 shrink-0 text-brand-700" aria-hidden="true" />
+        <h3 className="text-xl font-semibold text-ink">{title}</h3>
       </div>
-      <ul className="space-y-3 text-slate-200">
+      <ul className="space-y-3 text-ink">
         {items.map((item, index) => (
           <motion.li
             key={item}
@@ -32,7 +33,7 @@ export default function ServiceFeatures({
             transition={{ duration: 0.3, delay: index * 0.05 }}
             className="flex items-start gap-3"
           >
-            <span className="text-cyan-400 mt-1">•</span>
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-700" aria-hidden="true" />
             <span>{item}</span>
           </motion.li>
         ))}

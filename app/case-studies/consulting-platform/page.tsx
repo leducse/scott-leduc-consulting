@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function ConsultingPlatformCaseStudyPage() {
   return (
-    <div className="bg-[#0a1628]">
+    <div className="bg-surface-100">
       <CaseStudyPageContent caseStudyKey="consulting-platform" />
     </div>
   );

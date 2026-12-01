@@ -48,9 +48,9 @@ export default function GradientButton({
 
   const variantClasses = {
     primary:
-      "bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-105",
+      "primary-link",
     secondary:
-      "glass-card text-[var(--foreground)] hover:border-cyan-500/50",
+      "glass-card text-[var(--foreground)] hover:border-brand-700/50",
   };
 
   const disabledClasses = disabled

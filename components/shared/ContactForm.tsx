@@ -66,18 +66,18 @@ export default function ContactForm() {
   };
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)] placeholder-[var(--text-light)] focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors";
+    "w-full px-4 py-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)] placeholder-[var(--text-light)] focus:outline-none focus:border-brand-700 focus:ring-1 focus:ring-brand-700 transition-colors";
 
   const labelClasses = "block text-sm font-medium text-[var(--foreground)] mb-2";
 
   if (submitted) {
     return (
       <div className="text-center py-12 glass-card rounded-xl">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 mb-4">
-          <CheckCircle className="w-8 h-8 text-emerald-400" />
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-700/10 mb-4">
+          <CheckCircle className="w-8 h-8 text-emerald-800" />
         </div>
-        <h3 className="text-2xl font-bold text-[var(--foreground)] mb-2">Thank You!</h3>
-        <p className="text-[var(--text-muted)]">I&apos;ll be in touch within 24-48 hours.</p>
+        <h3 className="text-2xl font-bold text-[var(--foreground)] mb-2">Message sent</h3>
+        <p className="text-[var(--text-muted)]">Thanks for reaching out. I&apos;ll reply by email.</p>
       </div>
     );
   }
@@ -151,7 +151,7 @@ export default function ContactForm() {
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <label htmlFor="projectType" className={labelClasses}>
-            Project Type *
+            Topic *
           </label>
           <select
             id="projectType"
@@ -161,14 +161,14 @@ export default function ContactForm() {
             onChange={handleChange}
             className={inputClasses}
           >
-            <option value="">Select a service</option>
+            <option value="">Choose a topic</option>
             <option value="statistical-analysis">Statistical Analysis</option>
             <option value="machine-learning">Machine Learning & AI</option>
             <option value="aws-architecture">AWS Architecture</option>
             <option value="business-intelligence">Business Intelligence</option>
             <option value="data-engineering">Data Engineering</option>
             <option value="genai-governance">GenAI & Data Governance</option>
-            <option value="other">Other</option>
+            <option value="other">Leadership opportunities & other questions</option>
           </select>
         </div>
         <div>
@@ -193,7 +193,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="message" className={labelClasses}>
-          Tell me about your project *
+          Your message *
         </label>
         <textarea
           id="message"
@@ -203,21 +203,21 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           className={inputClasses}
-          placeholder="Describe your business challenge, goals, and what you'd like to achieve..."
+          placeholder="Tell me about the role, collaboration, or question you have in mind."
         />
       </div>
 
       {error && (
         <div className="flex items-start gap-3 p-4 rounded-lg bg-red-500/10 border border-red-500/20">
-          <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-red-400">{error}</p>
+          <AlertCircle className="w-5 h-5 text-red-800 flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-red-800">{error}</p>
         </div>
       )}
 
       <div className="flex justify-center pt-4">
         <GradientButton type="submit" size="lg" disabled={isSubmitting}>
           <Send className="w-5 h-5" />
-          {isSubmitting ? "Sending..." : "Request Consultation"}
+          {isSubmitting ? "Sending..." : "Send message"}
         </GradientButton>
       </div>
     </form>

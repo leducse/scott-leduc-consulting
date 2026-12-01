@@ -38,21 +38,21 @@ interface CaseStudyPageContentProps {
 
 // Consistent cyan/blue gradients that match the dark theme
 const caseStudyGradients: Record<CaseStudyKey, string> = {
-  "g3-analysis": "from-cyan-500 to-sky-500",
-  "ml-recommender": "from-blue-500 to-cyan-500",
-  "aws-dashboard": "from-sky-500 to-cyan-500",
-  "activity-analysis": "from-teal-500 to-cyan-500",
-  "data-audit-platform": "from-cyan-500 to-teal-500",
-  "bi-regression-guardrails": "from-blue-500 to-sky-500",
-  "consulting-platform": "from-cyan-500 to-violet-500",
-  "ai-coding-spillover": "from-violet-500 to-indigo-500",
-  "mcp-query-governance": "from-amber-500 to-orange-500",
-  "recallgraph-ai": "from-cyan-500 to-violet-500",
-  "tradingview-webhook-aws-poc": "from-emerald-500 to-sky-500",
-  "tableau-knowledge-platform": "from-emerald-500 to-cyan-500",
-  "tableau-quicksight-migration": "from-sky-500 to-blue-500",
-  "constrained-transformer-adaptation": "from-violet-500 to-cyan-500",
-  "governed-model-lifecycle": "from-emerald-500 to-cyan-500",
+  "g3-analysis": "from-brand-700 to-brand-600",
+  "ml-recommender": "from-brand-700 to-brand-600",
+  "aws-dashboard": "from-brand-700 to-brand-600",
+  "activity-analysis": "from-brand-700 to-brand-600",
+  "data-audit-platform": "from-brand-700 to-brand-600",
+  "bi-regression-guardrails": "from-brand-700 to-brand-600",
+  "consulting-platform": "from-brand-700 to-brand-600",
+  "ai-coding-spillover": "from-brand-700 to-brand-600",
+  "mcp-query-governance": "from-brand-700 to-brand-600",
+  "recallgraph-ai": "from-brand-700 to-brand-600",
+  "tradingview-webhook-aws-poc": "from-brand-700 to-brand-600",
+  "tableau-knowledge-platform": "from-brand-700 to-brand-600",
+  "tableau-quicksight-migration": "from-brand-700 to-brand-600",
+  "constrained-transformer-adaptation": "from-brand-700 to-brand-600",
+  "governed-model-lifecycle": "from-brand-700 to-brand-600",
 };
 
 export default function CaseStudyPageContent({
@@ -104,7 +104,7 @@ export default function CaseStudyPageContent({
       : []) ?? [];
 
   return (
-    <div className="space-y-16">
+    <div className="legacy-case-study space-y-16">
       <CaseStudyHeader
         title={meta.title}
         tagline={meta.tagline}
@@ -116,62 +116,62 @@ export default function CaseStudyPageContent({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <section className="grid gap-6 md:grid-cols-2">
           <GradientCard gradient={caseStudyGradients[caseStudyKey]} hover={false}>
-            <h2 className="text-2xl font-semibold text-white mb-3">Challenge</h2>
-            <p className="text-slate-100 leading-relaxed">{content.problem}</p>
+            <h2 className="text-2xl font-semibold text-ink mb-3">Challenge</h2>
+            <p className="text-ink leading-relaxed">{content.problem}</p>
           </GradientCard>
-          <GradientCard gradient="from-blue-500 to-cyan-500" hover={false}>
-            <h2 className="text-2xl font-semibold text-white mb-3">Solution</h2>
-            <p className="text-slate-100 leading-relaxed">{content.solution}</p>
+          <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
+            <h2 className="text-2xl font-semibold text-ink mb-3">Solution</h2>
+            <p className="text-ink leading-relaxed">{content.solution}</p>
           </GradientCard>
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-3xl font-bold text-white">Impact Metrics</h2>
+          <h2 className="text-3xl font-bold text-ink">Impact Metrics</h2>
           <ImpactMetrics metrics={meta.metrics} gradient={caseStudyGradients[caseStudyKey]} />
         </section>
 
         <section className="grid gap-6 md:grid-cols-2">
-          <GradientCard gradient="from-cyan-500 to-teal-500" hover={false}>
-            <h3 className="text-xl font-semibold text-white mb-3">Results</h3>
-            <ul className="space-y-3 text-slate-100">
+          <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
+            <h3 className="text-xl font-semibold text-ink mb-3">Results</h3>
+            <ul className="list-disc space-y-3 pl-5 text-ink">
               {content.results.map((result) => (
-                <li key={result}>• {result}</li>
+                <li key={result}>{result}</li>
               ))}
             </ul>
           </GradientCard>
 
-          <GradientCard gradient="from-blue-500 to-indigo-500" hover={false}>
-            <h3 className="text-xl font-semibold text-white mb-3">Business Impact</h3>
-            <p className="text-slate-100 leading-relaxed">{content.impact}</p>
+          <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
+            <h3 className="text-xl font-semibold text-ink mb-3">Business Impact</h3>
+            <p className="text-ink leading-relaxed">{content.impact}</p>
           </GradientCard>
         </section>
 
         {isArchitectureDiagramKey(caseStudyKey) && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold text-white">Architecture</h2>
+            <h2 className="text-3xl font-bold text-ink">Architecture</h2>
             <ArchitectureDiagram diagram={caseStudyKey} title={meta.title} />
             {"portfolioNote" in content && content.portfolioNote && (
-              <p className="text-sm text-slate-400 leading-relaxed">{content.portfolioNote}</p>
+              <p className="text-sm text-muted leading-relaxed">{content.portfolioNote}</p>
             )}
           </section>
         )}
 
         {caseStudyKey === "recallgraph-ai" && (
-          <section className="rounded-lg border border-cyan-500/25 bg-[#0c1726] p-5">
+          <section className="rounded-lg border border-brand-700/25 bg-surface-100 p-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-xl font-semibold text-white">
-                  <MonitorCheck className="h-5 w-5 text-cyan-300" />
+                <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
+                  <MonitorCheck className="h-5 w-5 text-brand-700" />
                   Interactive Workbench
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   Explore the fixture-backed analyst console with risk filtering, cited evidence,
                   agent traces, eval gates, and a controlled natural-language panel.
                 </p>
               </div>
               <Link
                 href="/apps/recallgraph-ai"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-semibold text-[#07111f] transition-colors hover:bg-cyan-300"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 Open Workbench
                 <ArrowRight className="h-4 w-4" />
@@ -181,20 +181,20 @@ export default function CaseStudyPageContent({
         )}
 
         {caseStudyKey === "governed-model-lifecycle" && (
-          <section className="rounded-lg border border-cyan-500/25 bg-[#0c1726] p-5">
+          <section className="rounded-lg border border-brand-700/25 bg-surface-100 p-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-xl font-semibold text-white">
-                  <MonitorCheck className="h-5 w-5 text-cyan-300" />
+                <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
+                  <MonitorCheck className="h-5 w-5 text-brand-700" />
                   Virtual Data Scientist
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   See how the governed model lifecycle fits inside the broader agentic analytics workbench without moving runtime code into the portfolio site.
                 </p>
               </div>
               <Link
                 href="/apps/virtual-data-scientist"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-semibold text-[#07111f] transition-colors hover:bg-cyan-300"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 Open Project Overview
                 <ArrowRight className="h-4 w-4" />
@@ -209,12 +209,12 @@ export default function CaseStudyPageContent({
 
         {"screenshots" in content && content.screenshots && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold text-white">Screenshots</h2>
+            <h2 className="text-3xl font-bold text-ink">Screenshots</h2>
             <div className="grid gap-6 lg:grid-cols-2">
               {content.screenshots.map((screenshot) => (
                 <figure
                   key={screenshot.src}
-                  className="overflow-hidden rounded-xl border border-cyan-500/25 bg-slate-900/90 shadow-lg shadow-cyan-500/5"
+                  className="overflow-hidden rounded-xl border border-brand-700/25 bg-surface-200 shadow-lg shadow-brand-700/5"
                 >
                   <Image
                     src={screenshot.src}
@@ -222,9 +222,9 @@ export default function CaseStudyPageContent({
                     width={1400}
                     height={860}
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="h-auto w-full bg-slate-950"
+                    className="h-auto w-full bg-surface-200"
                   />
-                  <figcaption className="border-t border-cyan-500/20 px-4 py-3 text-sm leading-relaxed text-slate-300">
+                  <figcaption className="border-t border-brand-700/20 px-4 py-3 text-sm leading-relaxed text-ink">
                     {screenshot.caption}
                   </figcaption>
                 </figure>
@@ -243,11 +243,11 @@ export default function CaseStudyPageContent({
 
         {"features" in content && content.features && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold text-white">Feature Importance</h2>
-            <GradientCard gradient="from-cyan-500 to-blue-500" hover={false}>
-              <ul className="space-y-3 text-slate-100">
+            <h2 className="text-3xl font-bold text-ink">Feature Importance</h2>
+            <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
+              <ul className="list-disc space-y-3 pl-5 text-ink">
                 {content.features.map((feature) => (
-                  <li key={feature}>• {feature}</li>
+                  <li key={feature}>{feature}</li>
                 ))}
               </ul>
             </GradientCard>
@@ -256,13 +256,13 @@ export default function CaseStudyPageContent({
 
         {"technologies" in content && content.technologies && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold text-white">Technology Stack</h2>
-            <GradientCard gradient="from-sky-500 to-cyan-500" hover={false}>
+            <h2 className="text-3xl font-bold text-ink">Technology Stack</h2>
+            <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
               <ul className="flex flex-wrap gap-3">
                 {content.technologies.map((tech) => (
                   <li
                     key={tech}
-                    className="px-3 py-1 rounded-full bg-[#0a1628]/70 border border-cyan-500/30 text-sm font-medium text-white"
+                    className="px-3 py-1 rounded-full bg-surface-100 border border-brand-700/30 text-sm font-medium text-ink"
                   >
                     {tech}
                   </li>
@@ -274,21 +274,21 @@ export default function CaseStudyPageContent({
 
         {"scenarios" in content && content.scenarios && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold text-white">Scenario Playbooks</h2>
+            <h2 className="text-3xl font-bold text-ink">Scenario Playbooks</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {content.scenarios.map((scenario) => (
                 <GradientCard
                   key={scenario.name}
-                  gradient="from-teal-500 to-cyan-500"
+                  gradient="from-brand-700 to-brand-600"
                   hover={false}
                 >
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                  <h3 className="text-xl font-semibold text-ink mb-2">
                     {scenario.name}
                   </h3>
-                  <p className="text-sm uppercase tracking-wide text-cyan-300 mb-2">
+                  <p className="text-sm uppercase tracking-wide text-brand-700 mb-2">
                     Win Rate: {scenario.winRate}
                   </p>
-                  <p className="text-slate-100 text-sm leading-relaxed">
+                  <p className="text-ink text-sm leading-relaxed">
                     {scenario.sequence}
                   </p>
                 </GradientCard>

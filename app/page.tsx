@@ -1,204 +1,124 @@
-import Hero from "@/components/layout/Hero";
-import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
-import ServiceCTA from "@/components/services/ServiceCTA";
-import StatsVisualization from "@/components/shared/StatsVisualization";
-import Testimonials from "@/components/shared/Testimonials";
-import GradientButton from "@/components/shared/GradientButton";
-import { CASE_STUDIES, ORGANIZATIONS } from "@/lib/constants";
-import { PROCESS_CONTENT, SOLUTION_CARDS } from "@/lib/content";
-import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-
+import Hero from "@/components/layout/Hero";
+import WorkExplorer from "@/components/portfolio/WorkExplorer";
+export const metadata: Metadata = {
+  title: "Scott LeDuc | Data science & AI leadership",
+  description:
+    "Data science and AI leadership grounded in causal inference, governed AI products, and hands-on cloud engineering. Explore Scott LeDuc's work.",
+};
 export default function Home() {
-  const featuredCaseStudies = CASE_STUDIES.slice(0, 3);
-  const processHighlights = PROCESS_CONTENT.phases.slice(0, 3).map((phase) => ({
-    label: phase.title,
-    value: `Phase ${phase.number}`,
-    description: phase.description,
-  }));
-
   return (
-    <div className="bg-[var(--background)]">
+    <div className="personal-page">
       <Hero />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-24">
-        
-        {/* Building the Decision Layer - Problem → Solution Cards */}
-        <section className="space-y-10">
-          <div className="text-center space-y-4">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
-              Building the Decision Layer
-            </p>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
-              From Data Chaos to Confident Action
-            </h2>
-            <p className="text-lg text-[var(--text-muted)] max-w-3xl mx-auto">
-              Every engagement addresses a gap between raw data and decisions leadership can trust.
-            </p>
-          </div>
-          
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {SOLUTION_CARDS.map((card) => (
-              <div
-                key={card.id}
-                className="group relative p-6 rounded-xl bg-[#111827]/70 border border-white/5 hover:border-cyan-500/30 transition-all duration-300 flex flex-col"
-              >
-                {/* Gradient accent line */}
-                <div className={`absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r ${card.gradient} opacity-60 group-hover:opacity-100 transition-opacity`} />
-                
-                {/* Title */}
-                <h3 className="text-lg font-semibold text-white mb-4">
-                  {card.title}
-                </h3>
-                
-                {/* Problem */}
-                <div className="mb-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 mb-1">The Problem</p>
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    &ldquo;{card.problem}&rdquo;
-                  </p>
-                </div>
-                
-                {/* Solution */}
-                <div className="mb-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 mb-1">The Solution</p>
-                  <p className="text-sm text-slate-200 leading-relaxed">
-                    {card.solution}
-                  </p>
-                </div>
-                
-                {/* Proof */}
-                <div className="mb-6 flex-grow">
-                  <p className="text-xs uppercase tracking-wider text-cyan-400 mb-1">The Proof</p>
-                  <p className="text-sm text-cyan-300 font-medium">
-                    {card.proof}
-                  </p>
-                </div>
-                
-                {/* Link to case study */}
-                <Link
-                  href={`/case-studies/${card.caseStudySlug}`}
-                  className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-400 transition-colors group/link"
-                >
-                  View case study
-                  <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Engagement Approach */}
-        <section className="space-y-10">
-          <div className="text-center space-y-4">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
-              Engagement Approach
-            </p>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
-              Structured Methodology from Discovery to Optimization
+      <section
+        className="evidence-strip page-container"
+        aria-label="Selected professional experience"
+      >
+        <div>
+          <strong>500</strong>
+          <p>
+            Internal users adopted
+            <br /> governed AI tools
+          </p>
+        </div>
+        <div>
+          <strong>638K+</strong>
+          <p>
+            Customer-month observations
+            <br /> in a causal-inference study
+          </p>
+        </div>
+        <div>
+          <strong>600+</strong>
+          <p>
+            Automated software tests
+            <br /> for platform governance
+          </p>
+        </div>
+      </section>
+      <section
+        id="selected-work"
+        className="page-container work-section"
+        aria-labelledby="work-heading"
+      >
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2 id="work-heading">
+              One body of work.
+              <br />
+              <em>Different ways in.</em>
             </h2>
           </div>
-          <StatsVisualization
-            title="First three phases"
-            stats={processHighlights}
-            orientation="horizontal"
-          />
-        </section>
-
-        {/* Organizations Partnered With */}
-        <section className="space-y-8">
-          <div className="text-center space-y-4">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
-              Organizations Partnered With
+          <p>
+            Explore by the part of the work that matters to you: setting
+            direction, understanding the data, building AI products, or
+            engineering the foundation.
+          </p>
+        </div>
+        <WorkExplorer compact />
+      </section>
+      <section
+        className="page-container approach-section"
+        aria-labelledby="approach-heading"
+      >
+        <div>
+          <p className="eyebrow">How I lead</p>
+          <h2 id="approach-heading">
+            Keep the question clear.
+            <br />
+            <em>Make the evidence useful.</em>
+          </h2>
+          <Link className="text-link" href="/about">
+            More about my approach
+          </Link>
+        </div>
+        <div className="approach-list">
+          <article>
+            <h3>Start with the decision</h3>
+            <p>
+              Translate stakeholder needs into a precise question, a shared
+              definition of success, and a product the team can actually use.
             </p>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
-              Trusted by Industry Leaders
-            </h2>
-          </div>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            {ORGANIZATIONS.map((org) => (
-              <div
-                key={org.name}
-                className="group relative px-6 py-4 rounded-xl bg-[#111827]/50 border border-white/5 hover:border-cyan-500/30 transition-all duration-300"
-              >
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                
-                <div className="relative text-center">
-                  <p className="text-base font-semibold text-white group-hover:text-cyan-400 transition-colors">{org.shortName}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          <div className="text-center">
-            <Link 
-              href="/about"
-              className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 text-sm font-medium transition-colors"
-            >
-              View full background
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
-
-        {/* Case Studies */}
-        <section className="space-y-10">
-          <div className="text-center space-y-4">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
-              Case Studies
+          </article>
+          <article>
+            <h3>Make uncertainty visible</h3>
+            <p>
+              Choose methods that fit the data. Separate measured results,
+              estimates, and experiments so people understand what the evidence
+              supports.
             </p>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
-              Proven Outcomes with Measurable Impact
-            </h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {featuredCaseStudies.map((caseStudy) => (
-              <CaseStudyCard
-                key={caseStudy.id}
-                title={caseStudy.title}
-                tagline={caseStudy.tagline}
-                metrics={caseStudy.metrics}
-                gradient={caseStudy.gradient}
-                href={`/case-studies/${caseStudy.slug}`}
-              />
-            ))}
-          </div>
-          <div className="text-center">
-            <GradientButton href="/case-studies" variant="secondary" size="lg">
-              View All Case Studies
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </GradientButton>
-          </div>
-        </section>
-
-        {/* Feedback (Testimonials) */}
-        <Testimonials />
-
-        {/* CTA */}
-        <section>
-          <ServiceCTA
-            headline="Explore the Decision Layer proof hub"
-            subheadline="See selected case studies, demo-safe portfolio projects, GitHub links, and interactive apps grouped by role fit."
-            primaryHref="/portfolio"
-            primaryLabel="Open Portfolio Hub"
-            secondaryHref="/apps"
-            secondaryLabel="View Interactive Apps"
-          />
-        </section>
-      </div>
+          </article>
+          <article>
+            <h3>Build for the handoff</h3>
+            <p>
+              Pair prototypes with access controls, evaluation, reproducible
+              artifacts, and documentation that help the next person move the
+              work forward.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section className="page-container connect-section">
+        <div>
+          <p className="eyebrow">Continue the conversation</p>
+          <h2>
+            Bring the data.
+            <br />
+            <em>Let&apos;s find the decision.</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            Explore my background, inspect a project, or get in touch about data
+            science and AI leadership opportunities.
+          </p>
+          <Link className="primary-link" href="/contact">
+            Get in touch
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

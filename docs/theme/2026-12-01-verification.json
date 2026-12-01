@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-01",
+  "environment": "local production build, localhost:3013",
+  "baseCommit": "54cc5b3",
+  "checks": {
+    "build": "pass;47 generated outputs",
+    "typecheck": "pass",
+    "lint": "0 errors;1 inherited external-font warning",
+    "audit": "0 vulnerabilities",
+    "publicRoutes": 38,
+    "responsiveWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "responsiveChecks": 190,
+    "overflowFailures": 0,
+    "renderedNonAsciiFailures": 0,
+    "manualSvgContrast": [
+      {
+        "slug": "ai-coding-spillover",
+        "labels": 9,
+        "minRatio": 6.0877518976523115,
+        "failures": []
+      },
+      {
+        "slug": "mcp-query-governance",
+        "labels": 13,
+        "minRatio": 6.435143046382636,
+        "failures": []
+      },
+      {
+        "slug": "recallgraph-ai",
+        "labels": 21,
+        "minRatio": 6.0877518976523115,
+        "failures": []
+      },
+      {
+        "slug": "tradingview-webhook-aws-poc",
+        "labels": 21,
+        "minRatio": 6.0877518976523115,
+        "failures": []
+      },
+      {
+        "slug": "tableau-knowledge-platform",
+        "labels": 9,
+        "minRatio": 6.0877518976523115,
+        "failures": []
+      },
+      {
+        "slug": "tableau-quicksight-migration",
+        "labels": 9,
+        "minRatio": 6.0877518976523115,
+        "failures": []
+      },
+      {
+        "slug": "constrained-transformer-adaptation",
+        "labels": 20,
+        "minRatio": 6.270094997216429,
+        "failures": []
+      },
+      {
+        "slug": "governed-model-lifecycle",
+        "labels": 20,
+        "minRatio": 6.270094997216429,
+        "failures": []
+      }
+    ],
+    "interactive": [
+      "All portfolio tabs, keyboard selection, URL and back history",
+      "RecallGraph Brief, Evidence, Trace and Eval fixture views",
+      "FutureWealth recurring entry, projections, save in isolated local storage",
+      "Contact required-field validation; intercepted error and success fixtures",
+      "Offline chat panel and profile-based response with external AgentCore connection intercepted",
+      "Mobile menu, Escape focus restoration and resume navigation",
+      "Native resume PDF download; byte-identical to approved source"
+    ],
+    "realContactMessagesSent": 0,
+    "paidModelInvocations": 0,
+    "pdfSha256": "ca63eae448d8443a1dca2e0ed8fbdedb2dea561c9a24569158cc813201edf0f2",
+    "releaseReview": "No blocking findings; mobile Escape focus polish resolved and browser-verified",
+    "browserPrintPages": 2
+  },
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/portfolio",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/apps",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/apps/virtual-data-scientist",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/apps/recallgraph-ai",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/futurewealth",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/resume",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/process",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services/aws-architecture",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services/business-intelligence",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services/data-engineering",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services/genai-governance",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services/machine-learning",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/services/statistical-analysis",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/activity-analysis",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/ai-coding-spillover",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 9,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/aws-dashboard",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/bi-regression-guardrails",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/constrained-transformer-adaptation",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 20,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/consulting-platform",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/data-audit-platform",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/g3-analysis",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/governed-model-lifecycle",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 20,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/mcp-query-governance",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 13,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/ml-recommender",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/recallgraph-ai",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 21,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/tableau-knowledge-platform",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 9,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/tableau-quicksight-migration",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 9,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/tradingview-webhook-aws-poc",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 21,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/virtual-data-scientist",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/local-model-research",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/genai-systems-lab",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/resume-homedepot-director",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    },
+    {
+      "path": "/resume-homedepot-senior-manager",
+      "status": 200,
+      "violations": 0,
+      "svgTextNeedingSeparateCheck": 0,
+      "overflow": false
+    }
+  ],
+  "limitations": [
+    "Automated text contrast checks are not a complete accessibility certification.",
+    "SVG text was measured separately using rendered fills and underlying rectangles; screenshot reviewed.",
+    "Contact fixtures and offline chat exercise presentation without sending messages or invoking a model.",
+    "Backend agent deployment, knowledge bundle refresh and financial calculation changes are outside this site theme release."
+  ]
+}

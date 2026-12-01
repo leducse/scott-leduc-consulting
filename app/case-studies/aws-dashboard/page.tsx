@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function AwsDashboardCaseStudyPage() {
   return (
-    <div className="bg-[#0a1628]">
+    <div className="bg-surface-100">
       <CaseStudyPageContent caseStudyKey="aws-dashboard" />
     </div>
   );

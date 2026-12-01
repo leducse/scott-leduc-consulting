@@ -16,8 +16,13 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-1 relative">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1 relative">
+        {children}
+      </main>
       <Footer />
       {!hasEmbeddedChat && <ChatWidgetLoader />}
     </>

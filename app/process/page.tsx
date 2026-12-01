@@ -6,15 +6,15 @@ import { CheckCircle } from "lucide-react";
 export const metadata = {
   title: "Process | Decision Layer Analytics",
   description:
-    "Learn about our proven 5-phase consulting methodology for delivering measurable business impact.",
+    "How Scott LeDuc approaches discovery, analytical design, implementation, validation and handoff.",
 };
 
 const phaseGradients = [
-  "from-cyan-500 to-blue-500",
-  "from-blue-500 to-indigo-500",
-  "from-indigo-500 to-violet-500",
-  "from-violet-500 to-purple-500",
-  "from-purple-500 to-fuchsia-500",
+  "from-brand-700 to-brand-600",
+  "from-brand-700 to-brand-600",
+  "from-brand-700 to-brand-600",
+  "from-brand-700 to-brand-600",
+  "from-brand-700 to-brand-600",
 ];
 
 export default function ProcessPage() {
@@ -23,7 +23,7 @@ export default function ProcessPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         {/* Header */}
         <section className="text-center space-y-4">
-          <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
+          <p className="text-sm uppercase tracking-[0.3em] text-brand-700 font-semibold">
             Process
           </p>
           <h1
@@ -51,7 +51,7 @@ export default function ProcessPage() {
                 <div className="md:w-1/4">
                   <div className="flex items-center gap-3">
                     <span
-                      className="text-4xl font-black text-cyan-400/50"
+                      className="text-4xl font-black text-brand-700"
                       style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                     >
                       {`0${phase.number}`}
@@ -71,7 +71,7 @@ export default function ProcessPage() {
                         key={deliverable}
                         className="flex items-start gap-2 text-[var(--text-muted)]"
                       >
-                        <CheckCircle className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-1" />
+                        <CheckCircle className="w-4 h-4 text-brand-700 flex-shrink-0 mt-1" />
                         <span>{deliverable}</span>
                       </li>
                     ))}
@@ -86,7 +86,11 @@ export default function ProcessPage() {
         <section>
           <ServiceCTA
             headline="Align on the right next step"
-            subheadline="We'll help scope discovery, design, and delivery phases to match your timeline and success metrics."
+            subheadline="Explore examples of discovery, design, implementation and validation across the portfolio."
+            primaryHref="/portfolio"
+            primaryLabel="Explore the portfolio"
+            secondaryHref="/resume"
+            secondaryLabel="Read my resume"
           />
         </section>
       </div>

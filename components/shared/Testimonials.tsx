@@ -8,7 +8,7 @@ export default function Testimonials() {
   return (
     <section className="space-y-10">
       <div className="text-center space-y-4">
-        <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
+        <p className="text-sm uppercase tracking-[0.3em] text-brand-700 font-semibold">
           Client Feedback
         </p>
         <h2
@@ -29,13 +29,13 @@ export default function Testimonials() {
             viewport={{ once: true }}
             className="relative group"
           >
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-700/10 to-brand-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             
             <div className="relative p-6 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]/50 backdrop-blur-sm h-full flex flex-col">
               {/* Quote icon */}
               <div className="flex items-center justify-between mb-4">
-                <Quote className="w-8 h-8 text-cyan-400/40" />
-                <span className="text-xs font-semibold text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded-full">
+                <Quote className="w-8 h-8 text-brand-700" />
+                <span className="text-xs font-semibold text-brand-700 bg-brand-700/10 px-3 py-1 rounded-full">
                   {testimonial.highlight}
                 </span>
               </div>

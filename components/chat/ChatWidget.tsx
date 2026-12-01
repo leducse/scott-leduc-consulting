@@ -1,5 +1,7 @@
 "use client";
 
+import profile from "@/content/profile.json";
+import { SITE_CONFIG } from "@/lib/constants";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -35,7 +37,7 @@ function formatMessageContent(content: string): React.ReactNode {
         <ul key={`list-${elements.length}`} className="list-none space-y-1.5 my-2">
           {currentList.map((item, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2" />
+              <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-brand-700 mt-2" />
               <span>{item}</span>
             </li>
           ))}
@@ -49,8 +51,8 @@ function formatMessageContent(content: string): React.ReactNode {
     const trimmedLine = line.trim();
     
     // Check if it's a bullet point
-    if (trimmedLine.match(/^[-•*]\s+/)) {
-      currentList.push(trimmedLine.replace(/^[-•*]\s+/, ''));
+    if (trimmedLine.match(/^[-\u2022*]\s+/)) {
+      currentList.push(trimmedLine.replace(/^[-\u2022*]\s+/, ''));
     } else if (trimmedLine.match(/^\d+\.\s+/)) {
       // Numbered list item
       currentList.push(trimmedLine.replace(/^\d+\.\s+/, ''));
@@ -76,7 +78,7 @@ export default function ChatWidget() {
     {
       id: "welcome",
       role: "assistant",
-      content: "Hi! I'm Scott's AI assistant, powered by Amazon Bedrock AgentCore. I can answer questions about his experience, skills, and consulting services. How can I help you today?",
+      content: "Hi! I'm Scott's AI assistant, powered by Amazon Bedrock AgentCore. I can answer questions about his experience, skills, and project work. How can I help you today?",
       timestamp: new Date(),
     },
   ]);
@@ -117,7 +119,7 @@ export default function ChatWidget() {
   }, []);
 
   // Fetch presigned WebSocket URL and connect
-  const connectToAgentCore = useCallback(async () => {
+  const connectToAgentCore = useCallback(async function connect() {
     if (isConnecting || wsRef.current?.readyState === WebSocket.OPEN) {
       return;
     }
@@ -261,7 +263,7 @@ export default function ChatWidget() {
           reconnectTimeoutRef.current = setTimeout(() => {
             reconnectTimeoutRef.current = null;
             if (isOpen) {
-              connectToAgentCore();
+              connect();
             }
           }, 5000);
         }
@@ -355,15 +357,15 @@ export default function ChatWidget() {
       const lowerMessage = message.toLowerCase();
       
       if (lowerMessage.includes("experience") || lowerMessage.includes("background") || lowerMessage.includes("about")) {
-        response = "Scott has 10+ years of experience in analytics, data science, and ML. He's an AWS Certified ML Engineer with expertise in statistical analysis, causal inference, and cloud architecture. He's delivered $17M+ in business impact at AWS. For more details, check out the About page or his case studies!";
+        response = `${profile.summary} Visit /about or /resume for his background.`;
       } else if (lowerMessage.includes("service") || lowerMessage.includes("help") || lowerMessage.includes("offer")) {
-        response = "Scott offers consulting in: Statistical Analysis & Causal Inference, Machine Learning & AI, AWS Cloud Architecture, Business Intelligence, Data Engineering, and GenAI Governance. Visit the Services page for details, or use the Contact form to discuss your specific needs!";
+        response = "Scott works across statistical analysis, machine learning, AI products, cloud architecture, and analytics governance. Explore /portfolio for examples, /resume for his career background, or /contact to discuss an opportunity.";
       } else if (lowerMessage.includes("contact") || lowerMessage.includes("reach") || lowerMessage.includes("email")) {
-        response = "You can reach Scott at leducse@gmail.com or through the Contact form at /contact. He typically responds within 24-48 hours. You can also connect on LinkedIn: linkedin.com/in/sleduc";
+        response = `You can reach Scott at ${SITE_CONFIG.email} or through /contact. LinkedIn: ${SITE_CONFIG.linkedinUrl}`;
       } else if (lowerMessage.includes("case") || lowerMessage.includes("project") || lowerMessage.includes("example")) {
-        response = "Check out Scott's case studies showcasing $706K annual revenue impact, 53% conversion improvements, and ML recommender systems. Visit the Case Studies page for detailed breakdowns with metrics and methodologies!";
+        response = "Explore /portfolio for professional case studies, independent projects, and research. His approved resume includes a 638K+ customer-month study with an estimated $706K annual impact; individual project pages explain their methods and scope.";
       } else {
-        response = "Thanks for your question! The AI assistant is currently in offline mode. Please visit the Contact page at /contact to reach Scott directly, or explore the website to learn more about his services and experience. Email: leducse@gmail.com";
+        response = "Thanks for your question! The AI assistant is currently in offline mode. Please visit the Contact page at /contact to reach Scott directly, or explore the website to learn more about his work and experience. Email: leducse@gmail.com";
       }
       
       setMessages((prev) => [
@@ -410,7 +412,7 @@ export default function ChatWidget() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={toggleOpen}
-            className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400 text-[#0a1628] shadow-lg shadow-cyan-500/30 flex items-center justify-center"
+            className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-brand-700 text-white shadow-lg shadow-brand-700/30 flex items-center justify-center"
             aria-label="Open chat"
           >
             <MessageCircle className="w-6 h-6" />
@@ -431,21 +433,21 @@ export default function ChatWidget() {
             }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className={`fixed bottom-6 right-6 z-50 w-[420px] ${
+            className={`fixed bottom-6 right-6 z-50 w-[calc(100vw-3rem)] sm:w-[420px] ${
               isMinimized ? "h-[60px]" : "h-[600px]"
-            } max-h-[80vh] bg-[#0a1628] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden`}
+            } max-h-[80vh] bg-surface-100 border border-brand-700/30 rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-cyan-500/30 bg-[#0f2744]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-brand-700/30 bg-surface-100">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400 flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-[#0a1628]" />
+                <div className="w-8 h-8 rounded-full bg-brand-700 flex items-center justify-center">
+                  <Bot className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-100">
+                  <h3 className="text-sm font-semibold text-ink">
                     Scott&apos;s AI Assistant
                   </h3>
-                  <p className={`text-xs ${connectionFailed ? "text-amber-400" : "text-cyan-400"}`}>
+                  <p className={`text-xs ${connectionFailed ? "text-amber-800" : "text-brand-700"}`}>
                     {isConnecting ? "Connecting..." : isConnected ? "Online" : connectionFailed ? "Offline mode" : "Ready to chat"}
                   </p>
                 </div>
@@ -453,17 +455,17 @@ export default function ChatWidget() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setIsMinimized(!isMinimized)}
-                  className="p-1.5 hover:bg-white/10 rounded-lg transition-colors"
+                  className="p-1.5 hover:bg-surface-50 rounded-lg transition-colors"
                   aria-label={isMinimized ? "Expand" : "Minimize"}
                 >
-                  <Minimize2 className="w-4 h-4 text-slate-400" />
+                  <Minimize2 className="w-4 h-4 text-muted" />
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1.5 hover:bg-white/10 rounded-lg transition-colors"
+                  className="p-1.5 hover:bg-surface-50 rounded-lg transition-colors"
                   aria-label="Close chat"
                 >
-                  <X className="w-4 h-4 text-slate-400" />
+                  <X className="w-4 h-4 text-muted" />
                 </button>
               </div>
             </div>
@@ -471,7 +473,7 @@ export default function ChatWidget() {
             {/* Messages */}
             {!isMinimized && (
               <>
-                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#0a1628]">
+                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-surface-100">
                   {messages.map((message) => (
                     <motion.div
                       key={message.id}
@@ -484,21 +486,21 @@ export default function ChatWidget() {
                       <div
                         className={`w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center ${
                           message.role === "user"
-                            ? "bg-cyan-500/20"
-                            : "bg-gradient-to-r from-cyan-500 to-cyan-400"
+                            ? "bg-brand-700/20"
+                            : "bg-brand-700"
                         }`}
                       >
                         {message.role === "user" ? (
-                          <User className="w-3.5 h-3.5 text-cyan-400" />
+                          <User className="w-3.5 h-3.5 text-brand-700" />
                         ) : (
-                          <Bot className="w-3.5 h-3.5 text-[#0a1628]" />
+                          <Bot className="w-3.5 h-3.5 text-white" />
                         )}
                       </div>
                       <div
                         className={`max-w-[85%] rounded-2xl text-sm leading-relaxed ${
                           message.role === "user"
-                            ? "bg-cyan-500 text-[#0a1628] rounded-tr-md font-medium px-4 py-2.5"
-                            : "bg-[#0f2744] text-slate-100 rounded-tl-md border border-cyan-500/20 px-4 py-3"
+                            ? "bg-brand-700 text-white rounded-tr-md font-medium px-4 py-2.5"
+                            : "bg-surface-100 text-ink rounded-tl-md border border-brand-700/20 px-4 py-3"
                         }`}
                       >
                         {message.content ? (
@@ -520,14 +522,14 @@ export default function ChatWidget() {
                   ))}
                   {isLoading && messages[messages.length - 1]?.content === "" && (
                     <div className="flex gap-3">
-                      <div className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center bg-gradient-to-r from-cyan-500 to-cyan-400">
-                        <Bot className="w-3.5 h-3.5 text-[#0a1628]" />
+                      <div className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center bg-brand-700">
+                        <Bot className="w-3.5 h-3.5 text-white" />
                       </div>
-                      <div className="px-4 py-2.5 rounded-2xl rounded-tl-md bg-[#0f2744] border border-cyan-500/20">
+                      <div className="px-4 py-2.5 rounded-2xl rounded-tl-md bg-surface-100 border border-brand-700/20">
                         <div className="flex items-center gap-1">
-                          <div className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                          <div className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "150ms" }} />
-                          <div className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+                          <div className="w-2 h-2 rounded-full bg-brand-700 animate-bounce" style={{ animationDelay: "0ms" }} />
+                          <div className="w-2 h-2 rounded-full bg-brand-700 animate-bounce" style={{ animationDelay: "150ms" }} />
+                          <div className="w-2 h-2 rounded-full bg-brand-700 animate-bounce" style={{ animationDelay: "300ms" }} />
                         </div>
                       </div>
                     </div>
@@ -536,7 +538,7 @@ export default function ChatWidget() {
                 </div>
 
                 {/* Input */}
-                <div className="p-4 border-t border-cyan-500/30 bg-[#0a1628]">
+                <div className="p-4 border-t border-brand-700/30 bg-surface-100">
                   <div className="flex items-center gap-2">
                     <input
                       ref={inputRef}
@@ -546,12 +548,12 @@ export default function ChatWidget() {
                       onKeyDown={handleKeyPress}
                       placeholder="Ask me anything..."
                       disabled={isLoading}
-                      className="flex-1 px-4 py-2.5 bg-[#0f2744] border border-cyan-500/30 rounded-xl text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 disabled:opacity-50"
+                      className="min-w-0 flex-1 px-4 py-2.5 bg-surface-100 border border-brand-700/30 rounded-xl text-sm text-ink placeholder:text-muted focus:outline-none focus:border-brand-700/60 focus:ring-1 focus:ring-brand-700/30 disabled:opacity-50"
                     />
                     <button
                       onClick={handleSendMessage}
                       disabled={!inputValue.trim() || isLoading}
-                      className="p-2.5 bg-gradient-to-r from-cyan-500 to-cyan-400 text-[#0a1628] rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="p-2.5 bg-brand-700 text-white rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                       aria-label="Send message"
                     >
                       {isLoading ? (
@@ -561,7 +563,7 @@ export default function ChatWidget() {
                       )}
                     </button>
                   </div>
-                  <p className="text-xs text-slate-500 mt-2 text-center">
+                  <p className="text-xs text-muted mt-2 text-center">
                     Powered by Amazon Bedrock AgentCore
                   </p>
                 </div>

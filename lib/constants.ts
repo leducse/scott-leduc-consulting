@@ -2,8 +2,8 @@
 
 export const SITE_CONFIG = {
   name: "Decision Layer Analytics",
-  tagline: "Decision Layer Analytics",
-  subtitle: "Advanced Analytics. AI/ML Engineering. Cloud Architecture.",
+  tagline: "Data science & AI leadership",
+  subtitle: "Scott LeDuc: data science and AI leadership grounded in evidence, governed products, and hands-on engineering.",
   domain: "decision-layer.com",
   url: "https://decision-layer.com",
   email: "leducse@gmail.com",
@@ -16,25 +16,25 @@ export const SITE_CONFIG = {
 
 export const KEY_METRICS = [
   {
-    value: "$17M+",
-    label: "Revenue Impact",
-    description: "Annual impact through security engagement programs",
+    "value": "500",
+    "label": "Internal AI-tool users",
+    "description": "Adopted governed AI tools at internal launch"
   },
   {
-    value: "45%",
-    label: "Revenue Increase",
-    description: "For 300+ builders contributing to 19% of segment revenue in 2023",
+    "value": "638K+",
+    "label": "Customer-month observations",
+    "description": "Causal-inference study of security engagements"
   },
   {
-    value: "1,200+",
-    label: "Builders Supported",
-    description: "Across 18 global sub-regions serving 10,200+ customers",
+    "value": "600+",
+    "label": "Automated software tests",
+    "description": "Platform governance and regression checks"
   },
   {
-    value: "100%",
-    label: "Statistical Validation",
-    description: "Propensity score matching success rate",
-  },
+    "value": "13+",
+    "label": "Years across analytics and consulting",
+    "description": "Professional chronology begins in September 2013"
+  }
 ];
 
 export const SERVICES = [
@@ -44,7 +44,7 @@ export const SERVICES = [
     slug: "statistical-analysis",
     description: "Validate program ROI with statistical rigor. Move from correlation claims to causal proof that builds executive confidence.",
     icon: "BarChart3",
-    gradient: "from-cyan-500 to-sky-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "machine-learning",
@@ -52,7 +52,7 @@ export const SERVICES = [
     slug: "machine-learning",
     description: "Stop guessing which customers to prioritize. ML models that tell you who will convert and why.",
     icon: "Brain",
-    gradient: "from-blue-500 to-indigo-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "aws-architecture",
@@ -60,7 +60,7 @@ export const SERVICES = [
     slug: "aws-architecture",
     description: "From whiteboard to production. Scalable cloud applications that your team can actually use.",
     icon: "Cloud",
-    gradient: "from-sky-500 to-cyan-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "business-intelligence",
@@ -68,7 +68,7 @@ export const SERVICES = [
     slug: "business-intelligence",
     description: "End the spreadsheet chaos. Dashboards everyone trusts, automated pipelines, standardized KPIs.",
     icon: "LineChart",
-    gradient: "from-teal-500 to-emerald-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "data-engineering",
@@ -76,7 +76,7 @@ export const SERVICES = [
     slug: "data-engineering",
     description: "Reliable pipelines that don't break. Quality data where you need it, when you need it.",
     icon: "Database",
-    gradient: "from-cyan-500 to-teal-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "genai-governance",
@@ -84,7 +84,7 @@ export const SERVICES = [
     slug: "genai-governance",
     description: "Prepare your people and data for AI adoption. Training, governance, and a clear path forward.",
     icon: "Sparkles",
-    gradient: "from-indigo-500 to-blue-500",
+    gradient: "from-brand-700 to-brand-600",
   },
 ];
 
@@ -100,7 +100,7 @@ export const CASE_STUDIES = [
       { label: "PSM Success", value: "100%", suffix: " Perfect matching" },
       { label: "Revenue Increase", value: "19%", suffix: " (p < 0.05)" },
     ],
-    gradient: "from-cyan-500 to-sky-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "ml-recommender",
@@ -112,7 +112,7 @@ export const CASE_STUDIES = [
       { label: "Model Accuracy", value: "89.1%", suffix: " (XGBoost)" },
       { label: "Feature Engineering", value: "50+", suffix: " features" },
     ],
-    gradient: "from-blue-500 to-indigo-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "aws-dashboard",
@@ -125,7 +125,7 @@ export const CASE_STUDIES = [
       { label: "Response Time", value: "<2s", suffix: "" },
       { label: "Data Processing", value: "74K+", suffix: " records" },
     ],
-    gradient: "from-sky-500 to-cyan-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "activity-analysis",
@@ -137,7 +137,7 @@ export const CASE_STUDIES = [
       { label: "NLP Accuracy", value: "89%", suffix: " (Bedrock)" },
       { label: "Scenarios Analyzed", value: "4", suffix: " playbooks" },
     ],
-    gradient: "from-teal-500 to-emerald-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "data-audit-platform",
@@ -150,7 +150,7 @@ export const CASE_STUDIES = [
       { label: "Documentation Coverage", value: "92%", suffix: " improvement" },
       { label: "Metric Health Scores", value: "100%", suffix: " tracked" },
     ],
-    gradient: "from-emerald-500 to-teal-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "bi-regression-guardrails",
@@ -163,7 +163,7 @@ export const CASE_STUDIES = [
       { label: "PR Failures", value: "100%", suffix: " caught before merge" },
       { label: "Change-Impact Time", value: "<5min", suffix: "" },
     ],
-    gradient: "from-blue-500 to-indigo-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "consulting-platform",
@@ -176,8 +176,7 @@ export const CASE_STUDIES = [
       { label: "AI Agents", value: "3", suffix: " specialized" },
       { label: "Page Load", value: "<2s", suffix: "" },
     ],
-    gradient: "from-cyan-500 to-violet-500",
-    githubRepo: "https://github.com/leducse/recallgraph-ai",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "ai-coding-spillover",
@@ -187,11 +186,11 @@ export const CASE_STUDIES = [
     tagline: "Causal Inference on Cloud Revenue Lift",
     metrics: [
       { label: "DiD Lift", value: "5.84%", suffix: "" },
-      { label: "95% CI", value: "3.5–8.2%", suffix: "" },
-      { label: "Placebo Test", value: "−0.31%", suffix: " (n.s.)" },
+      { label: "95% CI", value: "3.5-8.2%", suffix: "" },
+      { label: "Placebo Test", value: "-0.31%", suffix: " (n.s.)" },
       { label: "Methods", value: "4", suffix: " (DiD, SMOTE, clusters, bootstrap)" },
     ],
-    gradient: "from-violet-500 to-indigo-500",
+    gradient: "from-brand-700 to-brand-600",
     githubRepo: "https://github.com/leducse/ai-coding-spillover-analysis",
   },
   {
@@ -203,10 +202,10 @@ export const CASE_STUDIES = [
     metrics: [
       { label: "Abusers Detected", value: "2/2", suffix: "" },
       { label: "False Positives", value: "0", suffix: "" },
-      { label: "ML Threshold", value: "3σ", suffix: " (RCF-ready)" },
+      { label: "ML Threshold", value: "3 standard deviations", suffix: " (RCF-ready)" },
       { label: "Enforcement", value: "Notify", suffix: "-only (MVP)" },
     ],
-    gradient: "from-amber-500 to-orange-500",
+    gradient: "from-brand-700 to-brand-600",
     githubRepo: "https://github.com/leducse/mcp-query-governance",
   },
   {
@@ -221,7 +220,7 @@ export const CASE_STUDIES = [
       { label: "Broker Smoke", value: "1", suffix: " accepted order" },
       { label: "AWS Pattern", value: "100%", suffix: " serverless" },
     ],
-    gradient: "from-emerald-500 to-sky-500",
+    gradient: "from-brand-700 to-brand-600",
     githubRepo: "https://github.com/leducse/tradingview-webhook-aws-poc",
   },
   {
@@ -236,7 +235,8 @@ export const CASE_STUDIES = [
       { label: "Retrieval", value: "4/4", suffix: " labeled cases" },
       { label: "Backfill", value: "2", suffix: " idempotent runs" },
     ],
-    gradient: "from-cyan-500 to-violet-500",
+    gradient: "from-brand-700 to-brand-600",
+    githubRepo: "https://github.com/leducse/recallgraph-ai",
   },
   {
     id: "tableau-knowledge-platform",
@@ -250,14 +250,14 @@ export const CASE_STUDIES = [
       { label: "Retrieval", value: "MCP", suffix: "-style tools" },
       { label: "Bedrock Path", value: "CDK", suffix: " + Secrets Manager" },
     ],
-    gradient: "from-emerald-500 to-cyan-500",
+    gradient: "from-brand-700 to-brand-600",
     githubRepo: "https://github.com/leducse/tableau-workbook-knowledge-platform",
   },
   {
     id: "tableau-quicksight-migration",
     slug: "tableau-quicksight-migration",
     category: "portfolio" as const,
-    title: "Tableau → QuickSight Migration Assistant",
+    title: "Tableau to QuickSight Migration Assistant",
     tagline: "GenAI-Assisted BI Migration with Guardrails",
     metrics: [
       { label: "Deploy Gate", value: "PASS", suffix: "" },
@@ -265,7 +265,7 @@ export const CASE_STUDIES = [
       { label: "Parity Tolerance", value: "1%", suffix: "" },
       { label: "Default Mode", value: "Dry-run", suffix: "" },
     ],
-    gradient: "from-sky-500 to-blue-500",
+    gradient: "from-brand-700 to-brand-600",
     githubRepo: "https://github.com/leducse/tableau-quicksight-migration-assistant",
   },
   {
@@ -280,7 +280,7 @@ export const CASE_STUDIES = [
       { label: "Trainable Weights", value: "0.171%", suffix: " of model" },
       { label: "Model Footprint", value: "849.5", suffix: " MiB" },
     ],
-    gradient: "from-violet-500 to-cyan-500",
+    gradient: "from-brand-700 to-brand-600",
   },
   {
     id: "governed-model-lifecycle",
@@ -294,7 +294,7 @@ export const CASE_STUDIES = [
       { label: "Top-Decile Recall", value: "28%", suffix: " from 12%" },
       { label: "Workflow Tests", value: "15", suffix: " passing" },
     ],
-    gradient: "from-emerald-500 to-cyan-500",
+    gradient: "from-brand-700 to-brand-600",
   },
 ];
 
@@ -357,34 +357,44 @@ export const ORGANIZATIONS = [
 // Career timeline for About page
 export const CAREER_TIMELINE = [
   {
-    period: "2022 – Present",
-    title: "Solutions Architect Operations",
-    company: "Amazon Web Services",
-    highlights: [
-      "First dedicated SA operations member for AWS SLG & EDU vertical",
-      "Supporting 1,200+ builders across 18 global sub-regions serving 10,200+ customers",
-      "Built enterprise dashboard with 22,000+ annual views (highest-utilized analytics tool in the organization)",
-      "Delivered $17M+ in business impact through statistical validation programs",
-    ],
+    "period": "2022 - Present",
+    "title": "Senior AI Engineer, Business Intelligence",
+    "company": "Amazon Web Services (AWS)",
+    "highlights": [
+      "Led product and technical delivery across five pillars, coordinating engineering and security stakeholders to launch governed AI tools adopted by 500 internal users.",
+      "Built a GenAI performance-review tool for 1,100 WWPS solutions architects and customer success managers, translating VP and director requirements into quantitative data pipelines and a chat interface for reviews tailored to role and level. Handed off the tool to another team for expansion across business segments and job families while maintaining the WWPS implementation.",
+      "Built a causal-inference framework across 638K+ customer-month observations using matching, difference-in-differences, bootstrap intervals, and robustness checks; estimated $706K in annual revenue impact with a 6:1 ROI.",
+      "Developed engagement recommendation and win-probability models using random forests, XGBoost, logistic regression, PCA and feature engineering to support customer targeting.",
+      "Owned MCP architecture and built original feature prototypes connecting structured warehouse data and unstructured business knowledge through RAG, S3 retrieval, and OpenSearch vector search.",
+      "Established 600+ automated tests, including property-based checks, and live cross-user access validation to enforce governance and prevent regressions.",
+      "Led GenAI workshops and hackathons for 50+ builders and presented to audiences of 200+; coached colleagues through architecture reviews and implementation."
+    ]
   },
   {
-    period: "2021 – 2022",
-    title: "MS Business Analytics",
-    company: "College of William & Mary",
-    highlights: [
-      "Advanced coursework in ML, causal inference, and optimization",
-      "Capstone projects in neural networks and time series forecasting",
-      "Focus on bridging technical analytics with business strategy",
-    ],
+    "period": "2018 - 2021",
+    "title": "Manager, Digital Analytics and Strategy",
+    "company": "T-Mobile and Sprint",
+    "highlights": [
+      "Built churn, segmentation, propensity, and conversion models in Python and SQL to guide customer engagement and investment decisions.",
+      "Standardized measurement and built self-service Power BI reporting used by one-third of the digital organization, reducing reporting turnaround from days to minutes.",
+      "Standardized more than 200 metrics across 25 categories to align digital performance measurement across teams."
+    ]
   },
   {
-    period: "2013 – 2021",
-    title: "Analytics & Business Intelligence",
-    company: "Various Organizations",
-    highlights: [
-      "Built and scaled BI platforms serving hundreds of stakeholders across telecommunication, ecommerce, and advocacy industries ",
-      "Developed predictive models for customer behavior and revenue forecasting",
-      "Led cross-functional analytics initiatives with measurable ROI",
-    ],
+    "period": "2015 - 2018",
+    "title": "Digital Analytics Lead",
+    "company": "Celerity (Randstad Digital)",
+    "highlights": [
+      "Led customer requirements discovery and technical implementation for enterprise analytics consulting engagements across telecom, media, and membership organizations.",
+      "Integrated web, CRM, and media data for governed reporting; established shared KPI frameworks and trained customer teams on analytics tools."
+    ]
   },
+  {
+    "period": "2013 - 2015",
+    "title": "Web Analyst",
+    "company": "BeaconfireRED",
+    "highlights": [
+      "Ran A/B and multivariate tests for nonprofit and consumer-facing clients; used behavioral and conversion data to recommend campaign and user-experience improvements."
+    ]
+  }
 ];

@@ -184,14 +184,14 @@ function formatContent(content: string) {
     if (!trimmed) return null;
     if (trimmed.startsWith("- ")) {
       return (
-        <div key={index} className="flex gap-2 text-sm text-slate-300">
-          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+        <div key={index} className="flex gap-2 text-sm text-ink">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
           <span>{trimmed.slice(2)}</span>
         </div>
       );
     }
     return (
-      <p key={index} className="text-sm leading-relaxed text-slate-200">
+      <p key={index} className="text-sm leading-relaxed text-ink">
         {trimmed}
       </p>
     );
@@ -251,8 +251,8 @@ function isDeepReportContent(value: unknown): value is Record<string, unknown> {
 function ReportField({ label, value }: { label: string; value: unknown }) {
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{label}</p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-200">{listText(value)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{label}</p>
+      <p className="mt-1 text-sm leading-relaxed text-ink">{listText(value)}</p>
     </div>
   );
 }
@@ -261,18 +261,18 @@ function QualityGateList({ gates }: { gates: unknown }) {
   if (!Array.isArray(gates) || !gates.length) return null;
 
   return (
-    <div className="border-t border-white/10 px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Quality Gates</p>
+    <div className="border-t border-surface-300 px-4 py-3">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Quality Gates</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {gates.filter(isRecord).map((gate, index) => (
-          <div key={`${gate.name || "gate"}-${index}`} className="border-l border-white/10 pl-3">
+          <div key={`${gate.name || "gate"}-${index}`} className="border-l border-surface-300 pl-3">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-slate-100">{formatLabel(String(gate.name || "Gate"))}</p>
-              <span className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase text-slate-300">
+              <p className="text-sm font-semibold text-ink">{formatLabel(String(gate.name || "Gate"))}</p>
+              <span className="rounded-md border border-surface-300 px-2 py-0.5 text-[11px] font-semibold uppercase text-ink">
                 {scalarText(gate.status)}
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-400">{scalarText(gate.detail)}</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted">{scalarText(gate.detail)}</p>
           </div>
         ))}
       </div>
@@ -286,19 +286,19 @@ function DiagnosticRows({ rows }: { rows: unknown[] }) {
       {rows.slice(0, 6).map((row, index) => {
         if (!isRecord(row)) {
           return (
-            <p key={index} className="text-xs text-slate-300">
+            <p key={index} className="text-xs text-ink">
               {scalarText(row)}
             </p>
           );
         }
         return (
-          <div key={index} className="border-l border-white/10 pl-3 text-xs leading-relaxed text-slate-300">
+          <div key={index} className="border-l border-surface-300 pl-3 text-xs leading-relaxed text-ink">
             {Object.entries(row)
               .filter(([, value]) => !isRecord(value) && !Array.isArray(value))
               .slice(0, 6)
               .map(([key, value]) => (
                 <span key={key} className="mr-3 inline-block">
-                  <span className="text-slate-500">{formatLabel(key)}:</span> {scalarText(value)}
+                  <span className="text-muted">{formatLabel(key)}:</span> {scalarText(value)}
                 </span>
               ))}
           </div>
@@ -310,7 +310,7 @@ function DiagnosticRows({ rows }: { rows: unknown[] }) {
 
 function DiagnosticValue({ value }: { value: unknown }) {
   if (Array.isArray(value)) {
-    return value.length ? <DiagnosticRows rows={value} /> : <p className="mt-1 text-xs text-slate-500">None</p>;
+    return value.length ? <DiagnosticRows rows={value} /> : <p className="mt-1 text-xs text-muted">None</p>;
   }
 
   if (isRecord(value)) {
@@ -319,12 +319,12 @@ function DiagnosticValue({ value }: { value: unknown }) {
         {Object.entries(value)
           .filter(([, child]) => typeof child !== "undefined" && child !== null)
           .map(([key, child]) => (
-            <div key={key} className="border-l border-white/10 pl-3">
-              <p className="text-xs font-semibold text-slate-200">{formatLabel(key)}</p>
+            <div key={key} className="border-l border-surface-300 pl-3">
+              <p className="text-xs font-semibold text-ink">{formatLabel(key)}</p>
               {isRecord(child) || Array.isArray(child) ? (
                 <DiagnosticValue value={child} />
               ) : (
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{scalarText(child)}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted">{scalarText(child)}</p>
               )}
             </div>
           ))}
@@ -332,7 +332,7 @@ function DiagnosticValue({ value }: { value: unknown }) {
     );
   }
 
-  return <p className="mt-1 text-xs leading-relaxed text-slate-400">{scalarText(value)}</p>;
+  return <p className="mt-1 text-xs leading-relaxed text-muted">{scalarText(value)}</p>;
 }
 
 function BaselineDiagnostics({ diagnostics }: { diagnostics: unknown }) {
@@ -341,12 +341,12 @@ function BaselineDiagnostics({ diagnostics }: { diagnostics: unknown }) {
   if (!entries.length) return null;
 
   return (
-    <div className="border-t border-white/10 px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Baseline Diagnostics</p>
+    <div className="border-t border-surface-300 px-4 py-3">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Baseline Diagnostics</p>
       <div className="mt-3 space-y-3">
         {entries.map(([key, value]) => (
           <section key={key}>
-            <p className="text-sm font-semibold text-slate-100">{formatLabel(key)}</p>
+            <p className="text-sm font-semibold text-ink">{formatLabel(key)}</p>
             <DiagnosticValue value={value} />
           </section>
         ))}
@@ -370,12 +370,12 @@ function DeepReportPreview({ report }: { report: Record<string, unknown> }) {
         <ReportField label="ML Usefulness" value={usefulness.decision} />
       </div>
       {summary !== null && typeof summary !== "undefined" && (
-        <p className="border-t border-white/10 px-4 py-3 text-sm leading-relaxed text-slate-200">
+        <p className="border-t border-surface-300 px-4 py-3 text-sm leading-relaxed text-ink">
           {scalarText(summary)}
         </p>
       )}
-      <div className="border-t border-white/10 px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Method Rationale</p>
+      <div className="border-t border-surface-300 px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Method Rationale</p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <ReportField label="Why This Fits" value={primary.reason || primary.when_to_use} />
           <ReportField label="Baseline" value={primary.baseline} />
@@ -383,7 +383,7 @@ function DeepReportPreview({ report }: { report: Record<string, unknown> }) {
           <ReportField label="Pitfalls" value={primary.pitfalls} />
         </div>
         {usefulnessReason !== null && typeof usefulnessReason !== "undefined" && (
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{scalarText(usefulnessReason)}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink">{scalarText(usefulnessReason)}</p>
         )}
       </div>
       <QualityGateList gates={report.quality_gates} />
@@ -916,13 +916,13 @@ export default function VirtualDataScientistChat() {
   };
 
   return (
-    <div className="grid min-h-[calc(100vh-64px)] grid-cols-1 bg-[#07111f] lg:grid-cols-[340px_minmax(0,1fr)]">
-      <aside className="border-b border-white/10 bg-[#0a1628] p-5 lg:border-b-0 lg:border-r">
+    <div className="grid min-h-[calc(100vh-64px)] grid-cols-1 bg-surface-100 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <aside className="border-b border-surface-300 bg-surface-100 p-5 lg:border-b-0 lg:border-r">
         <div className="space-y-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400">Decision Layer Apps</p>
-            <h1 className="mt-3 text-2xl font-bold text-white">Virtual Data Scientist</h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-700">Decision Layer Apps</p>
+            <h1 className="mt-3 text-2xl font-bold text-ink">Virtual Data Scientist</h1>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               A native LLM chat interface for the data-science MCP. Start with fast profiling,
               then hand off deeper analysis to AgentCore.
             </p>
@@ -930,19 +930,19 @@ export default function VirtualDataScientistChat() {
 
           <div className="grid gap-3">
             {featureCards.map(({ title, copy, icon: Icon }) => (
-              <div key={title} className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+              <div key={title} className="rounded-lg border border-surface-300 bg-surface-50/[0.03] p-3">
                 <div className="flex items-start gap-3">
-                  <Icon className="mt-0.5 h-4 w-4 text-cyan-400" />
+                  <Icon className="mt-0.5 h-4 w-4 text-brand-700" />
                   <div>
-                    <p className="text-sm font-semibold text-slate-100">{title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{copy}</p>
+                    <p className="text-sm font-semibold text-ink">{title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{copy}</p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/10 p-3 text-xs leading-relaxed text-cyan-100">
+          <div className="rounded-lg border border-brand-700/20 bg-brand-700/10 p-3 text-xs leading-relaxed text-brand-700">
             Public status:{" "}
             <span className="font-semibold">
               {connectionState === "online"
@@ -957,14 +957,14 @@ export default function VirtualDataScientistChat() {
             </span>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+          <div className="rounded-lg border border-surface-300 bg-surface-50/[0.03] p-3">
             <div className="flex items-start gap-3">
-              <Table2 className="mt-0.5 h-4 w-4 text-cyan-400" />
+              <Table2 className="mt-0.5 h-4 w-4 text-brand-700" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-slate-100">Dataset</p>
-                <p className="mt-1 truncate text-xs text-slate-400">{activeDataset.label}</p>
+                <p className="text-sm font-semibold text-ink">Dataset</p>
+                <p className="mt-1 truncate text-xs text-muted">{activeDataset.label}</p>
                 {typeof activeDataset.rowCount === "number" && (
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-muted">
                     {activeDataset.rowCount} rows
                     {activeDataset.columns?.length ? `, ${activeDataset.columns.length} columns` : ""}
                   </p>
@@ -982,24 +982,24 @@ export default function VirtualDataScientistChat() {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-surface-300 px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isUploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
               Upload CSV
             </button>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+          <div className="rounded-lg border border-surface-300 bg-surface-50/[0.03] p-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <History className="h-4 w-4 text-cyan-400" />
-                <p className="text-sm font-semibold text-slate-100">Sessions</p>
+                <History className="h-4 w-4 text-brand-700" />
+                <p className="text-sm font-semibold text-ink">Sessions</p>
               </div>
               <button
                 type="button"
                 onClick={loadSessionHistory}
                 disabled={isLoadingHistory || isLoadingSessionDetail}
-                className="grid h-7 w-7 place-items-center rounded-md border border-white/10 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-50"
+                className="grid h-7 w-7 place-items-center rounded-md border border-surface-300 text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Refresh sessions"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isLoadingHistory ? "animate-spin" : ""}`} />
@@ -1008,7 +1008,7 @@ export default function VirtualDataScientistChat() {
             <button
               type="button"
               onClick={startNewSession}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-surface-300 px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700"
             >
               <Plus className="h-3.5 w-3.5" />
               New Session
@@ -1023,41 +1023,41 @@ export default function VirtualDataScientistChat() {
                     disabled={isLoadingSessionDetail}
                     className={`w-full rounded-lg border px-3 py-2 text-left transition-colors ${
                       session.id === analysisSessionId
-                        ? "border-cyan-400/50 bg-cyan-500/10"
-                        : "border-white/10 bg-[#07111f] hover:border-cyan-400/40"
+                        ? "border-brand-700/50 bg-brand-700/10"
+                        : "border-surface-300 bg-surface-100 hover:border-brand-700/40"
                     } disabled:cursor-not-allowed disabled:opacity-60`}
                   >
-                    <p className="truncate text-xs font-semibold text-slate-100">{session.title}</p>
-                    <p className="mt-1 truncate text-[11px] text-slate-400">
-                      {session.table_name || session.data_source_id} · {session.run_count} runs ·{" "}
+                    <p className="truncate text-xs font-semibold text-ink">{session.title}</p>
+                    <p className="mt-1 truncate text-[11px] text-muted">
+                      {session.table_name || session.data_source_id} / {session.run_count} runs /{" "}
                       {session.artifact_count} artifacts
                     </p>
                     {session.latest_run?.selected_analysis_type && (
-                      <p className="mt-1 truncate text-[11px] text-cyan-300">
+                      <p className="mt-1 truncate text-[11px] text-brand-700">
                         {session.latest_run.selected_analysis_type}
                       </p>
                     )}
                   </button>
                 ))
               ) : (
-                <p className="rounded-lg border border-white/10 bg-[#07111f] px-3 py-2 text-xs leading-relaxed text-slate-500">
+                <p className="rounded-lg border border-surface-300 bg-surface-100 px-3 py-2 text-xs leading-relaxed text-muted">
                   {isLoadingHistory ? "Loading sessions..." : "No backend sessions loaded yet."}
                 </p>
               )}
             </div>
             {isLoadingSessionDetail && (
-              <p className="mt-2 flex items-center gap-2 text-xs text-slate-400">
+              <p className="mt-2 flex items-center gap-2 text-xs text-muted">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Loading session memory
               </p>
             )}
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+          <div className="rounded-lg border border-surface-300 bg-surface-50/[0.03] p-3">
             <div className="flex items-center gap-2">
-              <FileText className="h-4 w-4 text-cyan-400" />
-              <p className="text-sm font-semibold text-slate-100">Artifacts</p>
-              <span className="ml-auto text-[11px] text-slate-500">{artifacts.length}</span>
+              <FileText className="h-4 w-4 text-brand-700" />
+              <p className="text-sm font-semibold text-ink">Artifacts</p>
+              <span className="ml-auto text-[11px] text-muted">{artifacts.length}</span>
             </div>
             {artifactError && (
               <p className="mt-3 rounded-lg border border-amber-400/20 bg-amber-400/10 px-3 py-2 text-xs leading-relaxed text-amber-100">
@@ -1073,17 +1073,17 @@ export default function VirtualDataScientistChat() {
                     onClick={() => openArtifact(artifact)}
                     className={`w-full rounded-lg border px-3 py-2 text-left transition-colors ${
                       selectedArtifact?.id === artifact.id
-                        ? "border-cyan-400/50 bg-cyan-500/10"
-                        : "border-white/10 bg-[#07111f] hover:border-cyan-400/40"
+                        ? "border-brand-700/50 bg-brand-700/10"
+                        : "border-surface-300 bg-surface-100 hover:border-brand-700/40"
                     }`}
                   >
                     <div className="flex items-start gap-2">
-                      <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                      <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-slate-100">{artifact.title}</p>
-                        <p className="mt-1 truncate text-[11px] text-slate-400">{artifact.artifact_type}</p>
+                        <p className="truncate text-xs font-semibold text-ink">{artifact.title}</p>
+                        <p className="mt-1 truncate text-[11px] text-muted">{artifact.artifact_type}</p>
                         {artifact.summary && (
-                          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
+                          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-muted">
                             {artifact.summary}
                           </p>
                         )}
@@ -1092,13 +1092,13 @@ export default function VirtualDataScientistChat() {
                   </button>
                 ))
               ) : (
-                <p className="rounded-lg border border-white/10 bg-[#07111f] px-3 py-2 text-xs leading-relaxed text-slate-500">
+                <p className="rounded-lg border border-surface-300 bg-surface-100 px-3 py-2 text-xs leading-relaxed text-muted">
                   Run an analysis or resume a session to load saved reports and code.
                 </p>
               )}
             </div>
             {isLoadingArtifact && (
-              <p className="mt-2 flex items-center gap-2 text-xs text-slate-400">
+              <p className="mt-2 flex items-center gap-2 text-xs text-muted">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Loading artifact
               </p>
@@ -1108,28 +1108,28 @@ export default function VirtualDataScientistChat() {
       </aside>
 
       <section className="flex min-h-0 flex-col">
-        <div className="border-b border-white/10 bg-[#0a1628]/70 px-5 py-4">
+        <div className="border-b border-surface-300 bg-surface-100 px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-lg bg-cyan-500 text-[#07111f]">
+              <div className="grid h-10 w-10 place-items-center rounded-lg bg-brand-700 text-white">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">Native MCP Chat</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm font-semibold text-ink">Native MCP Chat</p>
+                <p className="text-xs text-muted">
                   {analysisSessionId ? `Analysis ${analysisSessionId}` : `Browser ${sessionId}`}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300">
+            <div className="flex items-center gap-2 rounded-full border border-surface-300 px-3 py-1.5 text-xs text-ink">
               {connectionState === "online" ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800" />
               ) : connectionState === "local" ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800" />
               ) : connectionState === "connecting" ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-400" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-brand-700" />
               ) : (
-                <Activity className="h-3.5 w-3.5 text-amber-400" />
+                <Activity className="h-3.5 w-3.5 text-amber-800" />
               )}
               {connectionState === "online"
                 ? "AgentCore online"
@@ -1141,39 +1141,39 @@ export default function VirtualDataScientistChat() {
         </div>
 
         {selectedArtifact && (
-          <div className="border-b border-white/10 bg-[#081a2e] px-4 py-4 sm:px-6">
-            <div className="mx-auto max-w-4xl rounded-lg border border-white/10 bg-[#07111f]">
-              <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <div className="border-b border-surface-300 bg-surface-100 px-4 py-4 sm:px-6">
+            <div className="mx-auto max-w-4xl rounded-lg border border-surface-300 bg-surface-100">
+              <div className="flex items-start justify-between gap-3 border-b border-surface-300 px-4 py-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-white">{selectedArtifact.title}</p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="truncate text-sm font-semibold text-ink">{selectedArtifact.title}</p>
+                  <p className="mt-1 text-xs text-muted">
                     {selectedArtifact.artifact_type}
-                    {selectedArtifact.content_type ? ` · ${selectedArtifact.content_type}` : ""}
+                    {selectedArtifact.content_type ? ` / ${selectedArtifact.content_type}` : ""}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedArtifact(null)}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-white/10 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-surface-300 text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700"
                   aria-label="Close artifact preview"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
               {selectedArtifact.summary && (
-                <p className="border-b border-white/10 px-4 py-3 text-sm leading-relaxed text-slate-300">
+                <p className="border-b border-surface-300 px-4 py-3 text-sm leading-relaxed text-ink">
                   {selectedArtifact.summary}
                 </p>
               )}
               {isDeepReportContent(selectedArtifact.content) ? (
                 <DeepReportPreview report={selectedArtifact.content} />
               ) : (
-                <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words px-4 py-3 text-xs leading-relaxed text-slate-200">
+                <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words px-4 py-3 text-xs leading-relaxed text-ink">
                   {artifactPreviewText(selectedArtifact)}
                 </pre>
               )}
               {selectedArtifact.content_truncated && (
-                <p className="border-t border-white/10 px-4 py-2 text-xs text-amber-200">
+                <p className="border-t border-surface-300 px-4 py-2 text-xs text-amber-800">
                   Preview truncated by the website bridge.
                 </p>
               )}
@@ -1191,31 +1191,31 @@ export default function VirtualDataScientistChat() {
                 className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {message.role !== "user" && (
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cyan-500 text-[#07111f]">
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-700 text-white">
                     <Bot className="h-4 w-4" />
                   </div>
                 )}
                 <div
                   className={`max-w-[820px] rounded-xl px-4 py-3 ${
                     message.role === "user"
-                      ? "bg-cyan-500 text-[#07111f]"
-                      : "border border-white/10 bg-[#0f2744] text-slate-100"
+                      ? "bg-brand-700 text-white"
+                      : "border border-surface-300 bg-surface-100 text-ink"
                   }`}
                 >
                   {message.content ? (
                     message.role === "user" ? (
-                      <p className="text-sm font-medium leading-relaxed text-[#07111f]">{message.content}</p>
+                      <p className="text-sm font-medium leading-relaxed text-ink">{message.content}</p>
                     ) : (
                       <div className="space-y-2">{formatContent(message.content)}</div>
                     )
                   ) : (
-                    <span className="flex items-center gap-2 text-sm text-slate-300">
+                    <span className="flex items-center gap-2 text-sm text-ink">
                       <Loader2 className="h-4 w-4 animate-spin" /> Thinking...
                     </span>
                   )}
                 </div>
                 {message.role === "user" && (
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cyan-500/20 text-cyan-300">
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-700/20 text-brand-700">
                     <User className="h-4 w-4" />
                   </div>
                 )}
@@ -1225,7 +1225,7 @@ export default function VirtualDataScientistChat() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 bg-[#0a1628] p-4">
+        <div className="border-t border-surface-300 bg-surface-100 p-4">
           <div className="mx-auto max-w-4xl space-y-3">
             <div className="flex flex-wrap gap-2">
               {starterPrompts.map((prompt) => (
@@ -1233,7 +1233,7 @@ export default function VirtualDataScientistChat() {
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                  className="rounded-full border border-surface-300 px-3 py-1.5 text-xs text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700"
                 >
                   {prompt}
                 </button>
@@ -1250,14 +1250,14 @@ export default function VirtualDataScientistChat() {
                   }
                 }}
                 rows={3}
-                className="min-h-[76px] flex-1 resize-none rounded-lg border border-white/10 bg-[#07111f] px-4 py-3 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-400/50"
+                className="min-h-[76px] flex-1 resize-none rounded-lg border border-surface-300 bg-surface-100 px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-brand-700/50"
                 placeholder="Ask what analysis technique fits your dataset..."
               />
               <button
                 type="button"
                 onClick={() => sendMessage()}
                 disabled={isLoading || !input.trim()}
-                className="grid h-[76px] w-14 place-items-center rounded-lg bg-cyan-500 text-[#07111f] transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
+                className="grid h-[76px] w-14 place-items-center rounded-lg bg-brand-700 text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Send message"
               >
                 {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}

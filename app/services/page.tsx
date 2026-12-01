@@ -16,7 +16,7 @@ export default function ServicesPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         {/* Header */}
         <section className="space-y-4 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 font-semibold">
+          <p className="text-sm uppercase tracking-[0.3em] text-brand-700 font-semibold">
             Capabilities
           </p>
           <h1
@@ -48,39 +48,39 @@ export default function ServicesPage() {
 
         {/* Info Cards */}
         <section className="grid gap-8 md:grid-cols-2">
-          <GradientCard gradient="from-cyan-500 to-blue-500" hover={false}>
+          <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-cyan-400" />
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-700/10 flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-brand-700" />
               </div>
               <div>
                 <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-3">
                   What makes this work credible?
                 </h2>
                 <ul className="space-y-3 text-[var(--text-muted)]">
-                  <li>• Proven methodologies applied to multi-million dollar programs</li>
-                  <li>• Cross-functional expertise spanning statistics, ML/AI, and AWS architecture</li>
-                  <li>• Executive-ready storytelling grounded in data and causal inference</li>
-                  <li>• Repeatable frameworks, documentation, and demo-safe implementation artifacts</li>
+                  <li>Documented methods, assumptions and validation</li>
+                  <li>Cross-functional expertise spanning statistics, ML/AI, and AWS architecture</li>
+                  <li>Executive-ready storytelling grounded in data and causal inference</li>
+                  <li>Repeatable frameworks, documentation, and demo-safe implementation artifacts</li>
                 </ul>
               </div>
             </div>
           </GradientCard>
           
-          <GradientCard gradient="from-violet-500 to-purple-500" hover={false}>
+          <GradientCard gradient="from-brand-700 to-brand-600" hover={false}>
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center">
-                <Layers className="w-5 h-5 text-violet-400" />
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-700/10 flex items-center justify-center">
+                <Layers className="w-5 h-5 text-brand-700" />
               </div>
               <div>
                 <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-3">
                   Future advisory paths
                 </h2>
                 <ul className="space-y-3 text-[var(--text-muted)]">
-                  <li>• Portfolio and hiring conversations</li>
-                  <li>• Collaboration around analytics, AI, and AWS projects</li>
-                  <li>• Limited advisory or project-based work in the future</li>
-                  <li>• Talks, workshops, and playbook creation when appropriate</li>
+                  <li>Portfolio and hiring conversations</li>
+                  <li>Collaboration around analytics, AI, and AWS projects</li>
+                  <li>Limited advisory or project-based work in the future</li>
+                  <li>Talks, workshops, and playbook creation when appropriate</li>
                 </ul>
               </div>
             </div>

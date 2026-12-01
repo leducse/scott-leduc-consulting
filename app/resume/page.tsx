@@ -6,8 +6,8 @@ import ResumeActions from "@/components/resume/ResumeActions";
 import styles from "./resume.module.css";
 
 export const metadata: Metadata = {
-  title: "Scott LeDuc — Resume",
-  description: "Data science and AI leadership, governed AI products, causal inference, and enterprise analytics. Read Scott LeDuc’s experience and download his resume.",
+  title: "Scott LeDuc  -  Resume",
+  description: "Data science and AI leadership, governed AI products, causal inference, and enterprise analytics. Read Scott LeDuc's experience and download his resume.",
   alternates: { canonical: "/resume" },
 };
 
@@ -30,8 +30,8 @@ export default function ResumePage() {
       <a className={styles.skip} href="#resume-profile">Skip to resume</a>
       <div className={styles.container}>
         <div className={styles.toolbar}>
-          <Link className={styles.back} href="/portfolio">← Explore the portfolio</Link>
-          <span>Resume · {profile.updated}</span>
+          <Link className={styles.back} href="/portfolio">Explore the portfolio</Link>
+          <span>Resume / {profile.updated}</span>
         </div>
 
         <header className={styles.intro}>
@@ -41,8 +41,8 @@ export default function ResumePage() {
             <div className={styles.contact} aria-label="Contact details">
               <span>{SITE_CONFIG.location}</span>
               <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
-              <a href={SITE_CONFIG.linkedinUrl}>LinkedIn ↗</a>
-              <a href={SITE_CONFIG.githubUrl}>GitHub ↗</a>
+              <a href={SITE_CONFIG.linkedinUrl}>LinkedIn</a>
+              <a href={SITE_CONFIG.githubUrl}>GitHub</a>
             </div>
           </div>
           <ResumeActions />
@@ -54,7 +54,7 @@ export default function ResumePage() {
             {sections.map(([id, label]) => <a key={id} href={`#resume-${id}`}>{label}</a>)}
           </nav>
 
-          <article className={styles.document} aria-label="Scott LeDuc’s resume">
+          <article className={styles.document} aria-label="Scott LeDuc's resume">
             <section id="resume-profile" className={styles.profile} aria-labelledby="resume-profile-title" tabIndex={-1}>
               <h2 id="resume-profile-title">Profile</h2>
               <p>{profile.summary}</p>
@@ -66,7 +66,7 @@ export default function ResumePage() {
                 <article className={`${styles.role} ${index === 0 ? styles.featured : ""}`} key={role.company}>
                   <div className={styles.roleHeading}>
                     <div><p className={styles.company}>{role.company}</p><h3>{role.title}</h3></div>
-                    <p className={styles.dates}>{date(role.start)} — {date(role.end)}</p>
+                    <p className={styles.dates}>{date(role.start)}  -  {date(role.end)}</p>
                   </div>
                   <ul>{role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
                 </article>
@@ -79,7 +79,7 @@ export default function ResumePage() {
                 <article key={project.name} className={styles.project}>
                   <div className={styles.projectHeading}>
                     <div><h3>{project.name}</h3><p className={styles.scope}>{project.scope}</p></div>
-                    <a className={styles.projectLink} href={project.href}>{project.linkLabel} ↗</a>
+                    <a className={styles.projectLink} href={project.href}>{project.linkLabel}</a>
                   </div>
                   <ul>{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
                 </article>
@@ -96,12 +96,12 @@ export default function ResumePage() {
             <section id="resume-education" className={styles.section} aria-labelledby="resume-education-title" tabIndex={-1}>
               <h2 id="resume-education-title">Education & certifications</h2>
               <div className={styles.education}>
-                {profile.education.map(entry => <p key={entry.institution}><strong>{entry.studyType}{"area" in entry ? `, ${entry.area}` : ""}</strong><span>{entry.institution} · {entry.endDate}</span></p>)}
+                {profile.education.map(entry => <p key={entry.institution}><strong>{entry.studyType}{"area" in entry ? `, ${entry.area}` : ""}</strong><span>{entry.institution} / {entry.endDate}</span></p>)}
               </div>
               <h3 className={styles.certHeading}>Certifications</h3>
               <ul className={styles.certifications}>{profile.certifications.map(certification => <li key={certification}>{certification}</li>)}</ul>
             </section>
-            <p className={styles.portfolioNote}>More project detail and implementation context: <Link href="/portfolio">Explore the portfolio ↗</Link></p>
+            <p className={styles.portfolioNote}>More project detail and implementation context: <Link href="/portfolio">Explore the portfolio</Link></p>
           </article>
         </div>
       </div>

@@ -61,16 +61,16 @@ const severityRank: Record<Severity, number> = {
 };
 
 const severityStyles: Record<Severity, string> = {
-  critical: "border-rose-400/50 bg-rose-500/15 text-rose-100",
-  high: "border-amber-400/50 bg-amber-500/15 text-amber-100",
-  medium: "border-sky-400/50 bg-sky-500/15 text-sky-100",
-  low: "border-emerald-400/50 bg-emerald-500/15 text-emerald-100",
+  critical: "border-rose-400/50 bg-rose-500/15 text-rose-900",
+  high: "border-amber-400/50 bg-amber-500/15 text-amber-900",
+  medium: "border-brand-700/50 bg-brand-700/15 text-brand-700",
+  low: "border-emerald-400/50 bg-brand-700/15 text-emerald-900",
 };
 
 const gateStyles: Record<GateStatus, string> = {
-  pass: "border-emerald-400/40 bg-emerald-500/10 text-emerald-100",
-  watch: "border-amber-400/40 bg-amber-500/10 text-amber-100",
-  fail: "border-rose-400/40 bg-rose-500/10 text-rose-100",
+  pass: "border-emerald-400/40 bg-brand-700/10 text-emerald-900",
+  watch: "border-amber-400/40 bg-amber-500/10 text-amber-900",
+  fail: "border-rose-400/40 bg-rose-500/10 text-rose-900",
 };
 
 const tabs: Array<{ id: DetailTab; label: string; icon: LucideIcon }> = [
@@ -315,17 +315,17 @@ export default function RecallGraphWorkbench() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07111f] text-white">
-      <section className="border-b border-white/10 bg-[#07111f] px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface-100 text-ink">
+      <section className="border-b border-surface-300 bg-surface-100 px-4 py-6 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-300">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-700">
               RecallGraph Analyst Workbench
             </p>
-            <h1 className="mt-3 text-3xl font-bold text-white md:text-4xl">
+            <h1 className="mt-3 text-3xl font-bold text-ink md:text-4xl">
               Product-safety risk review
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-ink md:text-base">
               Fixture-backed public demo for the RecallGraph AI system: source contracts, RAG,
               agent traces, eval gates, and analyst review actions in one surface.
             </p>
@@ -339,18 +339,18 @@ export default function RecallGraphWorkbench() {
         </div>
       </section>
 
-      <main className="mx-auto grid max-w-7xl gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[360px_minmax(0,1fr)_380px] lg:px-8">
+      <main className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[360px_minmax(0,1fr)_380px] lg:px-8">
         <aside className="space-y-4">
-          <section className="rounded-lg border border-white/10 bg-[#0c1726] p-4">
+          <section className="rounded-lg border border-surface-300 bg-surface-100 p-4">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-                <Filter className="h-4 w-4 text-cyan-300" />
+              <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+                <Filter className="h-4 w-4 text-brand-700" />
                 Filters
               </h2>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-100"
+                className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-surface-300 px-3 text-xs font-semibold text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -376,15 +376,15 @@ export default function RecallGraphWorkbench() {
                 options={SEVERITY_OPTIONS}
               />
               <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">
                   Search
                 </span>
-                <div className="flex items-center rounded-lg border border-white/10 bg-[#08111d] px-3 focus-within:border-cyan-400/50">
-                  <Search className="h-4 w-4 text-slate-500" />
+                <div className="flex items-center rounded-lg border border-surface-300 bg-surface-100 px-3 focus-within:border-brand-700/50">
+                  <Search className="h-4 w-4 text-muted" />
                   <input
                     value={filters.search}
                     onChange={(event) => updateFilter("search", event.target.value)}
-                    className="min-h-10 flex-1 bg-transparent px-2 text-sm text-white outline-none placeholder:text-slate-500"
+                    className="min-h-10 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-muted"
                     placeholder="supplier, hazard, product"
                   />
                 </div>
@@ -392,10 +392,10 @@ export default function RecallGraphWorkbench() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-white/10 bg-[#0c1726] p-4">
+          <section className="rounded-lg border border-surface-300 bg-surface-100 p-4">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-base font-semibold text-white">Risk Queue</h2>
-              <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-100">
+              <h2 className="text-base font-semibold text-ink">Risk Queue</h2>
+              <span className="rounded-full border border-brand-700/30 bg-brand-700/10 px-2.5 py-1 text-xs font-semibold text-brand-700">
                 {filteredCases.length} shown
               </span>
             </div>
@@ -410,14 +410,14 @@ export default function RecallGraphWorkbench() {
                   }}
                   className={`block w-full rounded-lg border p-3 text-left transition-colors ${
                     selectedCase?.id === item.id
-                      ? "border-cyan-400/60 bg-cyan-500/15"
-                      : "border-white/10 bg-[#08111d] hover:border-cyan-400/40"
+                      ? "border-brand-700/60 bg-brand-700/15"
+                      : "border-surface-300 bg-surface-100 hover:border-brand-700/40"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-white">{item.product}</p>
-                      <p className="mt-1 truncate text-xs text-slate-400">{item.organization}</p>
+                      <p className="truncate text-sm font-semibold text-ink">{item.product}</p>
+                      <p className="mt-1 truncate text-xs text-muted">{item.organization}</p>
                     </div>
                     <SeverityBadge severity={item.severity} />
                   </div>
@@ -429,7 +429,7 @@ export default function RecallGraphWorkbench() {
                 </button>
               ))}
               {filteredCases.length === 0 && (
-                <div className="rounded-lg border border-dashed border-white/15 bg-[#08111d] p-5 text-sm text-slate-400">
+                <div className="rounded-lg border border-dashed border-surface-300 bg-surface-100 p-5 text-sm text-muted">
                   No cases match the current filters.
                 </div>
               )}
@@ -437,10 +437,10 @@ export default function RecallGraphWorkbench() {
           </section>
         </aside>
 
-        <section className="min-w-0 rounded-lg border border-white/10 bg-[#0c1726]">
+        <section className="min-w-0 rounded-lg border border-surface-300 bg-surface-100">
           {selectedCase ? (
             <>
-              <div className="border-b border-white/10 p-5">
+              <div className="border-b border-surface-300 p-5">
                 <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -448,10 +448,10 @@ export default function RecallGraphWorkbench() {
                       <SmallPill>{selectedCase.sourceLabel}</SmallPill>
                       <SmallPill>{selectedCase.eventDate}</SmallPill>
                     </div>
-                    <h2 className="mt-3 text-2xl font-semibold leading-tight text-white">
+                    <h2 className="mt-3 text-2xl font-semibold leading-tight text-ink">
                       {selectedCase.product}
                     </h2>
-                    <p className="mt-2 text-sm text-slate-400">{selectedCase.title}</p>
+                    <p className="mt-2 text-sm text-muted">{selectedCase.title}</p>
                   </div>
                   <div className="grid min-w-[220px] grid-cols-2 gap-2 text-sm">
                     <Kpi label="Confidence" value={formatPercent(selectedCase.confidence)} />
@@ -462,7 +462,7 @@ export default function RecallGraphWorkbench() {
                   {selectedCase.hazards.map((hazard) => (
                     <span
                       key={hazard}
-                      className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-200"
+                      className="rounded-full border border-surface-300 bg-surface-50/[0.04] px-3 py-1 text-xs font-medium text-ink"
                     >
                       {hazard}
                     </span>
@@ -470,7 +470,7 @@ export default function RecallGraphWorkbench() {
                 </div>
               </div>
 
-              <div className="border-b border-white/10 px-3 pt-3">
+              <div className="border-b border-surface-300 px-3 pt-3">
                 <div className="flex gap-1 overflow-x-auto">
                   {tabs.map((tab) => {
                     const Icon = tab.icon;
@@ -481,8 +481,8 @@ export default function RecallGraphWorkbench() {
                         onClick={() => setActiveTab(tab.id)}
                         className={`inline-flex min-h-10 items-center gap-2 rounded-t-lg border px-3 text-sm font-semibold transition-colors ${
                           activeTab === tab.id
-                            ? "border-cyan-400/40 bg-cyan-500/15 text-cyan-100"
-                            : "border-transparent text-slate-400 hover:text-slate-100"
+                            ? "border-brand-700/40 bg-brand-700/15 text-brand-700"
+                            : "border-transparent text-muted hover:text-ink"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -499,11 +499,11 @@ export default function RecallGraphWorkbench() {
                 {activeTab === "trace" && <TracePanel caseItem={selectedCase} />}
                 {activeTab === "eval" && <EvalPanel caseItem={selectedCase} />}
 
-                <div className="mt-5 rounded-lg border border-white/10 bg-[#08111d] p-4">
+                <div className="mt-5 rounded-lg border border-surface-300 bg-surface-100 p-4">
                   <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     <div>
-                      <h3 className="text-sm font-semibold text-white">Review state</h3>
-                      <p className="mt-1 text-sm text-slate-400">{reviewNote}</p>
+                      <h3 className="text-sm font-semibold text-ink">Review state</h3>
+                      <p className="mt-1 text-sm text-muted">{reviewNote}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <ActionButton onClick={() => handleReviewAction("approve")} icon={CheckCheck}>
@@ -521,17 +521,17 @@ export default function RecallGraphWorkbench() {
               </div>
             </>
           ) : (
-            <div className="p-8 text-center text-slate-400">Select a matching case to inspect evidence.</div>
+            <div className="p-8 text-center text-muted">Select a matching case to inspect evidence.</div>
           )}
         </section>
 
-        <aside className="rounded-lg border border-white/10 bg-[#0c1726] lg:sticky lg:top-20 lg:self-start">
-          <div className="border-b border-white/10 p-4">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-              <Bot className="h-4 w-4 text-cyan-300" />
+        <aside className="rounded-lg border border-surface-300 bg-surface-100 lg:sticky lg:top-20 lg:self-start">
+          <div className="border-b border-surface-300 p-4">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+              <Bot className="h-4 w-4 text-brand-700" />
               Dashboard Copilot
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-400">
+            <p className="mt-1 text-xs leading-relaxed text-muted">
               Controlled natural-language actions over the visible fixture corpus.
             </p>
           </div>
@@ -541,15 +541,15 @@ export default function RecallGraphWorkbench() {
                 key={message.id}
                 className={`rounded-lg border p-3 ${
                   message.role === "user"
-                    ? "border-cyan-400/30 bg-cyan-500/10"
-                    : "border-white/10 bg-[#08111d]"
+                    ? "border-brand-700/30 bg-brand-700/10"
+                    : "border-surface-300 bg-surface-100"
                 }`}
               >
-                <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
                   {message.role === "user" ? <MessageSquare className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                   {message.role}
                 </div>
-                <p className="text-sm leading-relaxed text-slate-100">{message.content}</p>
+                <p className="text-sm leading-relaxed text-ink">{message.content}</p>
                 {message.actions && message.actions.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {message.actions.map((action) => (
@@ -560,17 +560,17 @@ export default function RecallGraphWorkbench() {
               </div>
             ))}
           </div>
-          <div className="border-t border-white/10 p-4">
+          <div className="border-t border-surface-300 p-4">
             <div className="mb-3 grid gap-2">
               {suggestedPrompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => applyChatPrompt(prompt)}
-                  className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#08111d] px-3 text-left text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/40 hover:text-cyan-100"
+                  className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-surface-300 bg-surface-100 px-3 text-left text-xs font-semibold text-ink transition-colors hover:border-brand-700/40 hover:text-brand-700"
                 >
                   {prompt}
-                  <ArrowDownUp className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                  <ArrowDownUp className="h-3.5 w-3.5 shrink-0 text-brand-700" />
                 </button>
               ))}
             </div>
@@ -578,12 +578,12 @@ export default function RecallGraphWorkbench() {
               <input
                 value={chatInput}
                 onChange={(event) => setChatInput(event.target.value)}
-                className="min-h-11 min-w-0 flex-1 rounded-lg border border-white/10 bg-[#08111d] px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/50"
+                className="min-h-11 min-w-0 flex-1 rounded-lg border border-surface-300 bg-surface-100 px-3 text-sm text-ink outline-none placeholder:text-muted focus:border-brand-700/50"
                 placeholder="Ask about risks, evidence, evals"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg bg-cyan-400 text-[#07111f] transition-colors hover:bg-cyan-300"
+                className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg bg-brand-700 text-white transition-colors hover:bg-brand-700"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" />
@@ -608,14 +608,14 @@ function MetricTile({
   detail: string;
 }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-[#0c1726] p-3">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-        <Icon className="h-4 w-4 text-cyan-300" />
+    <div className="rounded-lg border border-surface-300 bg-surface-100 p-3">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+        <Icon className="h-4 w-4 text-brand-700" />
         {label}
       </div>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-xl font-bold text-white">{value}</span>
-        <span className="text-xs text-slate-400">{detail}</span>
+        <span className="text-xl font-bold text-ink">{value}</span>
+        <span className="text-xs text-muted">{detail}</span>
       </div>
     </div>
   );
@@ -634,13 +634,13 @@ function SelectControl({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">
         {label}
       </span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="min-h-10 w-full rounded-lg border border-white/10 bg-[#08111d] px-3 text-sm text-white outline-none focus:border-cyan-400/50"
+        className="min-h-10 w-full rounded-lg border border-surface-300 bg-surface-100 px-3 text-sm text-ink outline-none focus:border-brand-700/50"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -662,7 +662,7 @@ function SeverityBadge({ severity }: { severity: Severity }) {
 
 function SmallPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300">
+    <span className="rounded-full border border-surface-300 bg-surface-50/[0.04] px-2.5 py-1 text-xs font-medium text-ink">
       {children}
     </span>
   );
@@ -670,9 +670,9 @@ function SmallPill({ children }: { children: React.ReactNode }) {
 
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-[#08111d] p-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-lg font-bold text-white">{value}</p>
+    <div className="rounded-lg border border-surface-300 bg-surface-100 p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
+      <p className="mt-1 text-lg font-bold text-ink">{value}</p>
     </div>
   );
 }
@@ -690,9 +690,9 @@ function ActionButton({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/50 hover:text-cyan-100"
+      className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-surface-300 px-3 text-sm font-semibold text-ink transition-colors hover:border-brand-700/50 hover:text-brand-700"
     >
-      <Icon className="h-4 w-4 text-cyan-300" />
+      <Icon className="h-4 w-4 text-brand-700" />
       {children}
     </button>
   );
@@ -701,29 +701,29 @@ function ActionButton({
 function BriefPanel({ caseItem }: { caseItem: RiskCase }) {
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 p-4">
-        <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-cyan-100">
+      <div className="rounded-lg border border-brand-700/20 bg-brand-700/10 p-4">
+        <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-brand-700">
           <FileText className="h-4 w-4" />
           Cited Risk Brief
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-slate-100">{caseItem.summary}</p>
+        <p className="mt-3 text-sm leading-relaxed text-ink">{caseItem.summary}</p>
       </div>
       <div className="grid gap-4 xl:grid-cols-2">
-        <div className="rounded-lg border border-white/10 bg-[#08111d] p-4">
-          <h3 className="text-sm font-semibold text-white">Remedy</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">{caseItem.remedy}</p>
+        <div className="rounded-lg border border-surface-300 bg-surface-100 p-4">
+          <h3 className="text-sm font-semibold text-ink">Remedy</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{caseItem.remedy}</p>
         </div>
-        <div className="rounded-lg border border-white/10 bg-[#08111d] p-4">
-          <h3 className="text-sm font-semibold text-white">Distribution</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">{caseItem.distribution}</p>
+        <div className="rounded-lg border border-surface-300 bg-surface-100 p-4">
+          <h3 className="text-sm font-semibold text-ink">Distribution</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{caseItem.distribution}</p>
         </div>
       </div>
-      <div className="rounded-lg border border-white/10 bg-[#08111d] p-4">
-        <h3 className="text-sm font-semibold text-white">Recommended Actions</h3>
+      <div className="rounded-lg border border-surface-300 bg-surface-100 p-4">
+        <h3 className="text-sm font-semibold text-ink">Recommended Actions</h3>
         <ul className="mt-3 space-y-2">
           {caseItem.recommendedActions.map((action) => (
-            <li key={action} className="flex gap-2 text-sm leading-relaxed text-slate-300">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+            <li key={action} className="flex gap-2 text-sm leading-relaxed text-ink">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-800" />
               <span>{action}</span>
             </li>
           ))}
@@ -737,26 +737,26 @@ function EvidencePanel({ caseItem }: { caseItem: RiskCase }) {
   return (
     <div className="space-y-3">
       {caseItem.evidence.map((evidence) => (
-        <article key={evidence.id} className="rounded-lg border border-white/10 bg-[#08111d] p-4">
+        <article key={evidence.id} className="rounded-lg border border-surface-300 bg-surface-100 p-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <SmallPill>{evidence.sourceLabel}</SmallPill>
                 <SmallPill>{evidence.date}</SmallPill>
               </div>
-              <h3 className="mt-3 text-base font-semibold text-white">{evidence.title}</h3>
+              <h3 className="mt-3 text-base font-semibold text-ink">{evidence.title}</h3>
             </div>
             <div className="min-w-[150px]">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center justify-between text-xs text-muted">
                 <span>Score</span>
                 <span>{formatPercent(evidence.score)}</span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full rounded-full bg-cyan-300" style={{ width: `${evidence.score * 100}%` }} />
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-50">
+                <div className="h-full rounded-full bg-brand-700" style={{ width: `${evidence.score * 100}%` }} />
               </div>
             </div>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{evidence.text}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink">{evidence.text}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {evidence.matchedTerms.map((term) => (
               <SmallPill key={term}>{term}</SmallPill>
@@ -772,10 +772,10 @@ function TracePanel({ caseItem }: { caseItem: RiskCase }) {
   return (
     <div className="space-y-3">
       {caseItem.trace.map((step, index) => (
-        <article key={`${step.agent}-${index}`} className="rounded-lg border border-white/10 bg-[#08111d] p-4">
+        <article key={`${step.agent}-${index}`} className="rounded-lg border border-surface-300 bg-surface-100 p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Activity className="h-4 w-4 text-cyan-300" />
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <Activity className="h-4 w-4 text-brand-700" />
               {index + 1}. {step.agent}
             </h3>
             <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${gateStyles[step.status]}`}>
@@ -783,7 +783,7 @@ function TracePanel({ caseItem }: { caseItem: RiskCase }) {
               {step.status}
             </span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{step.decision}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink">{step.decision}</p>
           {step.evidenceIds.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {step.evidenceIds.map((evidenceId) => (
@@ -806,15 +806,15 @@ function EvalPanel({ caseItem }: { caseItem: RiskCase }) {
         <Kpi label="Latency Budget" value="<1ms" />
       </div>
       {caseItem.gates.map((gate) => (
-        <article key={gate.name} className="rounded-lg border border-white/10 bg-[#08111d] p-4">
+        <article key={gate.name} className="rounded-lg border border-surface-300 bg-surface-100 p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="text-sm font-semibold text-white">{gate.name}</h3>
+            <h3 className="text-sm font-semibold text-ink">{gate.name}</h3>
             <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${gateStyles[gate.status]}`}>
               {statusIcon(gate.status)}
               {gate.metric}
             </span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{gate.detail}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink">{gate.detail}</p>
         </article>
       ))}
     </div>
