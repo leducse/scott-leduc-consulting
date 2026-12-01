@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-01",
+  "url": "https://www.decision-layer.com",
+  "sourceCommit": "843738064157fce58154227d7354250e29392370",
+  "amplify": {
+    "app": "d3jq7pom4n937u",
+    "branch": "main",
+    "job": "66",
+    "build": "SUCCEED",
+    "deploy": "SUCCEED",
+    "verify": "SUCCEED"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "heading": "Better decisions.Built on evidence.",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "heading": "Data science.AI leadership.",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/portfolio",
+      "status": 200,
+      "heading": "Explore the work.Follow your focus.",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/apps",
+      "status": 200,
+      "heading": "Open it.See how it works.",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/services/machine-learning",
+      "status": 200,
+      "heading": "Machine Learning & AI Consulting",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/case-studies/recallgraph-ai",
+      "status": 200,
+      "heading": "RecallGraph AI",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 21,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "heading": "A good conversationstarts with a question.",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/resume",
+      "status": 200,
+      "heading": "Scott LeDuc",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    },
+    {
+      "path": "/apps/recallgraph-ai",
+      "status": 200,
+      "heading": "Product-safety risk review",
+      "background": "rgb(243, 245, 239)",
+      "foreground": "rgb(36, 55, 45)",
+      "violations": 0,
+      "svgIncomplete": 0,
+      "nonAscii": [],
+      "overflow": false
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "path": "/portfolio",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "status": 200
+    },
+    {
+      "path": "/apps",
+      "status": 200
+    },
+    {
+      "path": "/apps/virtual-data-scientist",
+      "status": 200
+    },
+    {
+      "path": "/apps/recallgraph-ai",
+      "status": 200
+    },
+    {
+      "path": "/futurewealth",
+      "status": 200
+    },
+    {
+      "path": "/resume",
+      "status": 200
+    },
+    {
+      "path": "/process",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "status": 200
+    },
+    {
+      "path": "/services/aws-architecture",
+      "status": 200
+    },
+    {
+      "path": "/services/business-intelligence",
+      "status": 200
+    },
+    {
+      "path": "/services/data-engineering",
+      "status": 200
+    },
+    {
+      "path": "/services/genai-governance",
+      "status": 200
+    },
+    {
+      "path": "/services/machine-learning",
+      "status": 200
+    },
+    {
+      "path": "/services/statistical-analysis",
+      "status": 200
+    },
+    {
+      "path": "/case-studies",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/activity-analysis",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/ai-coding-spillover",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/aws-dashboard",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/bi-regression-guardrails",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/constrained-transformer-adaptation",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/consulting-platform",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/data-audit-platform",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/g3-analysis",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/governed-model-lifecycle",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/mcp-query-governance",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/ml-recommender",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/recallgraph-ai",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/tableau-knowledge-platform",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/tableau-quicksight-migration",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/tradingview-webhook-aws-poc",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/virtual-data-scientist",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/local-model-research",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/genai-systems-lab",
+      "status": 200
+    },
+    {
+      "path": "/resume-homedepot-director",
+      "status": 200
+    },
+    {
+      "path": "/resume-homedepot-senior-manager",
+      "status": 200
+    }
+  ],
+  "escapeFocus": true,
+  "print": true,
+  "nativeDownload": "Scott_LeDuc_Resume.pdf",
+  "mobileOverflow": false,
+  "svgNote": "Rendered SVG label contrast verified separately in the local release acceptance; minimum ratio 6.08:1.",
+  "realContactMessagesSent": 0,
+  "paidModelInvocations": 0,
+  "pdfSha256": "ca63eae448d8443a1dca2e0ed8fbdedb2dea561c9a24569158cc813201edf0f2",
+  "markdownSha256": "a5ca3de4ba99155d8338a10c1ee2108e17cb314587deb636dbb9310b2b5e08a4"
+}

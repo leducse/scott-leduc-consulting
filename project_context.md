@@ -44,7 +44,14 @@ Implementation: `/Users/scottleduc/Projects/.worktrees/decision-layer-site`, bra
 `feat/site-theme-and-about`, based on published `origin/main` at `54cc5b3`.
 The canonical dirty checkout and all unrelated draft/backend changes are preserved.
 Publication uses the existing authorized Amplify main-branch GitHub integration.
-Record the source commit, actual Amplify job and live acceptance after publishing.
+Published source `843738064157fce58154227d7354250e29392370`, Amplify app
+`d3jq7pom4n937u`, main job `66`: build, deploy and verify all succeeded. Live
+checks confirm the new theme and About content, 38 successful public routes,
+zero automated contrast violations on nine representative rendered pages,
+standard-punctuation copy, mobile navigation/focus, print action and native PDF
+download. Live PDF and Markdown hashes match the approved source artifacts.
+See `docs/theme/2026-12-01-live.json`. A documentation-only `[skip-cd]` follow-up
+records acceptance without starting a redundant hosting build.
 
 Local verification: production build (47 outputs), TypeScript, full ESLint (zero
 errors; inherited external-font warning), dependency audit (zero vulnerabilities),
